@@ -2383,7 +2383,8 @@ document.getElementById('btnSubmit').onclick=function(){
     var st = STATE.itemState[idx];
     if(!(it.productCodes && it.productCodes.length && it.productCodes[0]!=='-')) return;
     var short = Number(it.qty) - Number(st.actualQty);
-    if(st.scannedCodes.length !== Number(st.actualQty)){ bad = it.name+': จำนวนที่นับ ('+st.actualQty+') ไม่ตรงกับรหัสที่ยืนยันว่ามีอยู่ ('+st.scannedCodes.length+') กรุณาเลือก/สแกนรหัสให้ครบ'; }
+    var needScan = it.requireQr!==false; /* รายการที่ไม่บังคับ QR ไม่มีรหัสให้สแกน/ติ๊ก จึงไม่เช็กจำนวน = รหัสที่สแกน */
+    if(needScan && st.scannedCodes.length !== Number(st.actualQty)){ bad = it.name+': จำนวนที่นับ ('+st.actualQty+') ไม่ตรงกับรหัสที่ยืนยันว่ามีอยู่ ('+st.scannedCodes.length+') กรุณาเลือก/สแกนรหัสให้ครบ'; }
     else if(short>0 && st.goneCodes.length !== short){ bad = it.name+': ขาด '+short+' ขวด ต้องเลือกรหัสที่หมด/หายให้ครบ '+short+' รหัส (เลือกไว้ '+st.goneCodes.length+')'; }
   });
   if(bad){ alert(bad); return; }
