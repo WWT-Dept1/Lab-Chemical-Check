@@ -438,55 +438,25 @@ textarea.input{resize:vertical; min-height:64px; line-height:1.5;}
 :root{--sans:'Anuphan','Noto Sans Thai',Tahoma,sans-serif;--mono:var(--sans);--bg:#f2eee7;--card:#fffdf9;--border:#e5dcd1;--border-soft:#f0ebe5;--text:#382b3b;--text-soft:#655b66;--text-faint:#786e79;--primary:#765268;--primary-dk:#493347;--primary-lt:#eee5eb;--grad-a:#765268;--grad-b:#382b3b;--radius:18px;--shadow-sm:0 5px 18px #382b3b0c;--shadow-lg:0 18px 45px #382b3b20}
 body{background:#f2eee7} .topbar:not(.wrap .topbar){max-width:1440px;padding:20px 26px;flex-wrap:wrap;gap:18px}.topbar .brand{font-size:19px;letter-spacing:.3px}.mode-switch{gap:6px;border:0;background:transparent}.mode-btn{background:#fffdf9;border:1px solid #e5dcd1;min-height:44px;padding:10px 15px;font-size:14px}.mode-btn.active{background:#493347}.wrap{max-width:1400px;padding:16px 26px 0}.header{padding:32px;border-radius:22px;background:radial-gradient(ellipse at 85% 5%,#a87b9270,transparent 48%),linear-gradient(115deg,#382b3b,#765268)}.header::after{border-color:#eed4ac}.header .htitle{font-size:clamp(23px,3vw,38px);font-weight:600;max-width:100%}.eyebrow{color:#eed4ac}.inspector-card{border-top:1px solid var(--border);padding:20px}.progress-wrap{padding:18px}.progress-track{height:10px;border-radius:20px}.progress-fill{border-radius:20px}.cat-tabs{gap:9px;flex-wrap:wrap;overflow:visible}.cat-tab{padding:10px 20px;border-radius:12px;font-size:14px}.cat-tab.active{background:#493347}.input,select.input{background:#fffdf9}.sign-bar-inner{max-width:1348px}.sign-bar{background:linear-gradient(transparent,#f2eee7 40%)}
 #viewEmployee #itemsContainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}#viewEmployee .item-card{padding:20px;margin:0;border:1px solid #e5dcd1;border-radius:20px;overflow:hidden;box-shadow:0 7px 22px #382b3b0b;transition:box-shadow .2s,transform .2s}#viewEmployee .item-card:hover{box-shadow:0 12px 28px #382b3b18}#viewEmployee .item-card::before{display:none}#viewEmployee .item-top{min-height:122px;align-items:center;gap:16px;border-bottom:1px solid #eee6dc;padding-bottom:15px}#viewEmployee .item-name{font-size:19px;font-weight:600;overflow-wrap:anywhere}#viewEmployee .item-code{background:#eee5eb;color:#493347;border:0;border-radius:6px;font-size:12px}#viewEmployee .item-expected{font-size:14px;margin-top:9px;color:#493347;font-weight:600}#viewEmployee .item-mfr{font-size:13px}#viewEmployee .item-card.is-checked{border-color:#83b69a}#viewEmployee .item-card.is-mismatch{border-color:#b98040}#viewEmployee .link-text{background:#f3ede9;color:#493347;font-weight:500}#viewEmployee .btn-mini{min-height:44px}#btnOpenContinuousScan{min-height:64px;font-size:17px;background:linear-gradient(110deg,#493347,#765268);border-radius:15px;box-shadow:0 9px 24px #49334730}.atelier-bottle{width:76px;height:104px;flex:0 0 76px;filter:drop-shadow(0 6px 5px #382b3b22)}.atelier-load{padding:16px 20px;background:#fffdf9;border:1px solid #e5dcd1;border-radius:14px;margin-bottom:16px;font-size:14px}.atelier-load button{margin-left:8px} @media(max-width:1050px){#viewEmployee #itemsContainer{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.wrap{padding:12px 13px 0}.topbar:not(.wrap .topbar){padding:14px;gap:10px}.mode-switch{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.mode-btn{justify-content:center;font-size:13px}.header{padding:23px}.cat-tab{padding:8px 12px}#viewEmployee #itemsContainer{grid-template-columns:1fr;gap:13px}#viewEmployee .item-card{padding:17px}.sign-bar-inner{gap:7px}.btn-submit{padding:13px 16px}}
+</style>
+<style>
+:root{--sans:'Anuphan','Leelawadee UI',Tahoma,sans-serif;--mono:var(--sans)}body{font-family:var(--sans);background:#f2eee7}.at-header,.at-nav{background:#fffdf9;padding:18px max(4vw,16px);display:flex;gap:12px;align-items:center}.at-header{justify-content:space-between;border-bottom:1px solid #e6dbce}.at-brand{font-size:30px;font-weight:700;letter-spacing:-.6px}.at-brand span{color:#ad8050}.at-doc{font-size:11px;letter-spacing:1.4px;color:#786b72}.at-admin,.at-scan{border:0;background:#493347;color:white;border-radius:12px;padding:14px 20px;font-weight:600;cursor:pointer}.at-nav{padding-top:10px;padding-bottom:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.at-nav button{background:#f2eee7;border:1px solid #e4d9cd;border-radius:12px;text-align:left;padding:10px 14px;color:#786b72;cursor:pointer;font-size:11px}.at-nav button span{display:block;font-size:14px;font-weight:600;color:#493347}.at-nav button.active{background:#63465d;color:#f0d9bb}.at-nav button.active span{color:white}.at-workspace.wrap{max-width:1450px;padding:24px 4vw 45px}.at-hero{display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:16px;padding:28px 36px;border-radius:24px;color:#fff;background:radial-gradient(ellipse at 84% 10%,#ad879b88,transparent 50%),linear-gradient(115deg,#382b3b,#765268);box-shadow:0 14px 30px #382b3b22;overflow:hidden}.at-hero h1{font-size:clamp(28px,4vw,45px);margin:6px 0;line-height:1.3}.at-hero small,.at-hero p{color:#f3dcc0}.at-hero .at-scan{background:#eed4ac;color:#382b3b;width:auto;margin:18px 0 0!important}.at-art{position:relative;display:grid;place-items:center;min-height:150px;color:#f4d9b0}.at-art i{position:absolute;width:160px;height:160px;border:1px solid #ffffff50;border-radius:50%;animation:atSpin 10s linear infinite}.at-art i:after{content:'';position:absolute;top:15px;left:15px;width:8px;height:8px;border-radius:50%;background:#f4d9b0}.at-art i+i{width:210px;height:110px;transform:rotate(-30deg);animation:none}.at-art svg{animation:atFloat 4s ease-in-out infinite}@keyframes atSpin{to{transform:rotate(360deg)}}@keyframes atFloat{50%{transform:translateY(-8px)}}.at-metrics{display:grid;grid-template-columns:repeat(3,1fr);background:#fffdf9;border:1px solid #e5dcd1;border-radius:17px;margin:18px 0 26px;overflow:hidden}.at-metrics>div{padding:16px 22px}.at-metrics>div+div{border-left:1px solid #e5dcd1}.at-metrics small,.at-numbers small{display:block;color:#746673}.at-metrics strong,.at-numbers strong{font-size:32px;font-weight:600;color:#493347}.at-section{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0}.at-section h2{margin:0;font-size:23px}.at-section small{letter-spacing:1.2px;color:#976b87;font-size:10px}.at-arrow{width:40px;height:40px;border-radius:50%;border:1px solid #dfd3c7;background:#fffdf9;font-size:24px;color:#63465d}.at-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}.at-rail-card{flex:0 0 260px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid #e5d8ce;border-radius:17px;padding:15px;background:linear-gradient(135deg,#fffdf9,#ede4e7);color:#382b3b;min-height:140px;scroll-snap-align:start;cursor:pointer}.at-rail-card div{min-width:0}.at-rail-card small,.at-rail-card span{display:block;font-size:12px;color:#786b72}.at-rail-card b{display:block;overflow-wrap:anywhere;font-size:15px;margin:5px 0}.at-rail-card svg{width:78px;flex-shrink:0}.at-operator{display:grid;grid-template-columns:1.1fr 1fr auto;align-items:center;gap:14px;background:#fffdf9;border:1px solid #e5dcd1;border-radius:14px;padding:14px;margin:20px 0}.at-operator label{font-size:12px}.at-operator .input{margin-top:5px}.at-progress .progress-track{margin-top:5px}.at-search{max-width:340px}.at-load{font-size:12px;color:#786b72;margin:0 0 12px}#viewEmployee #itemsContainer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}#viewEmployee #itemsContainer .item-card{padding:17px;margin:0;background:#fffdf9;border:1px solid #e5dcd1;border-radius:19px;animation:atAppear .35s both;min-width:0;box-shadow:0 5px 18px #382b3b0c}.at-identity{display:flex;align-items:center;gap:12px;min-height:132px}.at-identity>div:last-child{min-width:0}.at-identity h3{font-size:17px;line-height:1.4;margin:4px 0;overflow-wrap:anywhere}.at-bottle{width:105px;flex-shrink:0;border-radius:15px;background:radial-gradient(ellipse,#fff,#eee6e8);padding:5px}.at-bottle svg{width:100%;display:block}.at-kicker{font-size:11px;color:#976b87}.at-status{font-size:11px;color:#786b72;margin-top:7px}.at-numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#f3eee9;border-radius:12px;padding:12px;margin:14px 0 10px}.at-numbers>div+div{border-left:1px solid #dfd3c7;padding-left:12px}.at-cardbar{height:4px;border-radius:4px;background:#e8ded4;overflow:hidden;margin-bottom:12px}.at-cardbar i{display:block;height:100%;background:#976b87}.at-details{margin-top:10px;border-top:1px solid #e8ded4;padding-top:10px}.at-details summary{cursor:pointer;color:#63465d;font-weight:500;font-size:13px}.at-highlight{outline:3px solid #ad8050}.at-rail-card:hover,.at-scan:hover{transform:translateY(-2px)}@keyframes atAppear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}@media(max-width:950px){#viewEmployee #itemsContainer{grid-template-columns:repeat(2,minmax(0,1fr))}.at-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.at-brand{font-size:21px}.at-admin{font-size:12px;padding:9px}.at-header{gap:5px}.at-nav{padding:8px 12px;gap:6px}.at-nav button{padding:8px}.at-nav button span{font-size:12px}.at-workspace.wrap{padding:15px 12px 50px}.at-hero{grid-template-columns:1fr;padding:22px}.at-art{display:none}.at-metrics>div{padding:10px}.at-metrics strong{font-size:25px}.at-operator{grid-template-columns:1fr}.at-section{flex-wrap:wrap}.at-search{max-width:none}.at-hero .at-scan{width:100%;justify-content:center}#viewEmployee #itemsContainer{grid-template-columns:1fr}.at-identity{min-height:110px}}@media(prefers-reduced-motion:reduce){.at-art i,.at-art svg,#viewEmployee #itemsContainer .item-card{animation:none}}
 </style></head>
 <body>
 
-<div class="topbar">
-  <div class="brand">WWT / ATELIER · F-WWT-28</div>
-  <div class="mode-switch">
-    <button class="mode-btn" id="btnGoReceive">📥 รับเข้า</button>
-    <button class="mode-btn" id="btnGoSummary">📊 สรุปคงเหลือ</button>
-    <!-- ปุ่มสำหรับดูยอดสารเคมีคงเหลือ (วางไว้ใน class="mode-switch") -->
-    <button class="mode-btn" id="btnGoBeautifulStock" style="background: linear-gradient(135deg, #0c7d68, #074a3e); color: white; border: none; box-shadow: 0 4px 10px rgba(12, 125, 104, 0.3);">✨ ยอดคงเหลือ</button>
-    <button class="mode-btn" id="btnGoBackend">⚙ ADMIN</button>
-  </div>
-</div>
-
-<!-- ===================== หน้าพนักงาน: เช็คของ ===================== -->
-<div id="viewEmployee">
-<div class="wrap">
-
-  <div class="header card">
-    <div class="eyebrow">MONTHLY CHEMICAL AUDIT</div>
-    <h1 class="htitle">ใบตรวจนับสารเคมีและวัสดุอุปกรณ์</h1>
-    <p class="hsub" id="todayDateText">กำลังโหลดวันที่...</p>
-  </div>
-
-  <div class="card inspector-card">
-    <div class="field-row" style="margin-top:0;">
-      <label>ชื่อ-สกุลผู้ตรวจนับ (พนักงาน)</label>
-      <input type="text" class="input" id="employeeName" placeholder="พิมพ์ชื่อ-นามสกุล"/>
-    </div>
-  </div>
-
-  <div class="card progress-wrap">
-    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-    <div class="progress-num" id="progressNum">0/0</div>
-    <button class="btn-save-draft" id="btnSaveDraft">💾 บันทึกความคืบหน้า</button>
-    <div class="draft-status" id="draftStatusText"></div>
-  </div>
-
-  <button class="btn-primary btn-block" id="btnOpenContinuousScan" style="margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;">
+<header class="at-header"><div><div class="at-brand">WWT <span>/</span> ATELIER</div><div class="at-doc">CHEMICAL INVENTORY · F-WWT-28</div></div><button id="btnGoBackend" class="at-admin">ระบบตรวจสอบและอนุมัติ ↗</button></header>
+<nav class="at-nav" aria-label="โหมดปฏิบัติงาน"><button id="atHome" class="active">01<span>ตรวจนับ</span></button><button id="btnGoReceive">02<span>รับเข้า</span></button><button id="atExpiry">03<span>ตรวจสอบวันหมดอายุ</span></button><button id="atAlerts">04<span>แจ้งเตือน</span></button><button id="atStock">05<span>สรุปคงเหลือ</span></button><button id="btnGoSummary">06<span>คงเหลือรายเดือน</span></button></nav>
+<div id="viewEmployee"><div class="wrap at-workspace">
+<section class="at-hero"><div><small>01 / INVENTORY AUDIT</small><h1>ตรวจนับสารเคมี</h1><p id="todayDateText"></p>  <button class="at-scan" id="btnOpenContinuousScan" style="margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
-    สแกนต่อเนื่อง (โหมดยิงเร็ว)
+    เริ่มสแกนต่อเนื่อง
   </button>
 
-  <div class="cat-tabs" id="catTabs"></div>
-  <div id="atelierLoad" class="atelier-load" role="status">กำลังดึงรายการสารเคมีจาก Google Sheets…</div><div id="itemsContainer"></div>
-
-</div>
-
-<div class="sign-bar">
+</div><div class="at-art" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 100 100" width="108" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 35V10h25m30 0h25v25m0 30v25H65m-30 0H10V65M23 30v40m8-40v40m9-40v40m13-40v40m7-40v40m12-40v40m5-40v40M8 50h84"/></svg></div></section>
+<section class="at-metrics"><div><small>รายการสารเคมี</small><strong id="atTotal">—</strong></div><div><small>ยืนยันแล้ว</small><strong id="atChecked">—</strong></div><div><small>รอตรวจนับ</small><strong id="atPending">—</strong></div></section>
+<section class="at-collection"><div class="at-section"><div><small>REAGENT COLLECTION</small><h2>สารเคมีในทะเบียน</h2></div><div><button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:-320,behavior:'smooth'})" aria-label="เลื่อนซ้าย">‹</button> <button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:320,behavior:'smooth'})" aria-label="เลื่อนขวา">›</button></div></div><div id="atRail" class="at-rail"></div></section>
+<div class="at-operator"><label>ชื่อผู้ตรวจนับ<input class="input" id="employeeName" placeholder="ชื่อ–นามสกุล"/></label><div class="at-progress"><div class="progress-num" id="progressNum">0/0</div><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div id="draftStatusText" class="draft-status"></div></div><button class="btn-save-draft" id="btnSaveDraft">บันทึกความคืบหน้า</button></div>
+<div class="at-section"><h2>ทะเบียนสารเคมี</h2><input id="atSearch" class="input at-search" placeholder="ค้นหาชื่อหรือรหัสสารเคมี"/></div><div class="cat-tabs" id="catTabs"></div><div id="atelierLoad" role="status" class="at-load">กำลังดึงข้อมูลจาก Google Sheets…</div><div id="itemsContainer"></div></div><div class="sign-bar">
   <div class="sign-bar-inner">
     <div class="sign-status card" id="btnOpenSign">
       <div class="seal" id="employeeSeal">✎</div>
@@ -497,6 +467,7 @@ body{background:#f2eee7} .topbar:not(.wrap .topbar){max-width:1440px;padding:20p
 </div>
 </div>
 
+<div id="atReport" class="wrap hidden"><div class="at-section"><h2 id="atReportTitle"></h2><button class="btn-ghost" id="atReportBack">กลับหน้าตรวจนับ</button></div><div id="atReportBody"></div><button id="btnGoBeautifulStock" class="btn-ghost">ดูประวัติการเปิดใช้สารเคมี</button></div>
 <!-- ===================== หน้าสรุปคงเหลือรายเดือน (สาธารณะ ดูได้ทุกคน) ===================== -->
 <div id="viewSummary" class="wrap hidden">
   <div class="topbar" style="padding:8px 0 12px;">
@@ -885,6 +856,10 @@ document.getElementById('todayDateText').textContent = thaiDateStr();
 /* ============================================================
    โหลดรายการสารเคมี (หน้าพนักงาน)
    ============================================================ */
+function atMatches(it){var q=document.getElementById('atSearch').value.trim().toLowerCase();return !q||[it.name,it.code,it.manufacturer].join(' ').toLowerCase().includes(q);}
+function atBottle(it,idx){var n=String(it.name||'').toLowerCase(),dark=n.includes('phenanthroline'), cap=dark?'#282830':n.includes('silver sulfate')||n.includes('silver sulphate')?'#a52234':'#263781';return '<svg viewBox="0 0 148 174" aria-label="ภาพประกอบรูปทรงขวด ไม่ใช่ฉลากจริง"><ellipse cx="74" cy="162" rx="53" ry="7" fill="#382b3b" opacity=".12"/><path d="M43 39V28h62v11Q105 46 119 54Q130 62 130 78v65q0 15-15 15H33q-15 0-15-15V78Q18 62 29 54Q43 46 43 39Z" fill="'+(dark?'#303039':'#faf9f7')+'" stroke="#c9c2bc"/><rect x="37" y="10" width="74" height="39" rx="6" fill="'+cap+'"/>'+Array.from({length:12},function(_,i){return '<path d="M'+(42+i*5.5)+' 16v25" stroke="white" stroke-opacity=".18" stroke-width="2"/>';}).join('')+'<rect x="22" y="83" width="104" height="59" rx="3" fill="#fff"/><text x="74" y="97" font-size="6" font-weight="700" text-anchor="middle" fill="#382b3b">'+esc(String(it.name||'').slice(0,25))+'</text><path d="M29 111h90m-90 4h65m-65 4h80" stroke="#b4aab2" stroke-width=".7"/><path d="M28 130h92" stroke="'+cap+'" stroke-width="2"/><text x="74" y="137" font-size="6" text-anchor="middle" fill="'+cap+'">'+esc(String(it.manufacturer||'').slice(0,25))+'</text></svg>';}
+function atRail(){var rail=document.getElementById('atRail'),pos=rail.scrollLeft;rail.innerHTML='';STATE.items.forEach(function(it,i){var st=STATE.itemState[i];if(!st)return;var b=document.createElement('button');b.className='at-rail-card';b.innerHTML='<div><small>'+esc(it.code)+'</small><b>'+esc(it.name)+'</b><span>'+esc(it.qty)+' '+esc(it.unit||'ขวด')+' · '+(st.checked?'ยืนยันแล้ว':'รอตรวจ')+'</span></div>'+atBottle(it,i);b.onclick=function(){STATE.activeCat='ทั้งหมด';document.getElementById('atSearch').value='';renderCatTabs();renderItems();var c=document.getElementById('chem'+i);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('at-highlight');}};rail.appendChild(b);});rail.scrollLeft=pos;}
+document.getElementById('atSearch').addEventListener('input',renderItems);
 google.script.run.withSuccessHandler(function(items){
   if(!Array.isArray(items)){document.getElementById('atelierLoad').textContent='ข้อมูลจากเซิร์ฟเวอร์ผิดรูปแบบ';return;}
   document.getElementById('atelierLoad').textContent=items.length?'เชื่อมต่อ Google Sheets แล้ว · '+items.length+' รายการ':'ไม่พบรายการใน MasterItems';
@@ -930,9 +905,11 @@ function composeRemark(st){
 function renderItems(){
   var container = document.getElementById('itemsContainer');
   container.innerHTML='';
+  atRail();
   STATE.items.forEach(function(it, idx){
     var cat = categoryOf(it.code);
     if(STATE.activeCat!=='ทั้งหมด' && cat!==STATE.activeCat) return;
+    if(!atMatches(it)) return;
     var st = STATE.itemState[idx];
     var entered = st.actualQty!==null && st.actualQty!=='' && st.actualQty!==undefined;
     var mismatch = entered && Number(st.actualQty) !== Number(it.qty);
@@ -953,8 +930,13 @@ function renderItems(){
         '<div class="item-mfr">'+esc(it.manufacturer)+'</div>'+
         '<div class="item-expected">เอกสารระบุคงเหลือ '+it.qty+' '+esc(unit)+'</div>'+
       '</div>';
-    var bottle=document.createElement('div');bottle.className='atelier-bottle';bottle.setAttribute('aria-hidden','true');bottle.innerHTML='<svg viewBox="0 0 76 104" width="76" height="104"><rect x="17" y="4" width="42" height="20" rx="5" fill="#33476f"/><path d="M17 24H59L67 36V90Q67 100 57 100H19Q9 100 9 90V36Z" fill="#f5f4f1" stroke="#d9d3ca"/><rect x="13" y="42" width="50" height="41" rx="3" fill="#fff" stroke="#e7e1d8"/><path d="M20 52H56M20 58H48M20 64H53" stroke="#897f8b" stroke-width="2"/><path d="M20 74H56" stroke="#33476f" stroke-width="3"/></svg>';top.insertBefore(bottle,top.firstChild);
+    card.id='chem'+idx;
+    var identity=document.createElement('div');identity.className='at-identity';
+    identity.innerHTML='<div class="at-bottle">'+atBottle(it,idx)+'</div><div><small class="at-kicker">'+esc(it.code)+' / '+esc(cat)+'</small><h3>'+esc(it.name)+'</h3><small>'+esc(it.manufacturer)+'</small><div class="at-status">'+(st.checked?'ยืนยันแล้ว': 'รอตรวจนับ')+'</div></div>';
+    top=identity;
     card.appendChild(top);
+    var nums=document.createElement('div');nums.className='at-numbers';nums.innerHTML='<div><small>ยอดในเอกสาร</small><strong>'+esc(it.qty)+'</strong> '+esc(unit)+'</div><div><small>นับได้</small><strong>'+(entered?esc(st.actualQty):'—')+'</strong> '+esc(unit)+'</div>';card.appendChild(nums);
+    var fill=document.createElement('div');fill.className='at-cardbar';fill.innerHTML='<i style="width:'+Math.min(100,Math.max(0,Number(it.qty)>0?Number(st.actualQty||0)/Number(it.qty)*100:st.checked?100:0))+'%"></i>';card.appendChild(fill);
 
     if(it.productCodes && it.productCodes.length && it.productCodes[0]!=='-' && qrOk){
       var chipsLabel=document.createElement('div');
@@ -1023,7 +1005,7 @@ function renderItems(){
     grid.className='item-grid';
     grid.innerHTML =
       '<div class="field-row" style="grid-column:1/-1;"><label>หมายเหตุเพิ่มเติม</label>'+
-        '<input type="text" class="input remark-input" data-idx="'+idx+'" value="'+esc(st.remark)+'" placeholder="-"'+(qrOk?'':' disabled')+'/></div>';
+        '<input type="text" class="input remark-input" data-idx="'+idx+'" value="'+esc(st.remark)+'" placeholder="-"'+(qrOk||st.manualOpen?'':' disabled')+'/></div>';
     card.appendChild(grid);
 
     if(mismatch){
@@ -1149,7 +1131,10 @@ function renderItems(){
       '<button class="btn-mini btn-send-codereq" data-idx="'+idx+'">ส่งคำขอแก้ไข</button>';
     card.appendChild(codeReqBox);
 
-    container.appendChild(card);
+    var detail=document.createElement('details');detail.className='at-details';detail.open=!!st.atExpanded||!!st.manualOpen||!!mismatch||!hasQr||!!st.qrVerified;
+    var summary=document.createElement('summary');summary.textContent='รายละเอียดและเครื่องมือเพิ่มเติม';detail.appendChild(summary);
+    Array.from(card.children).slice(3).forEach(function(el){if(el.classList.contains('qr-gate')||el.classList.contains('qr-verified-strip'))return;detail.appendChild(el);});
+    detail.addEventListener('toggle',function(){st.atExpanded=detail.open;});card.appendChild(detail);container.appendChild(card);
   });
 
   container.querySelectorAll('.btn-scan-qr').forEach(function(btn){
@@ -1255,7 +1240,7 @@ function updateProgress(){
   var total = STATE.items.length;
   var touched = Object.keys(STATE.itemState).filter(function(k){ return STATE.itemState[k].checked===true; }).length;
   document.getElementById('progressFill').style.width = total? (touched/total*100)+'%':'0%';
-  document.getElementById('progressNum').textContent = touched+'/'+total+' ยืนยันแล้ว';
+  document.getElementById('progressNum').textContent = touched+'/'+total+' ยืนยันแล้ว'; document.getElementById('atTotal').textContent=total;document.getElementById('atChecked').textContent=touched;document.getElementById('atPending').textContent=Math.max(0,total-touched);
   checkSubmitEnabled();
 }
 function checkSubmitEnabled(){
@@ -2427,7 +2412,7 @@ document.getElementById('btnSuccessClose').onclick=function(){ window.location.r
 var CURRENT_VIEW = 'emp';
 function showView(name){
   if(CURRENT_VIEW === 'receive' && name !== 'receive'){ stopRscanScanner(); }
-  CURRENT_VIEW = name;
+  CURRENT_VIEW = name; document.getElementById('atReport').classList.toggle('hidden',name!=='atReport'); document.querySelectorAll('.at-nav button').forEach(function(b){b.classList.toggle('active',b.id===({emp:'atHome',receive:'btnGoReceive',summary:'btnGoSummary'}[name]||''));});
   document.getElementById('viewEmployee').classList.toggle('hidden', name!=='emp');
   document.getElementById('viewSummary').classList.toggle('hidden', name!=='summary');
   document.getElementById('viewBackendGate').classList.toggle('hidden', name!=='gate');
@@ -3044,5 +3029,10 @@ document.getElementById('btnReceiveSave').onclick = function() {
   }
 })();
 </script>
-</body>
+<script>
+(function(){
+ document.getElementById('atHome').onclick=document.getElementById('atReportBack').onclick=function(){showView('emp');};
+ function report(kind,btn){showView('atReport');btn.classList.add('active');var title=document.getElementById('atReportTitle'),body=document.getElementById('atReportBody');title.textContent=({expiry:'วันหมดอายุจากการรับเข้าล่าสุด',alerts:'แจ้งเตือนยอดคงเหลือ',stock:'สรุปรายการคงเหลือปัจจุบัน'})[kind];body.textContent='กำลังโหลดข้อมูลจริง…';google.script.run.withSuccessHandler(function(data){if(CURRENT_VIEW!=='atReport'||!btn.classList.contains('active'))return;var rows=(data.items||[]).filter(function(it){return kind!=='alerts'||it.status==='low'||it.status==='out';});body.innerHTML=(kind==='expiry'?'<p>ข้อมูลวันหมดอายุจากการรับเข้าล่าสุดของแต่ละรายการเท่านั้น ไม่ใช่วันหมดอายุรายขวด</p>':'')+'<div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>รหัส</th><th>สารเคมี</th><th>คงเหลือ</th><th>'+ (kind==='expiry'?'วันหมดอายุล่าสุด':'สถานะ')+'</th></tr></thead><tbody>'+rows.map(function(it){return '<tr><td>'+esc(it.code)+'</td><td>'+esc(it.name)+'</td><td>'+esc(it.qty)+' '+esc(it.unit)+'</td><td>'+esc(kind==='expiry'?(it.lastReceived&&it.lastReceived.expiry||'ไม่มีข้อมูล'):(it.status==='out'?'หมด':it.status==='low'?'ต่ำกว่าหรือเท่าจุดเตือน':'ปกติ'))+'</td></tr>';}).join('')+'</tbody></table></div>'+(rows.length?'':'<p>ไม่พบรายการ</p>');}).withFailureHandler(function(e){body.textContent='โหลดข้อมูลไม่สำเร็จ: '+(e.message||e);}).getStockBalance();}
+ [['atExpiry','expiry'],['atAlerts','alerts'],['atStock','stock']].forEach(function(pair){var btn=document.getElementById(pair[0]);btn.onclick=function(){report(pair[1],btn);};});
+})();</script></body>
 </html>
