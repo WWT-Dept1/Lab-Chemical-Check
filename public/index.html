@@ -459,21 +459,49 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
 #viewEmployee .at-hero #btnOpenContinuousScan:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 #viewEmployee .at-hero #btnOpenContinuousScan:disabled { opacity:.55; cursor:not-allowed; }
 </style>
-</head>
+<style id="atelier-scanner-v2">
+#modalQrScan,#modalContinuousScan{background:rgba(27,20,29,.78);backdrop-filter:blur(9px);}
+#modalQrScan .scanner-shell{max-width:960px!important;width:min(96vw,960px);padding:0!important;border:0!important;border-radius:22px!important;background:#faf7f1;overflow:auto;box-shadow:0 30px 90px #160e1b66;}
+.scanner-heading,.continuous-heading{position:relative;background:#382b3b!important;color:#fff;padding:24px 72px 24px 26px!important;}
+.scanner-kicker,.scanner-label{font-size:11px;font-weight:700;letter-spacing:1.5px;color:#99764f;display:flex;justify-content:space-between;gap:10px;}
+.scanner-heading .scanner-kicker{color:#eed4ac;margin-bottom:9px;}
+.scanner-heading .modal-title,.continuous-heading .modal-title{color:#fff!important;font-size:23px!important;line-height:1.4;}
+.scanner-heading .modal-sub,.continuous-heading .modal-sub{color:#e3d4df!important;margin:6px 0 0;}
+#closeQrScan,#closeContinuousScan{background:#f5ddb7!important;color:#382b3b!important;width:42px;height:42px;border-radius:12px;}
+.scanner-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:22px;padding:24px;align-items:start;}
+.scanner-visual{min-width:0;}.scanner-controls{border:1px solid #e6d8c6;background:white;border-radius:16px;padding:20px;min-width:0;}
+.scanner-instruction{font-size:19px;font-weight:600;line-height:1.5;margin:14px 0;color:#382b3b;}
+#qrScanMsg,#cScanMsg,#rscanMsg{overflow-wrap:anywhere;line-height:1.6;padding:12px;background:#f2ede6;border-radius:10px;margin:10px 0!important;}
+#qrManualInput,#cScanManualInput,#rscanManualInput{min-width:0;min-height:48px;background:#fff!important;}
+#qrManualSubmit,#btnRscanSave{background:#f5ddb7!important;color:#382b3b!important;box-shadow:none!important;min-height:48px;}
+#modalQrScan .scanbox-tip,#modalContinuousScan .scanbox-tip,#viewReceive .scanbox-tip{background:#171219c9;padding:10px 12px;bottom:0;line-height:1.5;}
+#modalContinuousScan .scanner-continuous{max-width:940px!important;background:#faf7f1!important;}
+.continuous-camera{margin:16px 20px 0;border-radius:16px;overflow:hidden;}.continuous-controls{margin:0 20px;background:#fff;border-radius:0 0 14px 14px;}.history-label{padding:12px 24px 4px;}.continuous-heading{padding-right:24px!important;}
+#viewReceive .rscan-header{background:#382b3b!important;}.receive-workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr);gap:20px;align-items:start;}.receive-side{min-width:0;}.receive-camera{min-width:0;}
+@media(max-width:680px){.scanner-workspace,.receive-workspace{grid-template-columns:1fr;gap:12px;}.scanner-workspace{padding:14px;}.scanner-heading{padding:18px 60px 18px 16px!important;}.scanner-heading .modal-title{font-size:19px!important;}.scanner-controls{padding:14px;}.continuous-camera{margin:10px 10px 0;}.continuous-controls{margin:0 10px;}}
+</style>
+<style id="atelier-elevation">
+:root{--sans:'Anuphan','Noto Sans Thai',Tahoma,sans-serif;--mono:var(--sans);--bg:#f4f0eb;--card:#fffdfa;--text:#322635;--text-soft:#665766;--text-faint:#756777;--primary:#69495f;--primary-dk:#382b3b;--primary-lt:#eee5eb;--border:#e2d8d0;--border-soft:#f0e9e2;--ok:#24664e;--warn:#885411;--er:#a02d39}
+body{background:radial-gradient(ellipse at 100% 0,#e8dce7 0,transparent 42%),#f4f0eb;font-family:var(--sans)}button,input,select,textarea{font-family:inherit!important}button{touch-action:manipulation}button:not(:disabled):hover{filter:brightness(1.045)}
+.at-header{background:#382b3b;color:#fffdf9;padding:20px 4vw;border:0}.at-brand{font-size:clamp(22px,3vw,34px);letter-spacing:-.7px}.at-doc{color:#ead2b4}.at-admin{background:#f5ddb7!important;color:#382b3b!important;border-radius:7px;font-weight:700}.at-nav{padding:10px 4vw;background:#382b3b;gap:3px}.at-nav button{border:0;border-bottom:3px solid transparent;background:transparent;color:#d8c7d4;border-radius:0;font-weight:500;padding:12px 10px}.at-nav button span{color:#fff7ef;font-size:14px}.at-nav button.active{background:#ffffff12;border-bottom-color:#f5ddb7;color:#f5ddb7}.at-nav button.active span{color:#fff}.workspace-top{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:stretch;margin-bottom:24px}.at-hero{grid-row:span 2;border-radius:24px;min-height:240px;padding:30px;background:radial-gradient(ellipse at 90% 20%,#9d718b99,transparent 55%),linear-gradient(135deg,#382b3b,#5d4156)}.at-operator{margin:0;grid-template-columns:1fr auto;align-content:center;border-radius:20px;padding:20px}.at-operator label{grid-column:1/-1}.at-metrics{margin:0;border-radius:20px;align-items:center}.at-metrics>div{padding:13px}.at-metrics strong{font-size:38px}.at-collection{padding:18px 22px;background:#fffdfa;border:1px solid var(--border);border-radius:24px;margin-bottom:28px}.at-rail-card{background:#f6f0ed;border:1px solid #e6dad5;min-height:115px;flex-basis:240px;border-radius:12px}.at-rail-card:hover{border-color:#a87c97}.at-section h2{font-weight:650}.cat-tab{box-shadow:none;border-radius:7px}.cat-tab.active{color:#fff}.at-load{font-size:13px}#viewEmployee #itemsContainer .item-card{padding:0!important;overflow:hidden;border-radius:22px!important;box-shadow:0 9px 28px #382b3b0e;transition:transform .22s,box-shadow .22s}#viewEmployee #itemsContainer .item-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #382b3b20}.at-identity{min-height:165px;background:linear-gradient(145deg,#e9dce6,#faf5ed 68%);padding:18px;align-items:center}.at-bottle{width:106px;background:transparent;padding:0}.at-identity h3{font-size:18px;font-weight:650}.at-numbers{margin:0!important;padding:15px 20px!important;border-radius:0;background:#fffdfa}.at-cardbar{margin:0 20px 15px}.item-card> :not(.at-identity):not(.at-numbers):not(.at-cardbar){margin-left:16px!important;margin-right:16px!important}.item-card> :last-child{margin-bottom:16px!important}.item-card .btn-primary,.item-card .btn-mini{background:#493347;color:#fff!important;min-height:44px;box-shadow:none}.at-status{color:#594554;font-weight:600}.item-card.is-checked .at-identity{background:linear-gradient(135deg,#dcece3,#f7f6ee)}.sign-bar-inner{background:#fffdfa;border:1px solid var(--border);padding:10px;border-radius:16px;box-shadow:0 -8px 28px #382b3b18}.btn-submit,.btn-primary,.btn-mini{background:#493347;color:#fff}.btn-ghost,.mode-btn{color:#493347}.btn-primary:disabled,.btn-submit:disabled{opacity:.5}.input{min-height:44px;color:var(--text);background:#fffdfa}.input:focus{border-color:#8f6383;box-shadow:0 0 0 3px #ab8ba532}.modal-overlay{background:#211923b8;backdrop-filter:blur(8px)}.modal-overlay .modal-box{border:0;box-shadow:0 30px 80px #21192355;border-radius:20px}.modal-title{font-weight:650}.modal-close{z-index:8}.sheet-heading{background:linear-gradient(110deg,#382b3b,#69495f);color:#fff;padding:25px 65px 25px 28px}.sheet-heading .modal-title{font-size:clamp(21px,3vw,30px);color:#fff;margin:6px 0}.sheet-heading .modal-sub{color:#f0dce8;margin:0}.sheet-kicker{font-size:11px;letter-spacing:1.5px;font-weight:650;color:#a17b63}.sheet-heading .sheet-kicker{color:#f5ddb7}#modalReviewDetail .modal-box,#modalMonthDetail .modal-box{width:min(96vw,1360px);max-width:1360px;max-height:94vh;padding:0!important;overflow:auto;background:#f4f0eb}#modalReviewDetail .modal-close,#modalMonthDetail .modal-close{background:#f5ddb7;color:#382b3b}.review-work{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding:22px}.review-records{min-width:0}.review-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 15px}.review-toolbar h3{margin:0;flex-basis:100%;font-size:22px}.review-toolbar .input{flex:1;min-width:140px;width:auto}.review-toolbar label,.month-toolbar label{font-size:13px;color:#493347;display:flex;align-items:center;gap:5px}#modalReviewDetail #detailItemsContent{max-height:58vh!important;display:flex!important;flex-direction:column;gap:9px;padding-right:5px;margin:0!important}#detailItemsContent>.link-text{display:none!important}#modalReviewDetail .detail-item{display:grid;grid-template-columns:minmax(0,1fr) 1fr;gap:6px 20px;background:#fffdfa;padding:16px 18px;border-radius:10px;border-left:4px solid #ac93a5}#modalReviewDetail .detail-item.disc{border-left-color:#a66c22;background:#fff7e6}.detail-item-name{grid-column:1/-1;font-size:16px}.detail-item-row{margin:0;flex-wrap:wrap;font-size:13px}.detail-item-row:first-of-type{font-weight:600}.detail-item-edit{grid-column:1/-1}.link-edit-item{justify-self:start}.review-side{align-self:start;position:sticky;top:10px;border:1px solid var(--border);background:#fffdfa;border-radius:18px;padding:20px}.review-side h3{font-size:21px;margin:8px 0}.review-side p{font-size:13px;color:var(--text-soft)}#reviewTotals{display:grid;gap:8px;margin:18px 0}#reviewTotals>div{background:#f2e9ed;border-radius:10px;padding:12px;color:#493347}#reviewTotals strong{font-size:26px;margin-right:8px}#detailApproveSection{background:none!important;padding:0!important}#btnOpenReviewerSign{background:#493347;color:#fff;min-height:50px}.month-toolbar{display:flex;align-items:center;gap:18px;padding:20px 26px 0;flex-wrap:wrap}.month-toolbar .input{max-width:440px;flex:1}.month-toolbar+div{padding:20px 26px}.archive-group h3{margin:22px 0 12px;font-size:21px;border-bottom:1px solid #d7c9d0;padding-bottom:8px}.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.archive-item{background:#fffdfa;border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0}.archive-item.disc-row{border-left:4px solid #ad7433}.archive-identity{display:flex;justify-content:space-between;gap:8px;color:#705465;font-size:12px}.archive-identity b{font-size:11px;font-weight:600;color:#24664e}.disc-row .archive-identity b{color:#885411}.archive-item h4{font-size:17px;line-height:1.4;margin:9px 0 3px;overflow-wrap:anywhere}.archive-item small{color:#665766}.archive-qty{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f4eeeb;padding:12px;border-radius:8px;margin:14px 0}.archive-qty small{display:block;font-size:11px}.archive-qty strong{font-size:26px;line-height:1.2;color:#493347}.archive-item details{font-size:13px;overflow-wrap:anywhere}.archive-item summary{cursor:pointer;color:#493347;font-weight:650}.archive-item details p{margin:9px 0}.code-pill{white-space:normal;overflow-wrap:anywhere}.code-pill.open{color:white;background:#69495f}#modalMonthDetail .stat-chip{background:#fffdfa;text-align:left;padding:18px;border-top:0;border-left:4px solid #8b657d}.stat-chip .s-num{font-size:34px}.stat-chip .s-lbl{font-size:12px}.stat-chip.warn{background:#fff0d8!important;border-left-color:#a66c22!important}.continuous-work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:18px;padding:20px;flex:1;min-height:0;overflow:auto}.continuous-left,.continuous-right{min-width:0}.continuous-camera{height:52vh;max-height:480px;margin:0!important}.continuous-controls{margin:0!important;padding:15px!important}.continuous-right{background:#fffdfa;border:1px solid var(--border);border-radius:15px;padding:12px}#cScanHistory{max-height:65vh!important;border:0!important}.scanner-continuous{max-width:1200px!important;width:96vw!important;height:auto!important;max-height:96vh!important;margin:auto;border-radius:20px!important}.scanner-shell{max-width:1050px!important}.scanner-controls{background:#fffdfa}.scanner-label{color:#684b5c}.continuous-heading .modal-close{flex-shrink:0}.rscan-header{padding:26px!important}.receive-workspace{grid-template-columns:1.25fr 1fr}.rscan-cam{max-height:450px}.rscan-footer{background:#fffdfa}.rscan-save-btn{background:#493347!important;color:white!important}.admin-side{border-radius:18px}.admin-focus{background:linear-gradient(125deg,#382b3b,#69495f)}.admin-secondary>div{border-radius:12px}.admin-archive .month-card,#publicSummaryContent .month-card{min-height:150px;border-radius:12px}.admin-main #pendingContent .list-row{border-radius:10px}.modal-overlay:not(#modalQrScan):not(#modalContinuousScan):not(#modalReviewDetail):not(#modalMonthDetail):not(#modalBeautifulStock) .modal-box{padding:26px;background:#fffdfa;border-top:5px solid #69495f}.modal-overlay .sigpad-wrap{background:#fffdfa;border-color:#b9a4b4}.report-mast{background:#382b3b;color:#fff}.report-mast small{color:#f5ddb7}.report-mast .mode-btn{background:#f5ddb7;color:#382b3b}.at-report-card{background:#fffdfa}.summary-table th{background:#493347!important}.summary-table-wrap{overflow:auto}.archive-item,.review-side,.continuous-right{animation:atAppear .32s both}
+@media(max-width:1050px){.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-top{grid-template-columns:1fr 1fr}.at-hero{grid-column:1/-1;grid-row:auto;min-height:200px}.review-work{grid-template-columns:minmax(0,1fr) 280px}}
+@media(max-width:720px){.at-header{padding:15px 14px}.at-nav{grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 10px 10px}.at-nav button span{font-size:12px}.workspace-top{grid-template-columns:1fr;gap:10px}.at-hero{grid-column:auto;min-height:0;padding:20px;grid-template-columns:1fr}.at-art{display:none}.at-operator{padding:14px}.at-collection{padding:12px}.at-metrics>div{padding:9px}.at-metrics small{font-size:11px}.at-metrics strong{font-size:28px}.review-work,.continuous-work,.receive-workspace{grid-template-columns:1fr;padding:12px;gap:12px}.review-side{position:static}#modalReviewDetail #detailItemsContent{max-height:none!important}#modalReviewDetail .detail-item{grid-template-columns:1fr}#modalReviewDetail .detail-item-name{grid-column:auto}.review-toolbar .input{width:100%;flex-basis:100%}.archive-grid{grid-template-columns:1fr}.month-toolbar{padding:14px}.month-toolbar+div{padding:14px}.sheet-heading{padding:18px 55px 18px 16px}.continuous-camera{height:40vh;min-height:220px}.scanner-continuous{width:100vw!important;max-height:100dvh!important;border-radius:0!important}.continuous-heading{padding:16px!important}.continuous-right{padding:10px}#cScanHistory{max-height:25vh!important}.sign-bar-inner{padding:7px}.at-admin{font-size:12px}.at-identity{min-height:125px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
 <body>
 
 <header class="at-header"><div><div class="at-brand">WWT <span>/</span> ATELIER</div><div class="at-doc">CHEMICAL INVENTORY · F-WWT-28</div></div><button id="btnGoBackend" class="at-admin">ระบบตรวจสอบและอนุมัติ ↗</button></header>
 <nav class="at-nav" aria-label="โหมดปฏิบัติงาน"><button id="atHome" class="active">01<span>ตรวจนับ</span></button><button id="btnGoReceive">02<span>รับเข้า</span></button><button id="atExpiry">03<span>ตรวจสอบวันหมดอายุ</span></button><button id="atAlerts">04<span>แจ้งเตือน</span></button><button id="atStock">05<span>สรุปคงเหลือ</span></button><button id="btnGoSummary">06<span>คงเหลือรายเดือน</span></button></nav>
-<div id="viewEmployee"><div class="wrap at-workspace">
+<div id="viewEmployee"><div class="wrap at-workspace"><div class="workspace-top">
 <section class="at-hero"><div><small>01 / INVENTORY AUDIT</small><h1>ตรวจนับสารเคมี</h1><p id="todayDateText"></p>  <button class="at-scan" id="btnOpenContinuousScan" style="margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
     เริ่มสแกนต่อเนื่อง
   </button>
 
 </div><div class="at-art" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 100 100" width="108" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 35V10h25m30 0h25v25m0 30v25H65m-30 0H10V65M23 30v40m8-40v40m9-40v40m13-40v40m7-40v40m12-40v40m5-40v40M8 50h84"/></svg></div></section>
-<section class="at-metrics"><div><small>รายการสารเคมี</small><strong id="atTotal">—</strong></div><div><small>ยืนยันแล้ว</small><strong id="atChecked">—</strong></div><div><small>รอตรวจนับ</small><strong id="atPending">—</strong></div></section>
-<section class="at-collection"><div class="at-section"><div><small>REAGENT COLLECTION</small><h2>สารเคมีในทะเบียน</h2></div><div><button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:-320,behavior:'smooth'})" aria-label="เลื่อนซ้าย">‹</button> <button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:320,behavior:'smooth'})" aria-label="เลื่อนขวา">›</button></div></div><div id="atRail" class="at-rail"></div></section>
 <div class="at-operator"><label>ชื่อผู้ตรวจนับ<input class="input" id="employeeName" placeholder="ชื่อ–นามสกุล"/></label><div class="at-progress"><div class="progress-num" id="progressNum">0/0</div><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div id="draftStatusText" class="draft-status"></div></div><button class="btn-save-draft" id="btnSaveDraft">บันทึกความคืบหน้า</button></div>
+<section class="at-metrics"><div><small>รายการสารเคมี</small><strong id="atTotal">—</strong></div><div><small>ยืนยันแล้ว</small><strong id="atChecked">—</strong></div><div><small>รอตรวจนับ</small><strong id="atPending">—</strong></div></section>
+</div><section class="at-collection"><div class="at-section"><div><small>REAGENT COLLECTION</small><h2>สารเคมีในทะเบียน</h2></div><div><button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:-320,behavior:'smooth'})" aria-label="เลื่อนซ้าย">‹</button> <button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:320,behavior:'smooth'})" aria-label="เลื่อนขวา">›</button></div></div><div id="atRail" class="at-rail"></div></section>
 <div class="at-section"><h2>ทะเบียนสารเคมี</h2><input id="atSearch" class="input at-search" placeholder="ค้นหาชื่อหรือรหัสสารเคมี"/></div><div class="cat-tabs" id="catTabs"></div><div id="atelierLoad" role="status" class="at-load">กำลังดึงข้อมูลจาก Google Sheets…</div><div id="itemsContainer"></div></div><div class="sign-bar">
   <div class="sign-bar-inner">
     <div class="sign-status card" id="btnOpenSign">
@@ -562,10 +590,10 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
 
 <!-- ===== Modal: สแกน QR/บาร์โค้ดยืนยันตัวสารเคมี ===== -->
 <div class="modal-overlay" id="modalQrScan">
-  <div class="modal-box">
-    <button class="modal-close" id="closeQrScan">✕</button>
+  <div class="modal-box scanner-shell">
+    <div class="scanner-heading"><span class="scanner-kicker">ATELIER / 01 · BOTTLE VERIFICATION</span><button class="modal-close" id="closeQrScan" aria-label="ปิด">✕</button>
     <div class="modal-title" id="qrScanTitle">สแกน QR/บาร์โค้ดยืนยัน</div>
-    <div class="modal-sub" id="qrScanSub">เล็งกล้องไปที่ QR/บาร์โค้ดบนขวดสารเคมี</div>
+    <div class="modal-sub" id="qrScanSub">เล็งกล้องไปที่ QR/บาร์โค้ดบนขวดสารเคมี</div></div><div class="scanner-workspace"><div class="scanner-visual"><div class="scanner-label"><span>01 / CAMERA</span><span>BARCODE · QR</span></div>
     <div style="position:relative;border-radius:12px;overflow:hidden;margin-top:10px;height:52vh;min-height:240px;max-height:360px;">
       <div class="scanbox" id="qrScanBox">
         <div id="qrReaderBox" style="width:100%;height:100%;"></div>
@@ -578,26 +606,26 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
         <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเขียว ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
       </div>
     </div>
-    <div id="qrScanMsg" style="font-size:12.5px;font-weight:600;text-align:center;margin-top:10px;min-height:18px;"></div>
-    <div class="modal-sub" style="margin-top:6px;">หรือพิมพ์รหัสด้วยตนเองหากกล้องสแกนไม่ได้</div>
+    </div><div class="scanner-controls"><div class="scanner-label"><span>02 / VERIFICATION</span></div><div class="scanner-instruction">สแกนรหัสประจำขวดเพื่อยืนยันรายการที่เลือก</div><div id="qrScanMsg" style="font-size:12.5px;font-weight:600;text-align:center;margin-top:10px;min-height:18px;"></div>
+    <div class="modal-sub" style="margin-top:6px;">กรอกรหัสด้วยตนเอง หากไม่สามารถใช้กล้องได้</div>
     <div style="display:flex;gap:8px;margin-top:6px;">
       <input type="text" class="input" id="qrManualInput" placeholder="พิมพ์รหัส เช่น 01121-2026-13"/>
       <button class="btn-primary" id="qrManualSubmit" style="flex-shrink:0;">ยืนยัน</button>
     </div>
-  </div>
+  </div></div></div>
 </div>
 
 <!-- ===== Modal: สแกนต่อเนื่อง (โหมดยิงเร็วแบบห้างสรรพสินค้า) ===== -->
 <div class="modal-overlay" id="modalContinuousScan" style="align-items:stretch;">
-  <div class="modal-box" style="max-width:640px;width:100%;height:100%;max-height:100vh;border-radius:0;display:flex;flex-direction:column;padding:0;">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;flex-shrink:0;">
+  <div class="modal-box scanner-continuous" style="max-width:640px;width:100%;height:100%;max-height:100vh;border-radius:0;display:flex;flex-direction:column;padding:0;">
+    <div class="continuous-heading" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;flex-shrink:0;">
       <div>
-        <div class="modal-title" style="margin:0;">📷 สแกนต่อเนื่อง</div>
+        <div class="modal-title" style="margin:0;">สแกนต่อเนื่อง</div>
         <div class="modal-sub" style="margin:2px 0 0;">เล็งกล้องไปที่ QR บนขวด ทีละใบต่อเนื่องได้เลย ไม่ต้องกดปิดหน้าจอ</div>
       </div>
       <button class="modal-close" id="closeContinuousScan" style="position:static;">✕</button>
     </div>
-    <div style="position:relative;flex:1;min-height:260px;">
+    <div class="continuous-work"><div class="continuous-left"><div class="continuous-camera" style="position:relative;flex:1;min-height:260px;">
       <div class="scanbox" id="cScanBox" style="position:absolute;inset:0;">
         <div id="cScanReaderBox" style="width:100%;height:100%;"></div>
         <div class="scanbox-corner tl"></div><div class="scanbox-corner tr"></div>
@@ -609,13 +637,13 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
         <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเขียว ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
       </div>
     </div>
-    <div style="padding:10px 16px;flex-shrink:0;">
+    <div class="continuous-controls" style="padding:10px 16px;flex-shrink:0;"><div class="scanner-label">02 / ผลการอ่านรหัส</div>
       <div id="cScanMsg" style="font-size:14px;font-weight:700;text-align:center;min-height:22px;color:var(--text-soft);">เล็งกล้องไปที่ QR/บาร์โค้ด...</div>
       <div style="display:flex;gap:8px;margin-top:8px;">
         <input type="text" class="input" id="cScanManualInput" placeholder="หรือพิมพ์รหัสเอง แล้วกด Enter"/>
       </div>
     </div>
-    <div id="cScanHistory" style="flex-shrink:0;max-height:26vh;overflow-y:auto;border-top:1px solid var(--border);padding:8px 16px 16px;"></div>
+    </div><div class="continuous-right"><div class="scanner-label history-label">03 / รายการที่สแกนแล้ว</div><div id="cScanHistory" style="flex-shrink:0;max-height:26vh;overflow-y:auto;border-top:1px solid var(--border);padding:8px 16px 16px;"></div></div></div>
   </div>
 </div>
 
@@ -628,12 +656,12 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
 
   <div class="card rscan-header" style="border:none; border-radius:var(--radius); margin-bottom:14px; box-shadow:var(--shadow-md);">
     <div>
-      <div class="modal-title">📥 สแกนรับเข้าสารเคมี</div>
+      <div class="modal-title">สแกนรับเข้าสารเคมี</div>
       <div class="modal-sub">เล็งกล้องไปที่บาร์โค้ด/QR บนกล่อง รายการจะเด้งเข้าระบบให้อัตโนมัติ</div>
     </div>
   </div>
 
-  <div class="card" style="overflow:hidden; margin-bottom:14px; padding:0;">
+  <div class="receive-workspace"><div class="card receive-camera" style="overflow:hidden; margin-bottom:14px; padding:0;">
     <div class="rscan-cam" id="rscanCam">
       <div id="rscanReaderBox" style="width:100%;height:100%;"></div>
       <div class="rscan-corner tl"></div><div class="rscan-corner tr"></div>
@@ -650,7 +678,7 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
     </div>
   </div>
 
-  <div class="card" style="padding:16px; margin-bottom:14px;">
+  <div class="receive-side"><div class="card" style="padding:16px; margin-bottom:14px;">
     <div class="field-row" style="margin-top:0;">
       <label>ชื่อผู้รับเข้า</label>
       <input type="text" class="input" id="rscanEmpName" placeholder="พิมพ์ชื่อ-นามสกุลผู้สแกนรับเข้า"/>
@@ -669,7 +697,7 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
     <div id="rscanBatchList"><div class="rscan-empty">ยังไม่มีรายการ ลองสแกนบาร์โค้ดดูสิ 👆</div></div>
   </div>
 
-  <div style="position:fixed; left:0; right:0; bottom:0; z-index:60; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  </div></div><div style="position:fixed; left:0; right:0; bottom:0; z-index:60; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
     background:linear-gradient(180deg, rgba(238,244,243,0) 0%, rgba(238,244,243,.97) 35%);">
     <div style="max-width:640px; margin:0 auto;">
       <button class="rscan-save-btn" id="btnRscanSave" disabled>✓ บันทึกการรับเข้าทั้งหมด</button>
@@ -681,10 +709,10 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
 <div class="modal-overlay" id="modalReviewDetail">
   <div class="modal-box">
     <button class="modal-close" id="closeReviewDetail">✕</button>
-    <div class="modal-title" id="detailEmployeeName">-</div>
-    <div class="modal-sub" id="detailMeta">-</div>
+    <div class="sheet-heading"><div class="sheet-kicker">CONTROL / APPROVAL DOSSIER</div><div class="modal-title" id="detailEmployeeName">-</div>
+    <div class="modal-sub" id="detailMeta">-</div></div><div class="review-work"><section class="review-records"><div class="review-toolbar"><h3>รายการตรวจนับ</h3><input id="reviewSearch" class="input" placeholder="ค้นหาชื่อ / รหัส"/><label><input id="reviewDiff" type="checkbox"> เฉพาะยอดไม่ตรง</label></div>
     <div id="detailItemsContent" style="max-height:42vh; overflow-y:auto; margin-bottom:12px;"></div>
-    <div id="detailApproveSection"></div>
+    </section><aside class="review-side"><div class="sheet-kicker">02 / FINAL REVIEW</div><h3>รับรองผลตรวจนับ</h3><p>ตรวจสอบข้อมูลก่อนลงลายเซ็น</p><div id="reviewTotals"></div><div id="detailApproveSection"></div></aside></div>
   </div>
 </div>
 
@@ -724,8 +752,8 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
 <div class="modal-overlay" id="modalMonthDetail">
   <div class="modal-box modal-box-xl">
     <button class="modal-close" id="closeMonthDetail">✕</button>
-    <div class="modal-title" id="monthDetailTitle">-</div>
-    <div class="modal-sub" id="monthDetailSub">-</div>
+    <div class="sheet-heading"><div class="sheet-kicker">ARCHIVE / MONTHLY RECORD</div><div class="modal-title" id="monthDetailTitle">-</div>
+    <div class="modal-sub" id="monthDetailSub">-</div></div><div class="month-toolbar"><input id="monthSearch" class="input" placeholder="ค้นหาสารเคมี / รหัสขวด"/><label><input id="monthDiff" type="checkbox"> เฉพาะรายการไม่ตรง</label></div>
     <div id="monthDetailContent"></div>
   </div>
 </div>
@@ -850,7 +878,11 @@ document.getElementById('todayDateText').textContent = thaiDateStr();
    โหลดรายการสารเคมี (หน้าพนักงาน)
    ============================================================ */
 function atMatches(it){var q=document.getElementById('atSearch').value.trim().toLowerCase();return !q||[it.name,it.code,it.manufacturer].join(' ').toLowerCase().includes(q);}
-function atBottle(it,idx){var n=String(it.name||'').toLowerCase(),dark=n.includes('phenanthroline'), cap=dark?'#282830':n.includes('silver sulfate')||n.includes('silver sulphate')?'#a52234':'#263781';return '<svg viewBox="0 0 148 174" aria-label="ภาพประกอบรูปทรงขวด ไม่ใช่ฉลากจริง"><ellipse cx="74" cy="162" rx="53" ry="7" fill="#382b3b" opacity=".12"/><path d="M43 39V28h62v11Q105 46 119 54Q130 62 130 78v65q0 15-15 15H33q-15 0-15-15V78Q18 62 29 54Q43 46 43 39Z" fill="'+(dark?'#303039':'#faf9f7')+'" stroke="#c9c2bc"/><rect x="37" y="10" width="74" height="39" rx="6" fill="'+cap+'"/>'+Array.from({length:12},function(_,i){return '<path d="M'+(42+i*5.5)+' 16v25" stroke="white" stroke-opacity=".18" stroke-width="2"/>';}).join('')+'<rect x="22" y="83" width="104" height="59" rx="3" fill="#fff"/><text x="74" y="97" font-size="6" font-weight="700" text-anchor="middle" fill="#382b3b">'+esc(String(it.name||'').slice(0,25))+'</text><path d="M29 111h90m-90 4h65m-65 4h80" stroke="#b4aab2" stroke-width=".7"/><path d="M28 130h92" stroke="'+cap+'" stroke-width="2"/><text x="74" y="137" font-size="6" text-anchor="middle" fill="'+cap+'">'+esc(String(it.manufacturer||'').slice(0,25))+'</text></svg>';}
+function atSolutionBottle(it,kind){
+ var fisher=kind==='fisher', name=String(it.name||''), label=fisher?'pH Buffer Solution':/tds/i.test(name)?'TDS Standard':'Conductivity Standard', detail=fisher?(name.match(/\b(?:4|7|10)\b/)||[''])[0]:(name.match(/\d+(?:\.\d+)?\s*(?:ppm|[µμu]S\/cm|mS\/cm)/i)||[''])[0];
+ return '<svg viewBox="0 0 148 174" role="img" aria-label="ภาพประกอบทรงขวด '+(fisher?'Fisher ฝาดำ':'Eutech ฝาขาว')+'"><ellipse cx="74" cy="165" rx="43" ry="5" fill="#382b3b" opacity=".12"/>'+(fisher?'<path d="M54 38V29H94V38Q94 46 107 61Q118 73 118 86V149Q118 161 105 162H43Q30 161 30 149V86Q30 73 41 61Q54 46 54 38Z" fill="#a5aaa8" stroke="#777e7b"/><rect x="48" y="10" width="52" height="28" rx="4" fill="#26282a"/><path d="M53 15v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17m6-17v17" stroke="#626669" stroke-width="1.5"/><path d="M39 84Q36 75 47 62" stroke="#fff" opacity=".32" stroke-width="5" fill="none"/><rect x="31" y="84" width="86" height="50" rx="3" fill="#fbfaf7"/><text x="39" y="99" font-size="15" font-weight="900" fill="#205b82">F</text><text x="57" y="96" font-size="6" fill="#205b82">Fisher Chemical</text>':'<path d="M55 34V27H93V34Q93 39 108 42Q116 45 116 54V151Q116 163 104 164H44Q32 163 32 151V54Q32 45 40 42Q55 39 55 34Z" fill="#dce3e5" stroke="#bfc9cd"/><rect x="52" y="7" width="44" height="32" rx="7" fill="#f7f7f4" stroke="#d9dcda"/><path d="M57 13v20m6-20v20m6-20v20m6-20v20m6-20v20m6-20v20m5-20v20" stroke="#e6e8e5"/><path d="M39 52v94" stroke="#fff" opacity=".46" stroke-width="6"/><rect x="33" y="70" width="82" height="69" rx="2" fill="#fff"/><text x="40" y="83" font-size="9" font-weight="800" fill="#353a3e">EUTECH</text><path d="M39 87h70" stroke="#353a3e"/>')+'<text x="74" y="108" font-size="6" font-weight="700" text-anchor="middle" fill="#303438">'+esc(label)+'</text><text x="74" y="119" font-size="8" font-weight="700" text-anchor="middle" fill="#303438">'+esc(detail)+'</text><path d="M41 125h66m-66 4h54" stroke="#a0a5a5" stroke-width=".7"/></svg>';
+}
+function atBottle(it,idx){var bottleName=String(it.name||''); if(/\bpH\s*buffer\b/i.test(bottleName))return atSolutionBottle(it,'fisher'); if(/conductivity|\bTDS\b|standard\s+solution/i.test(bottleName))return atSolutionBottle(it,'eutech');var n=String(it.name||'').toLowerCase(),dark=n.includes('phenanthroline'), cap=dark?'#282830':n.includes('silver sulfate')||n.includes('silver sulphate')?'#a52234':'#263781';return '<svg viewBox="0 0 148 174" aria-label="ภาพประกอบรูปทรงขวด ไม่ใช่ฉลากจริง"><ellipse cx="74" cy="162" rx="53" ry="7" fill="#382b3b" opacity=".12"/><path d="M43 39V28h62v11Q105 46 119 54Q130 62 130 78v65q0 15-15 15H33q-15 0-15-15V78Q18 62 29 54Q43 46 43 39Z" fill="'+(dark?'#303039':'#faf9f7')+'" stroke="#c9c2bc"/><rect x="37" y="10" width="74" height="39" rx="6" fill="'+cap+'"/>'+Array.from({length:12},function(_,i){return '<path d="M'+(42+i*5.5)+' 16v25" stroke="white" stroke-opacity=".18" stroke-width="2"/>';}).join('')+'<rect x="22" y="83" width="104" height="59" rx="3" fill="#fff"/><text x="74" y="97" font-size="6" font-weight="700" text-anchor="middle" fill="#382b3b">'+esc(String(it.name||'').slice(0,25))+'</text><path d="M29 111h90m-90 4h65m-65 4h80" stroke="#b4aab2" stroke-width=".7"/><path d="M28 130h92" stroke="'+cap+'" stroke-width="2"/><text x="74" y="137" font-size="6" text-anchor="middle" fill="'+cap+'">'+esc(String(it.manufacturer||'').slice(0,25))+'</text></svg>';}
 function atRail(){var rail=document.getElementById('atRail'),pos=rail.scrollLeft;rail.innerHTML='';STATE.items.forEach(function(it,i){var st=STATE.itemState[i];if(!st)return;var b=document.createElement('button');b.className='at-rail-card';b.innerHTML='<div><small>'+esc(it.code)+'</small><b>'+esc(it.name)+'</b><span>'+esc(it.qty)+' '+esc(it.unit||'ขวด')+' · '+(st.checked?'ยืนยันแล้ว':'รอตรวจ')+'</span></div>'+atBottle(it,i);b.onclick=function(){STATE.activeCat='ทั้งหมด';document.getElementById('atSearch').value='';renderCatTabs();renderItems();var c=document.getElementById('chem'+i);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.add('at-highlight');}};rail.appendChild(b);});rail.scrollLeft=pos;}
 document.getElementById('atSearch').addEventListener('input',renderItems);
 google.script.run.withSuccessHandler(function(items){
@@ -2530,7 +2562,7 @@ function renderMonthDetail(data){
   var el = document.getElementById('monthDetailContent');
   if(!data.items || !data.items.length){ sub.textContent = 'ไม่มีข้อมูล'; el.innerHTML='<div class="empty-state">ไม่มีข้อมูล</div>'; return; }
   sub.textContent = 'ตรวจนับแล้ว '+data.totals.checkedCount+'/'+data.totals.itemCount+' รายการ'+
-    (data.totals.discrepancyCount>0 ? (' &middot; ⚠ ไม่ตรงเอกสาร '+data.totals.discrepancyCount+' รายการ') : ' – ครบถ้วนทุกรายการ');
+    (data.totals.discrepancyCount>0 ? (' · ⚠ ไม่ตรงเอกสาร '+data.totals.discrepancyCount+' รายการ') : ' – ครบถ้วนทุกรายการ');
   var cats = [], grouped = {};
   data.items.forEach(function(it){ var c = categoryOf(it.code); if(!grouped[c]){ grouped[c]=[]; cats.push(c); } grouped[c].push(it); });
   var html = '<div class="stat-row">'+
@@ -2538,36 +2570,16 @@ function renderMonthDetail(data){
     '<div class="stat-chip"><div class="s-num">'+data.totals.checkedCount+'</div><div class="s-lbl">ตรวจนับแล้ว</div></div>'+
     '<div class="stat-chip warn"><div class="s-num">'+data.totals.discrepancyCount+'</div><div class="s-lbl">ไม่ตรงกับเอกสาร</div></div>'+
   '</div>';
-  html += '<div class="summary-table-wrap"><table class="summary-table"><thead><tr>'+
-    '<th>ตำแหน่ง</th><th>รายการชื่อสารเคมี/วัสดุ</th><th>ยี่ห้อ</th><th>Product Code (ทั้งหมด)</th>'+
-    '<th>จำนวนคงเหลือจริง</th><th>ขวดที่เปิดใช้อยู่</th><th>เหลือประมาณ (ขวดเปิด)</th><th>หมายเหตุ</th>'+
-  '</tr></thead><tbody>';
   cats.forEach(function(c){
-    html += '<tr class="cat-row"><td colspan="7">'+esc(c)+'</td></tr>';
+    html += '<section class="archive-group"><h3>'+esc(c)+'</h3><div class="archive-grid">';
     grouped[c].forEach(function(it){
-      var rowCls = it.hasDiscrepancy ? 'disc-row' : (!it.checked ? 'unchecked-row' : '');
-      var codesHtml = '-';
-      if(it.productCodes && it.productCodes.length && it.productCodes[0]!=='-'){
-        var gone = it.goneCodes || [];
-        codesHtml = it.productCodes.map(function(pc){ return '<span class="code-pill'+(gone.indexOf(pc)>-1?' gone':'')+'">'+esc(pc)+'</span>'; }).join('');
-        if(gone.length) codesHtml += '<div style="font-size:10.5px;color:var(--er);font-weight:700;margin-top:3px;">หมด/หาย '+gone.length+' ขวด (ขีดฆ่า)</div>';
-      }
-      var openHtml = (it.openBottles && it.openBottles.length) ? it.openBottles.map(function(pc){ return '<span class="code-pill open">'+esc(pc)+'</span>'; }).join('') : '<span style="color:var(--text-faint);">ไม่มีขวดเปิดใช้</span>';
-      var qtyHtml = it.checked ? (it.actualQty+' '+esc(it.unit||'')) : (it.docQty + ' <span class="unchecked-tag">(ยังไม่ตรวจเดือนนี้)</span>');
-      html += '<tr class="'+rowCls+'">'+
-        '<td class="col-code">'+esc(it.code)+'</td>'+
-        '<td class="col-name">'+esc(it.name)+'</td>'+
-        '<td>'+esc(it.manufacturer)+'</td>'+
-        '<td>'+codesHtml+'</td>'+
-        '<td class="col-qty">'+qtyHtml+'</td>'+
-        '<td>'+openHtml+'</td>'+
-        '<td>'+esc(it.remainingApprox||'-')+'</td>'+
-        '<td>'+esc(it.remark||'-')+'</td>'+
-      '</tr>';
-    });
+      var gone=it.goneCodes||[], codes=(it.productCodes||[]).filter(function(pc){return pc!=='-';});
+      var codesHtml=codes.map(function(pc){return '<span class="code-pill'+(gone.indexOf(pc)>-1?' gone':'')+'">'+esc(pc)+'</span>';}).join(' ')||'—';
+      var opened=(it.openBottles||[]).map(function(pc){return '<span class="code-pill open">'+esc(pc)+'</span>';}).join(' ')||'ไม่มีขวดเปิดใช้';
+      html+='<article class="archive-item '+(it.hasDiscrepancy?'disc-row':'')+'"><div class="archive-identity"><span>'+esc(it.code)+'</span><b>'+(it.hasDiscrepancy?'ยอดไม่ตรง':it.checked?'ตรวจแล้ว':'ยังไม่ตรวจ')+'</b></div><h4>'+esc(it.name)+'</h4><small>'+esc(it.manufacturer||'—')+'</small><div class="archive-qty"><div><small>ยอดในเอกสาร</small><strong>'+esc(it.docQty)+'</strong></div><div><small>'+(it.checked?'นับได้จริง':'ยอดเอกสาร (ยังไม่ตรวจ)')+'</small><strong>'+esc(it.checked?it.actualQty:it.docQty)+'</strong> '+esc(it.unit||'')+'</div></div><details><summary>รหัสขวดและรายละเอียด</summary><p><small>รหัสทั้งหมด</small><br>'+codesHtml+'</p><p><small>ขวดที่เปิดใช้</small><br>'+opened+'</p><p>เหลือประมาณ: '+esc(it.remainingApprox||'—')+'</p><p>หมายเหตุ: '+esc(it.remark||'—')+'</p>'+(gone.length?'<p>หมด/หาย '+gone.length+' ขวด</p>':'')+'</details></article>';
+    }); html+='</div></section>';
   });
-  html += '</tbody></table></div>';
-  el.innerHTML = html;
+  el.innerHTML = html;document.getElementById("monthSearch").value="";document.getElementById("monthDiff").checked=false;
 }
 
 /* ---------- รอตรวจสอบ / อนุมัติ ---------- */
@@ -2722,6 +2734,7 @@ function renderReviewDetail(detail){
     };
   });
 
+  document.getElementById('reviewTotals').innerHTML='<div><strong>'+detail.items.length+'</strong> รายการทั้งหมด</div><div><strong>'+detail.items.filter(function(it){return it.hasDiscrepancy;}).length+'</strong> ยอดไม่ตรง</div>'; document.getElementById('reviewSearch').value='';document.getElementById('reviewDiff').checked=false;
   var approveEl = document.getElementById('detailApproveSection');
   if(detail.status==='ตรวจสอบแล้ว'){
     approveEl.innerHTML = '<div style="text-align:center;padding:12px;border-radius:12px;background:var(--ok-lt);color:var(--ok);font-weight:700;font-size:13px;">✓ ตรวจสอบและอนุมัติแล้วโดย '+esc(detail.reviewerName)+'</div>';
@@ -3027,5 +3040,5 @@ document.getElementById('btnReceiveSave').onclick = function() {
  document.getElementById('atHome').onclick=document.getElementById('atReportBack').onclick=function(){showView('emp');};
  function report(kind,btn){showView('atReport');btn.classList.add('active');var title=document.getElementById('atReportTitle'),body=document.getElementById('atReportBody');title.textContent=({expiry:'วันหมดอายุจากการรับเข้าล่าสุด',alerts:'แจ้งเตือนยอดคงเหลือ',stock:'สรุปรายการคงเหลือปัจจุบัน'})[kind];body.textContent='กำลังโหลดข้อมูลจริง…';google.script.run.withSuccessHandler(function(data){if(CURRENT_VIEW!=='atReport'||!btn.classList.contains('active'))return;var rows=(data.items||[]).filter(function(it){return kind!=='alerts'||it.status==='low'||it.status==='out';});body.innerHTML=(kind==='expiry'?'<p>ข้อมูลวันหมดอายุจากการรับเข้าล่าสุดของแต่ละรายการเท่านั้น ไม่ใช่วันหมดอายุรายขวด</p>':'')+'<div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>รหัส</th><th>สารเคมี</th><th>คงเหลือ</th><th>'+ (kind==='expiry'?'วันหมดอายุล่าสุด':'สถานะ')+'</th></tr></thead><tbody>'+rows.map(function(it){return '<tr><td>'+esc(it.code)+'</td><td>'+esc(it.name)+'</td><td>'+esc(it.qty)+' '+esc(it.unit)+'</td><td>'+esc(kind==='expiry'?(it.lastReceived&&it.lastReceived.expiry||'ไม่มีข้อมูล'):(it.status==='out'?'หมด':it.status==='low'?'ต่ำกว่าหรือเท่าจุดเตือน':'ปกติ'))+'</td></tr>';}).join('')+'</tbody></table></div>'+(rows.length?'':'<p>ไม่พบรายการ</p>');}).withFailureHandler(function(e){body.textContent='โหลดข้อมูลไม่สำเร็จ: '+(e.message||e);}).getStockBalance();}
  [['atExpiry','expiry'],['atAlerts','alerts'],['atStock','stock']].forEach(function(pair){var btn=document.getElementById(pair[0]);btn.onclick=function(){report(pair[1],btn);};});
-})();</script></body>
+})();</script><script>(function(){function filter(id,query,diff,sel,cls){var q=document.getElementById(query).value.toLowerCase().trim(),d=document.getElementById(diff).checked;document.querySelectorAll('#'+id+' '+sel).forEach(function(e){e.hidden=(q&&!e.textContent.toLowerCase().includes(q))||(d&&!e.classList.contains(cls));});}['reviewSearch','reviewDiff'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){filter('detailItemsContent','reviewSearch','reviewDiff','.detail-item','disc');});});['monthSearch','monthDiff'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){filter('monthDetailContent','monthSearch','monthDiff','.archive-item','disc-row');});});})();</script></body>
 </html>
