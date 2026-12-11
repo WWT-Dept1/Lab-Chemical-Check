@@ -932,7 +932,38 @@ async function issueChemical(payload) {
   });
 }
 
+// Metadata-only log: never changes stock or receiving quantities.
+const BOTTLE_DATES_SHEET = 'BottleDates';
+const bottleKey_ = v => String(v == null ? '' : v).trim().toUpperCase();
+function validBottleDate_(v) {
+  v=String(v||'').trim(); if(!v)return '';
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(v))throw new Error('กรุณาระบุวันที่ให้ถูกต้อง');
+  const d=new Date(v+'T00:00:00Z'); if(!Number.isFinite(d.getTime())||d.toISOString().slice(0,10)!==v)throw new Error('วันที่ไม่ถูกต้อง'); return v;
+}
+async function getBottleDateRecords(){
+  const master=await getMasterItems(); const names=await db.listSheetNames(); const map=new Map();
+  if(names.includes(CONFIG.SHEET_RECEIVING)){
+    const rows=await db.getDataRange(CONFIG.SHEET_RECEIVING); const h=rows[0]||[]; const c=h.indexOf('productCode');
+    if(c>=0)for(const r of rows.slice(1)){const k=bottleKey_(r[c]); if(!k||k==='-'||Number(r[5])!==1)continue;const old=map.get(k)||{};map.set(k,{openedDate:String(r[10]||old.openedDate||''),expiryDate:String(r[11]||old.expiryDate||''),source:'รับเข้า'});}
+  }
+  if(names.includes(BOTTLE_DATES_SHEET)){
+    const rows=await db.getDataRange(BOTTLE_DATES_SHEET);for(const r of rows.slice(1)){const k=bottleKey_(r[0]);if(k)map.set(k,{openedDate:String(r[3]||''),expiryDate:String(r[4]||''),source:'บันทึกรายขวด',updatedAt:String(r[5]||''),updatedBy:String(r[6]||'')});}
+  }
+  const result=[]; for(const it of master){for(const code of new Set(it.productCodes.map(bottleKey_).filter(x=>x&&x!=='-'))){result.push({code,itemCode:it.code,name:it.name,manufacturer:it.manufacturer,stockQty:it.qty,registeredCodeCount:new Set(it.productCodes.map(bottleKey_).filter(x=>x&&x!=='-')).size,...(map.get(code)||{openedDate:'',expiryDate:'',source:''})});}}
+  const counts=new Map();for(const r of result)counts.set(r.code,(counts.get(r.code)||0)+1);return result.map(r=>({...r,ambiguous:counts.get(r.code)>1}));
+}
+async function saveBottleDates(payload){
+  return mutex.runExclusive(async()=>{
+    const code=bottleKey_(payload&&payload.code), by=String(payload&&payload.updatedBy||'').trim();if(!code||!by)throw new Error('กรุณาระบุรหัสขวดและชื่อผู้บันทึก');
+    const records=await getBottleDateRecords();const matches=records.filter(r=>r.code===code);if(matches.length!==1)throw new Error(matches.length?'รหัสซ้ำในทะเบียน':'ไม่พบรหัสในทะเบียน');
+    const r=matches[0]; const openedDate=validBottleDate_(payload.openedDate),expiryDate=validBottleDate_(payload.expiryDate);if(!openedDate&&!expiryDate)throw new Error('กรุณาระบุอย่างน้อยหนึ่งวันที่');
+    if(!(await db.listSheetNames()).includes(BOTTLE_DATES_SHEET))await db.createSheet(BOTTLE_DATES_SHEET,['productCode','itemCode','itemName','openedDate','expiryDate','updatedAt','updatedBy']);
+    await db.appendRow(BOTTLE_DATES_SHEET,[code,r.itemCode,r.name,openedDate,expiryDate,nowIso(),by]);return {...r,openedDate,expiryDate,source:'บันทึกรายขวด',updatedBy:by};
+  });
+}
+
 module.exports = {
+  getBottleDateRecords, saveBottleDates,
   getMasterItems, saveDraft, getDraft, submitChecklist,
   getPendingSubmissions, getSubmissionDetail, updateSubmissionItemDetail, approveSubmission,
   getArchiveMonths, getMonthlyRemainingSummary,
