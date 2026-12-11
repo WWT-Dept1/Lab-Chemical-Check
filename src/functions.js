@@ -758,6 +758,14 @@ async function receiveChemicalScan(payload) {
 
   return mutex.runExclusive(async () => {
     await ensureReceivingSheet_();
+    // Preserve the existing receiving log columns; append bottle code if absent.
+    const receivingRows = await db.getDataRange(CONFIG.SHEET_RECEIVING);
+    const receivingHeader = receivingRows[0] || [];
+    let productCodeCol = receivingHeader.indexOf('productCode');
+    if (productCodeCol < 12) {
+      productCodeCol = Math.max(12, receivingHeader.length);
+      await db.setCell(CONFIG.SHEET_RECEIVING, 1, productCodeCol + 1, 'productCode');
+    }
 
     const mRows = await db.getDataRange(CONFIG.SHEET_MASTER);
     const rowIndexByCode = {};
@@ -811,11 +819,14 @@ async function receiveChemicalScan(payload) {
       const itemExpiryDate = String(entry.expiryDate || '').trim();
 
       const receiptId = 'REC' + Date.now() + '_' + k;
-      logRows.push([
+      const logRow = [
         receiptId, now, employeeName, targetCode,
         entry.itemName || '', qtyToAdd, entry.remark || '', currentQty, newQty,
         itemReceivedDate, itemOpenedDate, itemExpiryDate
-      ]);
+      ];
+      while (logRow.length <= productCodeCol) logRow.push('');
+      logRow[productCodeCol] = String(entry.productCode || '').trim();
+      logRows.push(logRow);
       results.push({
         itemCode: targetCode, success: true, receiptId, newQty,
         receivedDate: itemReceivedDate, openedDate: itemOpenedDate, expiryDate: itemExpiryDate
