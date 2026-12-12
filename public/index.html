@@ -620,8 +620,8 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 <div class="modal-overlay" id="modalQrScan">
   <div class="modal-box scanner-shell">
     <div class="scanner-heading"><span class="scanner-kicker">สแกนรายขวด</span><button class="modal-close" id="closeQrScan" aria-label="ปิด">✕</button>
-    <div class="modal-title" id="qrScanTitle">สแกน QR/บาร์โค้ดยืนยัน</div>
-    <div class="modal-sub" id="qrScanSub">เล็งกล้องไปที่ QR/บาร์โค้ดบนขวดสารเคมี</div></div><div class="scanner-workspace"><div class="scanner-visual"><div class="scanner-label"><span>กล้อง</span><span>บาร์โค้ด / QR</span></div>
+    <div class="titan-product"><div class="titan-bottle" id="titanBottle" aria-hidden="true"></div><div class="titan-copy"><div class="modal-title" id="qrScanTitle">สแกน QR/บาร์โค้ดยืนยัน</div>
+    <div class="modal-sub" id="qrScanSub">เล็งกล้องไปที่ QR/บาร์โค้ดบนขวดสารเคมี</div></div></div></div><div class="scanner-workspace"><div class="scanner-visual"><div class="scanner-label"><span>กล้อง</span><span>บาร์โค้ด / QR</span></div>
     <div style="position:relative;border-radius:12px;overflow:hidden;margin-top:10px;height:52vh;min-height:240px;max-height:360px;">
       <div class="scanbox" id="qrScanBox">
         <div id="qrReaderBox" style="width:100%;height:100%;"></div>
@@ -631,7 +631,7 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
         <div class="scanbox-flash" id="qrScanFlash"></div>
         <div class="scanbox-success" id="qrScanSuccess"></div>
         <button type="button" class="scanbox-torch" id="qrScanTorch" style="display:none;">🔦</button>
-        <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเขียว ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
+        <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเล็ง ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
       </div>
     </div>
     </div><div class="scanner-controls"><div class="scanner-label"><span>ยืนยันรหัส</span></div><div class="scanner-instruction">สแกนรหัสประจำขวดเพื่อยืนยันรายการที่เลือก</div><div id="qrScanMsg" style="font-size:12.5px;font-weight:600;text-align:center;margin-top:10px;min-height:18px;"></div>
@@ -662,7 +662,7 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
         <div id="cScanFlash" class="scanbox-flash"></div>
         <div class="scanbox-success" id="cScanSuccess"></div>
         <button type="button" class="scanbox-torch" id="cScanTorch" style="display:none;">🔦</button>
-        <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเขียว ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
+        <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเล็ง ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
       </div>
     </div>
     <div class="continuous-controls" style="padding:10px 16px;flex-shrink:0;"><div class="scanner-label">02 / ผลการอ่านรหัส</div>
@@ -699,7 +699,7 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
       <div class="rscan-flash" id="rscanFlash"></div>
       <div class="scanbox-success" id="rscanSuccess"></div>
       <button type="button" class="scanbox-torch" id="rscanTorch" style="display:none;">🔦</button>
-      <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเขียว ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
+      <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเล็ง ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
     </div>
     <div class="rscan-msg" id="rscanMsg">เล็งกล้องไปที่บาร์โค้ด/QR ของสารเคมี...</div>
     <div class="rscan-manual" style="padding-bottom:14px;">
@@ -3197,5 +3197,39 @@ body .at-nav button:hover .nav-emblem{transform:translateY(-3px)!important}body 
 .lab-dynamic-header .lab-head-details summary{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#bfd0b8;width:34px;height:44px;transition:color .25s}.lab-dynamic-header .lab-head-details summary:hover{color:#f4e5c2}
 .lab-dynamic-header .at-admin.jewel-admin{display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 13px 5px 5px!important;min-height:44px!important;border:1px solid #d5c59c66!important;border-radius:999px!important;background:linear-gradient(145deg,#617b5a4a,#1e372b70)!important;color:#ede1c5!important;font-size:12px!important;line-height:1.2;font-weight:600;box-shadow:inset 0 1px 2px #ffffff22,0 4px 10px #192e2540;transition:box-shadow .3s,border-color .3s,transform .25s;white-space:nowrap;flex-shrink:0}.jewel-orb{width:30px;height:30px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 30% 20%,#e2d8b4,#899a70);color:#284537;box-shadow:0 0 12px #d6e1ad30,inset 0 1px 2px #fff9;transition:transform .4s}.jewel-orb svg{width:17px;height:17px}.lab-dynamic-header .at-admin.jewel-admin:hover{border-color:#e5d6ab!important;box-shadow:0 0 18px #dce5ac30}.jewel-admin:hover .jewel-orb{transform:rotate(-10deg) scale(1.06)}.jewel-admin:active{transform:scale(.97)}.jewel-admin:focus-visible,.lab-head-details summary:focus-visible{outline:2px solid #ead9b4;outline-offset:3px}.admin-mode .lab-dynamic-header .jewel-admin{display:none!important}@media(max-width:520px){.lab-dynamic-header .at-admin.jewel-admin{gap:5px;padding:4px 8px 4px 4px!important;font-size:11px!important}.jewel-orb{width:26px;height:26px}.lab-dynamic-header .lab-head-details summary{width:28px}}@media(prefers-reduced-motion:reduce){.jewel-admin,.jewel-orb,.lab-head-details summary{transition:none!important}}
 </style>
+<style id="titanium-scanner-style">
+#modalQrScan,#modalContinuousScan{background:#20252bb0!important}
+#modalQrScan .scanner-shell,#modalContinuousScan .scanner-continuous{background:#f5f6f8!important}
+#modalQrScan .scanner-heading,#modalContinuousScan .continuous-heading,#viewReceive .rscan-header{background:linear-gradient(120deg,#f3f5f7,#dce2e8 55%,#e9edf1)!important;color:#303943!important;border-bottom:1px solid #c4ccd5;box-shadow:inset 0 1px 0 white}
+#modalQrScan .modal-title,#modalContinuousScan .modal-title,#viewReceive .rscan-header .modal-title{color:#303943!important}
+#modalQrScan .modal-sub,#modalContinuousScan .continuous-heading .modal-sub,#viewReceive .rscan-header .modal-sub{color:#526477!important}
+#modalQrScan .scanner-kicker,#modalQrScan .scanner-label,#modalContinuousScan .scanner-label{color:#526477!important;letter-spacing:.5px}
+#closeQrScan,#closeContinuousScan{background:linear-gradient(145deg,#fff,#dce2e8)!important;color:#303943!important;border:1px solid #bdc8d2!important;border-radius:50%!important;box-shadow:0 3px 8px #30394315}
+#modalQrScan .scanner-controls,#modalContinuousScan .continuous-controls{background:#fff!important;border:1px solid #d6dde4!important;box-shadow:0 5px 18px #3039430a}
+#modalQrScan .scanner-instruction{color:#303943!important;font-size:17px!important}
+#qrManualSubmit,#nordicManual,#btnRscanSave{background:linear-gradient(135deg,#64788c,#45596e)!important;color:#fff!important;border:1px solid #52677c!important;border-radius:11px!important}
+#qrManualInput,#cScanManualInput,#rscanManualInput{border-color:#cbd4dd!important;color:#303943!important}
+#qrManualInput:focus,#cScanManualInput:focus,#rscanManualInput:focus{box-shadow:0 0 0 3px #829bb633!important}
+#modalQrScan .scanbox-corner,#modalContinuousScan .scanbox-corner,#viewReceive .rscan-corner{border-color:#d8edff!important;filter:drop-shadow(0 0 5px #8bb6df)!important}
+#modalQrScan .scanbox-scanline,#modalContinuousScan .scanbox-scanline,#viewReceive .rscan-scanline{background:linear-gradient(90deg,transparent,#d8edff,transparent)!important;box-shadow:0 0 10px #8bb6df!important}
+#modalQrScan .scanbox-tip,#modalContinuousScan .scanbox-tip,#viewReceive .scanbox-tip{background:#20252bd9!important;color:#f1f4f7!important}
+#qrScanMsg,#cScanMsg,#rscanMsg{background:linear-gradient(135deg,#fff,#e8edf2)!important;border:1px solid #cdd6df;border-radius:15px!important;text-align:left!important;padding:14px!important;color:#46596b!important;box-shadow:0 3px 12px #3039430a}
+#qrScanMsg:empty,#cScanMsg:empty,#rscanMsg:empty{display:none}
+#qrScanMsg[data-tone="error"],#cScanMsg[data-tone="error"],#rscanMsg[data-tone="error"]{background:linear-gradient(135deg,#fff,#f8e9e6)!important;border-color:#e6cbc6;color:#913f3f!important}
+#qrScanMsg[data-tone="ok"],#cScanMsg[data-tone="ok"],#rscanMsg[data-tone="ok"]{background:linear-gradient(135deg,#fff,#e6f0e8)!important;border-color:#c7ddcc;color:#286143!important}
+#qrScanMsg[data-tone="warn"],#cScanMsg[data-tone="warn"],#rscanMsg[data-tone="warn"]{background:linear-gradient(135deg,#fff,#f5eddd)!important;border-color:#e4d4b6;color:#79551d!important}
+.titan-notice-title{display:flex;align-items:center;gap:8px;font-weight:750;font-size:14px}.titan-notice-copy{font-size:12px;font-weight:500;margin-top:6px;line-height:1.6}.titan-notice-details{font-size:11px;margin-top:8px;overflow-wrap:anywhere}.titan-notice-details summary{cursor:pointer}.titan-notice-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#ffffffa0;border:1px solid currentColor;flex-shrink:0}.titan-notice-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#qrScanMsg[data-tone],#cScanMsg[data-tone],#rscanMsg[data-tone]{animation:titanNoticeIn .3s ease-out}@keyframes titanNoticeIn{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+#modalQrScan .titan-product{display:flex;align-items:center;gap:14px;margin-top:9px;min-width:0}#modalQrScan .titan-bottle{width:70px;min-width:70px;height:86px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#edf0f4);border:1px solid #fff;border-radius:13px;box-shadow:0 4px 12px #30394315}#modalQrScan .titan-bottle:empty{display:none}#modalQrScan .titan-bottle svg{max-width:100%;height:78px;width:60px;filter:drop-shadow(0 3px 4px #30394320)}#modalQrScan .titan-copy{min-width:0}#modalQrScan #qrScanTitle{overflow-wrap:anywhere;font-size:clamp(16px,2.5vw,23px)!important}
+#bdPanel #bdCamera{background:#f5f6f8!important;border-color:#cbd4dd!important}#bdPanel #bdCamera .bdCameraHead{color:#303943!important}#bdPanel #bdCamera .bdCameraHead span{color:#526477!important}#bdPanel #bdScanStage .bdAim,#bdPanel #bdScanStage .bdAim i{border-color:#d8edff!important}#bdPanel #bdScanStage .bdAim i{filter:drop-shadow(0 0 5px #8bb6df)!important}#bdPanel #bdScanStage .bdAim em{background:#d8edff!important;box-shadow:0 0 8px #8bb6df!important}
+#modalQrScan .scanbox-success.show svg,#modalContinuousScan .scanbox-success.show svg,#viewReceive .scanbox-success.show svg{filter:drop-shadow(0 0 18px #9bd9ae)!important}
+@media(max-width:480px){#modalQrScan .titan-product{gap:9px}#modalQrScan .titan-bottle{width:54px;min-width:54px;height:69px}#modalQrScan .titan-bottle svg{height:62px;width:48px}}
+@media(prefers-reduced-motion:reduce){#qrScanMsg,#cScanMsg,#rscanMsg{animation:none!important}}
+</style><script id="titanium-presentation">(()=>{
+const paths={error:'M12 3 22 20H2z M12 9v4m0 3v1',ok:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M7 12l3 3 7-7',warn:'M12 3 22 20H2z M12 9v4m0 3v1'};
+function notice(el){const raw=el.textContent.trim();if(!raw){delete el.dataset.tone;return}const camera=/เปิดกล้องไม่สำเร็จ|ไม่สามารถโหลดกล้อง|Permission denied|NotAllowedError/i.test(raw);const tone=camera?'warn':/^(✓|✔)|ยืนยันตัวสารเคมีสำเร็จ/.test(raw)?'ok':/ตรวจนับแล้ว|ซ้ำ/.test(raw)?'warn':/^(✗|❌)|ไม่ตรง|ไม่พบ|ผิดพลาด/.test(raw)?'error':'';if(!tone){delete el.dataset.tone;return}el.dataset.tone=tone;const title=document.createElement('div');title.className='titan-notice-title';const icon=document.createElement('span');icon.className='titan-notice-icon';icon.innerHTML='<svg viewBox="0 0 24 24"><path d="'+paths[tone]+'"/></svg>';const label=document.createElement('span');label.textContent=camera?'ไม่สามารถเปิดกล้องได้':raw;title.append(icon,label);el.replaceChildren(title);if(camera){const copy=document.createElement('div');copy.className='titan-notice-copy';copy.textContent=/Permission denied|NotAllowedError|สิทธิ์/i.test(raw)?'ตรวจสอบสิทธิ์การเข้าถึงกล้อง หรือกรอกรหัสประจำขวดด้านล่างแทน':'ลองเปิดกล้องใหม่ หรือกรอกรหัสประจำขวดด้านล่างแทน';const details=document.createElement('details');details.className='titan-notice-details';const summary=document.createElement('summary');summary.textContent='รายละเอียดเพิ่มเติม';const detail=document.createElement('div');detail.textContent=raw;details.append(summary,detail);el.append(copy,details)}}
+['qrScanMsg','cScanMsg','rscanMsg'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const observer=new MutationObserver(()=>{if(el.querySelector('.titan-notice-title'))return;observer.disconnect();try{notice(el)}finally{observer.observe(el,{childList:true,characterData:true,subtree:true})}});observer.observe(el,{childList:true,characterData:true,subtree:true})});
+const title=document.getElementById('qrScanTitle'),bottle=document.getElementById('titanBottle');if(title&&bottle)new MutationObserver(()=>{try{const it=STATE.items[qrScanTargetIdx];bottle.innerHTML=it?atBottle(it,qrScanTargetIdx):''}catch(e){bottle.textContent=''}}).observe(title,{childList:true,characterData:true,subtree:true});
+})();</script>
 </body>
 </html>
