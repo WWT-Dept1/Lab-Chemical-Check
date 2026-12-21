@@ -806,8 +806,8 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 <div class="modal-overlay" id="modalMonthDetail">
   <div class="modal-box modal-box-xl">
     <button class="modal-close" id="closeMonthDetail">✕</button>
-    <div class="sheet-heading"><div class="sheet-kicker"></div><div class="modal-title" id="monthDetailTitle">-</div>
-    <div class="modal-sub" id="monthDetailSub">-</div></div><div class="month-toolbar"><input id="monthSearch" class="input" placeholder="ค้นหาสารเคมี / รหัสขวด"/><label><input id="monthDiff" type="checkbox"> เฉพาะรายการที่มีของคงเหลือ</label></div>
+    <div class="sheet-heading"><div class="month-ledger-period" id="monthDetailPeriod"></div><div class="modal-title" id="monthDetailTitle">สารเคมีคงเหลือ</div>
+    <div class="modal-sub" id="monthDetailSub">-</div></div><div id="monthLedgerStats"></div><div class="month-toolbar"><input id="monthSearch" class="input" placeholder="ค้นหาสารเคมี / รหัสขวด"/><label><input id="monthDiff" type="checkbox"> เฉพาะรายการที่มีของคงเหลือ</label></div>
     <div id="monthDetailContent"></div>
   </div>
 </div>
@@ -2654,7 +2654,9 @@ function renderArchiveMonths(months, targetId){
   });
 }
 function openMonthDetail(monthKey, label){
-  document.getElementById('monthDetailTitle').textContent = 'สารเคมีคงเหลือ: ' + label;
+  document.getElementById('monthDetailTitle').textContent = 'สารเคมีคงเหลือ';
+  document.getElementById('monthDetailPeriod').textContent = label;
+  document.getElementById('monthLedgerStats').innerHTML='';
   document.getElementById('monthDetailSub').textContent = 'กำลังโหลด...';
   document.getElementById('monthDetailContent').innerHTML = '<div class="loading-dots">กำลังโหลด...</div>';
   document.getElementById('modalMonthDetail').classList.add('open');
@@ -2667,7 +2669,8 @@ function renderMonthDetail(data){
  sub.textContent='รายการคงเหลือจากใบตรวจนับที่อนุมัติแล้ว';
  var available=rows.filter(function(it){return Number(it.actualQty)>0;});
  var totals={};available.forEach(function(it){var u=it.unit||'ขวด';totals[u]=(totals[u]||0)+Number(it.actualQty);});
- var html='<div class="monthCompactStats"><div><small>รายการคงเหลือ</small><strong>'+available.length+' <span>รายการ</span></strong></div><div><small>ยอดคงเหลือแยกหน่วย</small><div class="monthUnits">'+(Object.keys(totals).map(function(u){return '<span><b>'+esc(totals[u])+'</b> '+esc(u)+'</span>';}).join('')||'0')+'</div></div></div>';
+ document.getElementById('monthLedgerStats').innerHTML='<div class="monthCompactStats"><div class="ledger-total"><strong>'+available.length+'</strong><small>รายการคงเหลือ</small></div><div class="monthUnits" aria-label="ยอดคงเหลือแยกหน่วย">'+(Object.keys(totals).map(function(u){return '<span><b>'+esc(totals[u])+'</b><small>'+esc(u)+'</small></span>';}).join('')||'<span><b>0</b><small>ยอดคงเหลือ</small></span>')+'</div></div>';
+ var html='';
  if(!rows.length)html+='<div class="empty-state">ไม่พบผลตรวจนับที่อนุมัติแล้ว</div>';
  var groups={};rows.forEach(function(it){var cat=categoryOf(it.code);(groups[cat]||(groups[cat]=[])).push(it);});
  Object.keys(groups).forEach(function(cat){html+='<section class="archive-group monthCompactGroup"><h3>'+esc(cat)+'</h3><div class="monthCompactList">';groups[cat].forEach(function(it){
@@ -3134,7 +3137,18 @@ document.getElementById('btnReceiveSave').onclick = function() {
 <script>
 (function(){
  document.getElementById('atHome').onclick=document.getElementById('atReportBack').onclick=function(){showView('emp');};
- function report(kind,btn){showView('atReport');btn.classList.add('active');var title=document.getElementById('atReportTitle'),body=document.getElementById('atReportBody');title.textContent=({expiry:'วันหมดอายุจากการรับเข้าล่าสุด',alerts:'แจ้งเตือนยอดคงเหลือ',stock:'สรุปรายการคงเหลือปัจจุบัน'})[kind];body.textContent='กำลังโหลดข้อมูลจริง…';google.script.run.withSuccessHandler(function(data){if(CURRENT_VIEW!=='atReport'||!btn.classList.contains('active'))return;var rows=(data.items||[]).filter(function(it){return kind!=='alerts'||it.status==='low'||it.status==='out';});body.innerHTML=(kind==='expiry'?'<p>ข้อมูลวันหมดอายุจากการรับเข้าล่าสุดของแต่ละรายการเท่านั้น ไม่ใช่วันหมดอายุรายขวด</p>':'')+'<div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>รหัส</th><th>สารเคมี</th><th>คงเหลือ</th><th>'+ (kind==='expiry'?'วันหมดอายุล่าสุด':'สถานะ')+'</th></tr></thead><tbody>'+rows.map(function(it){return '<tr><td>'+esc(it.code)+'</td><td>'+esc(it.name)+'</td><td>'+esc(it.qty)+' '+esc(it.unit)+'</td><td>'+esc(kind==='expiry'?(it.lastReceived&&it.lastReceived.expiry||'ไม่มีข้อมูล'):(it.status==='out'?'หมด':it.status==='low'?'ต่ำกว่าหรือเท่าจุดเตือน':'ปกติ'))+'</td></tr>';}).join('')+'</tbody></table></div>'+(rows.length?'':'<p>ไม่พบรายการ</p>');}).withFailureHandler(function(e){body.textContent='โหลดข้อมูลไม่สำเร็จ: '+(e.message||e);}).getStockBalance();}
+ function renderEmeraldStock(rows,body){
+ var counts={normal:0,low:0,out:0};rows.forEach(function(it){counts[it.status==='out'?'out':it.status==='low'?'low':'normal']++;});
+ body.innerHTML='<div class="es-stock-bar"><div class="es-stock-total"><strong>'+rows.length+'</strong><small>รายการทั้งหมด</small></div><div class="es-stock-stat normal"><b>'+counts.normal+'</b><small><i></i>ปกติ</small></div><div class="es-stock-stat low"><b>'+counts.low+'</b><small><i></i>ถึงจุดเตือน</small></div><div class="es-stock-stat out"><b>'+counts.out+'</b><small><i></i>หมด</small></div></div>'+
+ '<div class="es-stock-search"><label class="es-stock-searchbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" class="input" id="esStockQuery" placeholder="ค้นหาชื่อสารเคมี / รหัส" aria-label="ค้นหาคงเหลือปัจจุบัน"></label><span class="es-stock-result" aria-live="polite">'+rows.length+' รายการ</span></div>'+
+ '<div class="summary-table-wrap es-stock-wrap"><table class="summary-table es-stock-table"><thead><tr><th>รหัส / สารเคมี</th><th>คงเหลือ</th><th>สถานะ</th></tr></thead><tbody>'+rows.map(function(it){
+   var state=it.status==='out'?'out':it.status==='low'?'low':'normal',label=state==='out'?'หมด':state==='low'?'ต่ำกว่าหรือเท่าจุดเตือน':'ปกติ';
+   return '<tr class="es-stock-row"><td><div class="es-stock-identity"><div class="es-stock-bottle">'+atBottle(it,0)+'</div><div><small>'+esc(it.code)+'</small><strong>'+esc(it.name)+'</strong></div></div></td><td><div class="es-stock-qty"><b>'+esc(it.qty)+'</b><small>'+esc(it.unit||'')+'</small></div></td><td><span class="es-stock-badge '+state+'"><i></i><span>'+esc(label)+'</span></span></td></tr>';
+ }).join('')+'</tbody></table><div class="es-stock-empty"'+(rows.length?' hidden':'')+'>ไม่พบรายการ</div></div>';
+ var search=body.querySelector('#esStockQuery'),result=body.querySelector('.es-stock-result'),empty=body.querySelector('.es-stock-empty');
+ search.addEventListener('input',function(){var q=this.value.trim().toLowerCase(),n=0;body.querySelectorAll('.es-stock-row').forEach(function(tr){tr.hidden=!!q&&!tr.querySelector('td').textContent.toLowerCase().includes(q);if(!tr.hidden)n++;});result.textContent=n+' รายการ';empty.hidden=n!==0;});
+ }
+ function report(kind,btn){showView('atReport');btn.classList.add('active');document.getElementById('atReport').dataset.reportKind=kind;var title=document.getElementById('atReportTitle'),body=document.getElementById('atReportBody');title.textContent=({expiry:'วันหมดอายุจากการรับเข้าล่าสุด',alerts:'แจ้งเตือนยอดคงเหลือ',stock:'สรุปรายการคงเหลือปัจจุบัน'})[kind];body.textContent='กำลังโหลดข้อมูลจริง…';google.script.run.withSuccessHandler(function(data){if(CURRENT_VIEW!=='atReport'||!btn.classList.contains('active'))return;var rows=(data.items||[]).filter(function(it){return kind!=='alerts'||it.status==='low'||it.status==='out';});if(kind==='stock'){renderEmeraldStock(rows,body);return;}body.innerHTML=(kind==='expiry'?'<p>ข้อมูลวันหมดอายุจากการรับเข้าล่าสุดของแต่ละรายการเท่านั้น ไม่ใช่วันหมดอายุรายขวด</p>':'')+'<div class="summary-table-wrap"><table class="summary-table"><thead><tr><th>รหัส</th><th>สารเคมี</th><th>คงเหลือ</th><th>'+ (kind==='expiry'?'วันหมดอายุล่าสุด':'สถานะ')+'</th></tr></thead><tbody>'+rows.map(function(it){return '<tr><td>'+esc(it.code)+'</td><td>'+esc(it.name)+'</td><td>'+esc(it.qty)+' '+esc(it.unit)+'</td><td>'+esc(kind==='expiry'?(it.lastReceived&&it.lastReceived.expiry||'ไม่มีข้อมูล'):(it.status==='out'?'หมด':it.status==='low'?'ต่ำกว่าหรือเท่าจุดเตือน':'ปกติ'))+'</td></tr>';}).join('')+'</tbody></table></div>'+(rows.length?'':'<p>ไม่พบรายการ</p>');}).withFailureHandler(function(e){body.textContent='โหลดข้อมูลไม่สำเร็จ: '+(e.message||e);}).getStockBalance();}
  [['atExpiry','expiry'],['atAlerts','alerts'],['atStock','stock']].forEach(function(pair){var btn=document.getElementById(pair[0]);btn.onclick=function(){report(pair[1],btn);};});
 })();</script><script>(function(){function filter(id,query,diff,sel,cls){var q=document.getElementById(query).value.toLowerCase().trim(),d=document.getElementById(diff).checked;document.querySelectorAll('#'+id+' '+sel).forEach(function(e){e.hidden=(q&&!e.textContent.toLowerCase().includes(q))||(d&&!e.classList.contains(cls));});}['reviewSearch','reviewDiff'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){filter('detailItemsContent','reviewSearch','reviewDiff','.detail-item','disc');});});['monthSearch','monthDiff'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){filter('monthDetailContent','monthSearch','monthDiff','.archive-item','disc-row');document.querySelectorAll('#monthDetailContent .monthCompactGroup').forEach(function(g){g.hidden=!g.querySelector('.archive-item:not([hidden])');});});});})();</script><script>
 function nordicCounts(){var a={total:STATE.items.length,checked:0,diff:0,partial:0,bottles:0};STATE.items.forEach(function(it,i){var st=STATE.itemState[i];if(!st)return;a.bottles+=new Set(st.scannedCodes||[]).size;if(st.checked){a.checked++;if(Number(st.actualQty)!==Number(it.qty))a.diff++;}else if((st.scannedCodes||[]).length)a.partial++;});return a;}
@@ -3575,6 +3589,232 @@ body .at-nav button.active:after{
  #viewEmployee .at-hero{grid-template-columns:minmax(0,1fr) 75px!important;padding:11px 12px!important;gap:6px!important}
  #viewEmployee .at-hero .at-art-orbital,#viewEmployee .at-hero .at-art-orbital .at-orbital-svg{max-width:75px!important}
  #viewEmployee .at-hero h1{font-size:19px!important}
+}
+</style><style id="emerald-stock-report-v7">
+/* Report family: monthly modal + current stock page, scoped to avoid other workflows. */
+#modalMonthDetail .modal-box{width:min(94vw,980px)!important;max-width:980px!important;max-height:92dvh!important;background:#f5f6f0!important;border-radius:20px!important;position:relative}
+#modalMonthDetail .sheet-heading{background:linear-gradient(128deg,#173a2b,#365942)!important;color:#fffdf4!important;padding:20px 60px 17px 22px!important;border-bottom:1px solid #d9bc8059!important}
+#modalMonthDetail .modal-title{color:#fffdf4!important;font-size:clamp(18px,2.5vw,24px)!important;font-weight:700!important;letter-spacing:0}
+#modalMonthDetail .modal-sub{color:#d1dfc5!important;font-size:12px!important;margin:5px 0 0!important}
+#modalMonthDetail .modal-close{background:transparent!important;border:1px solid #c9d1b564!important;color:#f0e1b8!important;top:18px!important;right:18px!important;border-radius:10px!important;width:36px!important;height:36px!important;box-shadow:none!important}
+#modalMonthDetail .month-toolbar{background:#fffefa!important;padding:12px 20px!important;gap:12px!important;border-bottom:1px solid #e0e5da!important}
+#modalMonthDetail .month-toolbar .input{background:#f5f6f1!important;border:1px solid #dce3d7!important;border-radius:10px!important;min-height:43px!important;padding:9px 12px!important;color:#294536!important}
+#modalMonthDetail .month-toolbar .input:focus{outline:2px solid #91aa81;outline-offset:1px}
+#modalMonthDetail .month-toolbar label{color:#48634f!important;font-weight:500;min-height:36px}
+#modalMonthDetail .month-toolbar input[type=checkbox]{accent-color:#38684a;width:16px;height:16px}
+#modalMonthDetail #monthDetailContent{padding:16px 20px 22px!important}
+#modalMonthDetail .monthCompactStats{display:grid!important;grid-template-columns:minmax(125px,.85fr) minmax(0,1.8fr);gap:10px!important;margin:0 0 20px}
+#modalMonthDetail .monthCompactStats>div{padding:13px 15px!important;border:1px solid #e0e4d8!important;border-radius:12px!important;background:#fffefa!important;box-shadow:none!important}
+#modalMonthDetail .monthCompactStats>div:first-child{background:linear-gradient(120deg,#1e4733,#38634a)!important;border-color:#38634a!important}
+#modalMonthDetail .monthCompactStats>div:first-child small,#modalMonthDetail .monthCompactStats>div:first-child strong span{color:#d9e6d0!important}
+#modalMonthDetail .monthCompactStats>div:first-child strong{font-size:29px;color:#f7e9c9!important;line-height:1.15}
+#modalMonthDetail .monthCompactStats small{font-size:11px;font-weight:500;color:#61745f}
+#modalMonthDetail .monthUnits{display:flex;gap:0;align-items:center;flex-wrap:wrap;margin-top:5px}
+#modalMonthDetail .monthUnits>span{white-space:nowrap;padding:0 12px;color:#566a55;display:inline-flex;align-items:baseline;gap:4px}
+#modalMonthDetail .monthUnits>span:first-child{padding-left:0}
+#modalMonthDetail .monthUnits>span+span{border-left:1px solid #dfe5d8}
+#modalMonthDetail .monthUnits b{font-size:24px;font-weight:700;color:#254d36;font-variant-numeric:tabular-nums}
+#modalMonthDetail .monthCompactGroup{margin:18px 0!important}
+#modalMonthDetail .monthCompactGroup h3{display:flex;align-items:center;gap:8px;color:#3d5d45!important;font-size:13px!important;font-weight:700;margin:0 0 8px!important}
+#modalMonthDetail .monthCompactGroup h3:before{content:"";width:3px;height:14px;border-radius:2px;background:#b99a62}
+#modalMonthDetail .monthCompactList{background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important}
+#modalMonthDetail .monthCompactItem{background:#fffefa!important;border:1px solid #e0e4da!important;border-radius:11px!important;overflow:hidden!important;margin:0 0 7px!important;box-shadow:0 2px 4px #34483f05!important}
+#modalMonthDetail .monthCompactItem[hidden],#modalMonthDetail .monthCompactGroup[hidden]{display:none!important}
+#modalMonthDetail .monthCompactItem summary{grid-template-columns:45px minmax(0,1fr) 58px 18px;gap:12px;padding:9px 12px;min-height:66px;align-items:center;background:#fffefa!important}
+#modalMonthDetail .monthCompactItem summary:hover{background:#f6f8f1!important}
+#modalMonthDetail .monthCompactItem[open]{border-color:#a9bfa4!important}
+#modalMonthDetail .monthCompactItem[open] summary{background:#edf3e9!important}
+#modalMonthDetail .monthMiniBottle{width:43px;height:51px;background:#f0f3eb;border:1px solid #e6ebdf;border-radius:9px}
+#modalMonthDetail .monthMiniBottle svg{height:46px;width:38px}
+#modalMonthDetail .monthCompactName small{font-size:10px;color:#61745f;font-weight:600}
+#modalMonthDetail .monthCompactName b{font-size:14px;color:#254232;font-weight:650;line-height:1.42}
+#modalMonthDetail .monthCompactName em{font-size:10.5px;color:#567a51}
+#modalMonthDetail .monthCompactQty{padding:5px 6px;border-radius:8px;text-align:center;background:#edf3e9;color:#244a34}
+#modalMonthDetail .monthCompactQty strong{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;color:#244a34}
+#modalMonthDetail .monthCompactQty small{font-size:10px;color:#64776a}
+#modalMonthDetail .monthCompactItem:not(.disc-row) .monthCompactQty{background:#f1eee8}
+#modalMonthDetail .monthChevron{font-size:0;width:18px;height:18px;display:grid;place-items:center;transition:transform .2s}
+#modalMonthDetail .monthChevron:before{content:"";width:7px;height:7px;border-right:1.6px solid #54725a;border-bottom:1.6px solid #54725a;transform:rotate(45deg)}
+#modalMonthDetail .monthCompactItem[open] .monthChevron{transform:rotate(180deg)}
+#modalMonthDetail .monthCompactDetail{padding:12px 15px 14px 16px;background:#fbfcf8!important;border-top:1px solid #dbe6d8;font-size:12px;animation:esDetailIn .22s ease-out}
+@keyframes esDetailIn{from{opacity:.45;transform:translateY(-3px)}to{opacity:1;transform:none}}
+#modalMonthDetail .monthCompactDetail h4{font-size:11px;font-weight:700;color:#61745f;margin:0 0 8px}
+#modalMonthDetail .monthCompactCode{border:1px solid #dfe6da;border-radius:8px;background:#fffefa;margin:5px 0;padding:9px 10px;align-items:center;gap:8px;color:#254d36;font-variant-numeric:tabular-nums}
+#modalMonthDetail .monthCompactCode b{border-radius:5px;padding:4px 6px;background:#e2efdd;color:#39613e;font-size:10px;font-weight:650}
+#modalMonthDetail .monthCompactDetail dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px 12px;margin:10px 0 0;padding:9px 0 0;border-top:1px solid #e3e8dd}
+#modalMonthDetail .monthCompactDetail dd{color:#294536;text-align:right}
+#modalMonthDetail .monthWarn{border-left:2px solid #c8a36b;background:#fbf2df;padding:8px 10px;color:#785228}
+#atReport[data-report-kind=stock]{max-width:1170px;margin:auto;padding:14px max(12px,2.5vw) 26px!important}
+#atReport[data-report-kind=stock]>.at-section{display:flex!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px!important;margin:4px 0 14px!important}
+#atReport[data-report-kind=stock] #atReportTitle{font-size:clamp(19px,2.5vw,25px)!important;line-height:1.4;color:#284635}
+#atReport[data-report-kind=stock] #atReportBack{width:auto!important;flex:0 0 auto!important;min-height:40px!important;padding:8px 13px!important;border-radius:9px!important;border:1px solid #d6dfd2!important;background:#fffefa!important;color:#35553c!important;box-shadow:none!important;font-size:12px!important}
+#atReport[data-report-kind=stock] #atReportBack:before{content:"←";margin-right:7px;color:#56795a}
+#atReport[data-report-kind=stock] .es-stock-bar{display:flex;align-items:center;gap:16px;padding:13px 18px;border-radius:12px;background:linear-gradient(120deg,#1c4934,#38664a);color:#f8f3e4;margin-bottom:12px}
+#atReport[data-report-kind=stock] .es-stock-total{padding-right:16px;border-right:1px solid #b8cba34a;flex:none;display:flex;align-items:baseline;gap:8px}
+#atReport[data-report-kind=stock] .es-stock-total small{color:#dae5d1;font-size:11px}
+#atReport[data-report-kind=stock] .es-stock-total strong{font-size:25px;color:#f1deb2;font-variant-numeric:tabular-nums}
+#atReport[data-report-kind=stock] .es-stock-statuses{display:flex;align-items:center;gap:7px 16px;flex-wrap:wrap;font-size:11px;color:#dbe8d2}
+#atReport[data-report-kind=stock] .es-stock-statuses span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+#atReport[data-report-kind=stock] .es-stock-statuses i,#atReport[data-report-kind=stock] .es-stock-badge i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#a9d19b}
+#atReport[data-report-kind=stock] .es-stock-statuses span:nth-child(2) i{background:#e7c17f}
+#atReport[data-report-kind=stock] .es-stock-statuses span:nth-child(3) i{background:#e8988c}
+#atReport[data-report-kind=stock] .es-stock-statuses b{color:#fff8e7;font-size:14px;font-variant-numeric:tabular-nums}
+#atReport[data-report-kind=stock] .es-stock-search{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:0 0 10px}
+#atReport[data-report-kind=stock] .es-stock-searchbox{display:flex;align-items:center;flex:1;min-width:0;gap:8px;padding:0 11px;border:1px solid #dce4d6;border-radius:10px;background:#fffefa;color:#65806a}
+#atReport[data-report-kind=stock] .es-stock-searchbox svg{width:18px;height:18px;flex:none}
+#atReport[data-report-kind=stock] .es-stock-searchbox .input{background:transparent!important;border:0!important;box-shadow:none!important;padding:10px 0!important;min-height:42px;font-size:13px!important}
+#atReport[data-report-kind=stock] .es-stock-result{font-size:11px;color:#60745e;white-space:nowrap}
+#atReport[data-report-kind=stock] .es-stock-wrap{background:#fffefa!important;border:1px solid #dce4d6!important;overflow:hidden!important;border-radius:13px!important;box-shadow:0 4px 12px #30483708}
+#atReport[data-report-kind=stock] .es-stock-table{width:100%!important;min-width:0!important;table-layout:fixed;border-collapse:collapse}
+#atReport[data-report-kind=stock] .es-stock-table thead th{background:#e8efe4!important;color:#46634c!important;text-align:left;font-weight:650;font-size:12px!important;padding:12px!important;border:0!important}
+#atReport[data-report-kind=stock] .es-stock-table th:nth-child(1){width:65%}
+#atReport[data-report-kind=stock] .es-stock-table th:nth-child(2){width:16%;text-align:center}
+#atReport[data-report-kind=stock] .es-stock-table th:nth-child(3){width:19%;text-align:center}
+#atReport[data-report-kind=stock] .es-stock-table td{background:#fffefa!important;padding:8px 12px!important;border-bottom:1px solid #e7ebe2!important;color:#284635;font-size:13px;vertical-align:middle;overflow-wrap:anywhere;white-space:normal!important}
+#atReport[data-report-kind=stock] .es-stock-row:hover td{background:#f5f8f1!important}
+#atReport[data-report-kind=stock] .es-stock-row:last-child td{border-bottom:0!important}
+#atReport[data-report-kind=stock] .es-stock-row[hidden]{display:none!important}
+#atReport[data-report-kind=stock] .es-stock-identity{display:flex;align-items:center;gap:10px;min-width:0}
+#atReport[data-report-kind=stock] .es-stock-bottle{display:grid;place-items:center;flex:0 0 39px;width:39px;height:45px;border-radius:8px;background:#f0f3eb}
+#atReport[data-report-kind=stock] .es-stock-bottle svg{width:34px;height:40px}
+#atReport[data-report-kind=stock] .es-stock-identity small{display:block;color:#667c62;font-size:10px;font-weight:650}
+#atReport[data-report-kind=stock] .es-stock-identity strong{display:block;line-height:1.35;font-size:13px;font-weight:650;margin-top:2px}
+#atReport[data-report-kind=stock] .es-stock-qty{display:flex;justify-content:center;align-items:baseline;gap:5px;flex-wrap:wrap}
+#atReport[data-report-kind=stock] .es-stock-qty b{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+#atReport[data-report-kind=stock] .es-stock-qty small{font-size:11px;color:#61745f}
+#atReport[data-report-kind=stock] .es-stock-table td:nth-child(3){text-align:center}
+#atReport[data-report-kind=stock] .es-stock-badge{display:inline-flex;gap:5px;align-items:center;justify-content:center;font-size:11px;line-height:1.4;padding:5px 8px;border-radius:6px;font-weight:600;background:#e6f0df;color:#416744}
+#atReport[data-report-kind=stock] .es-stock-badge i{background:#71966b}
+#atReport[data-report-kind=stock] .es-stock-badge.low{background:#fbedd2;color:#865e27}
+#atReport[data-report-kind=stock] .es-stock-badge.low i{background:#ca9b4c}
+#atReport[data-report-kind=stock] .es-stock-badge.out{background:#f8e4df;color:#9d5145}
+#atReport[data-report-kind=stock] .es-stock-badge.out i{background:#bc6a61}
+#atReport[data-report-kind=stock] .es-stock-empty{color:#60745e;padding:20px;text-align:center}
+#atReport[data-report-kind=stock] .es-stock-empty[hidden]{display:none!important}
+#atReport[data-report-kind=stock] #btnGoBeautifulStock{width:auto!important;margin:12px 0 0!important;border-radius:9px!important;min-height:42px!important}
+@media(max-width:600px){
+ #modalMonthDetail .modal-box{width:100%!important;max-height:100dvh!important;border-radius:0!important}
+ #modalMonthDetail .sheet-heading{padding:15px 47px 13px 14px!important}
+ #modalMonthDetail .modal-close{top:11px!important;right:11px!important;width:32px!important;height:32px!important}
+ #modalMonthDetail .month-toolbar{padding:10px 12px!important;gap:5px!important}
+ #modalMonthDetail #monthDetailContent{padding:12px!important}
+ #modalMonthDetail .monthCompactStats{grid-template-columns:minmax(89px,.78fr) minmax(0,1.8fr);gap:7px!important;margin-bottom:14px}
+ #modalMonthDetail .monthCompactStats>div{padding:10px!important}
+ #modalMonthDetail .monthUnits>span{padding:0 6px;font-size:11px}
+ #modalMonthDetail .monthUnits b{font-size:18px}
+ #modalMonthDetail .monthCompactItem summary{grid-template-columns:36px minmax(0,1fr) 43px 12px;gap:7px;padding:8px;min-height:62px}
+ #modalMonthDetail .monthMiniBottle{width:35px;height:44px}
+ #modalMonthDetail .monthMiniBottle svg{width:31px;height:40px}
+ #modalMonthDetail .monthCompactName b{font-size:12.5px}
+ #modalMonthDetail .monthCompactQty strong{font-size:20px}
+ #atReport[data-report-kind=stock] .es-stock-bar{padding:11px 12px;gap:9px}
+ #atReport[data-report-kind=stock] .es-stock-total{display:grid;gap:0;padding-right:9px}
+ #atReport[data-report-kind=stock] .es-stock-total strong{font-size:23px}
+ #atReport[data-report-kind=stock] .es-stock-statuses{gap:5px 9px;font-size:10px}
+ #atReport[data-report-kind=stock] .es-stock-table th:nth-child(1){width:59%}
+ #atReport[data-report-kind=stock] .es-stock-table th:nth-child(2){width:17%}
+ #atReport[data-report-kind=stock] .es-stock-table th:nth-child(3){width:24%}
+ #atReport[data-report-kind=stock] .es-stock-table th,#atReport[data-report-kind=stock] .es-stock-table td{padding:8px 5px!important}
+ #atReport[data-report-kind=stock] .es-stock-identity{gap:6px}
+ #atReport[data-report-kind=stock] .es-stock-bottle{flex-basis:29px;width:29px;height:37px}
+ #atReport[data-report-kind=stock] .es-stock-bottle svg{width:26px;height:32px}
+ #atReport[data-report-kind=stock] .es-stock-identity strong{font-size:11.5px}
+ #atReport[data-report-kind=stock] .es-stock-qty{gap:1px;flex-direction:column;align-items:center}
+ #atReport[data-report-kind=stock] .es-stock-qty b{font-size:17px}
+ #atReport[data-report-kind=stock] .es-stock-badge{font-size:10px;padding:4px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){#modalMonthDetail .monthCompactDetail,#modalMonthDetail .monthChevron{animation:none!important;transition:none!important}}
+</style><style id="emerald-ledger-index-v8">
+/* Emerald Ledger: continuous inventory register, no repeated card frames. */
+#modalMonthDetail .modal-box{background:#fffefa!important}
+#modalMonthDetail .sheet-heading{padding:17px 58px 15px 21px!important;background:linear-gradient(120deg,#173c29,#345c42)!important}
+#modalMonthDetail .month-ledger-period{font-size:12px;font-weight:600;color:#e5d2a2;margin:0 0 5px;line-height:1.4}
+#modalMonthDetail .modal-title{font-size:clamp(19px,2.5vw,25px)!important}
+#modalMonthDetail .modal-sub{font-size:11px!important}
+#modalMonthDetail #monthLedgerStats{background:#fffefa!important;padding:16px 20px 7px}
+#modalMonthDetail #monthLedgerStats:empty{display:none}
+#modalMonthDetail .monthCompactStats{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2.55fr);align-items:center;gap:12px!important;margin:0!important}
+#modalMonthDetail .monthCompactStats>div.ledger-total{
+ background:transparent!important;border:0!important;border-right:1px solid #dbe3d5!important;border-radius:0!important;padding:0 12px 0 0!important;
+}
+#modalMonthDetail .monthCompactStats>div.ledger-total strong{display:block;color:#244832!important;font-size:32px;line-height:1;font-weight:750;font-variant-numeric:tabular-nums}
+#modalMonthDetail .monthCompactStats>div.ledger-total small{display:block;color:#647862!important;font-size:11px;line-height:1.4;margin:6px 0 0}
+#modalMonthDetail .monthCompactStats>div.monthUnits{display:flex;flex-wrap:wrap;gap:10px 0;align-items:center;border:0!important;padding:0!important;background:transparent!important;border-radius:0!important;margin:0!important}
+#modalMonthDetail .monthCompactStats .monthUnits>span{flex:1 0 82px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:0 10px!important;border:0!important;min-width:0}
+#modalMonthDetail .monthCompactStats .monthUnits>span:first-child{padding-left:0!important}
+#modalMonthDetail .monthCompactStats .monthUnits b{font-size:24px;color:#31543a;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+#modalMonthDetail .monthCompactStats .monthUnits small{font-size:11px;line-height:1.4;margin:2px 0 0;color:#647862}
+#modalMonthDetail .month-toolbar{padding:5px 20px 10px!important;gap:5px!important;background:#fffefa!important;border-bottom:0!important;display:flex!important;flex-direction:column;align-items:stretch!important}
+#modalMonthDetail .month-toolbar .input{flex:auto!important;min-height:38px!important;background:transparent!important;border:0!important;border-bottom:1px solid #cbd6c6!important;border-radius:0!important;padding:9px 3px 9px 27px!important;box-shadow:none!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2359755c' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E")!important;background-position:3px center!important;background-size:17px!important;background-repeat:no-repeat!important}
+#modalMonthDetail .month-toolbar label{min-height:27px;font-size:11px!important;align-self:flex-start}
+#modalMonthDetail #monthDetailContent{padding:0 20px 19px!important}
+#modalMonthDetail .monthCompactGroup{margin:8px 0 16px!important}
+#modalMonthDetail .monthCompactGroup h3{display:flex;align-items:center;gap:8px;font-size:13px!important;font-weight:700;margin:0 0 5px!important}
+#modalMonthDetail .monthCompactGroup h3:before{width:3px;height:18px;background:#b99a62}
+#modalMonthDetail .monthCompactGroup h3:after{content:"";height:1px;background:#d5dfcf;flex:1;margin-left:5px}
+#modalMonthDetail .monthCompactItem{border:0!important;border-bottom:1px solid #e0e5d8!important;border-radius:0!important;box-shadow:none!important;margin:0!important;background:transparent!important}
+#modalMonthDetail .monthCompactItem summary{grid-template-columns:41px minmax(0,1fr) 49px 14px;gap:11px;padding:8px 5px;min-height:65px}
+#modalMonthDetail .monthCompactItem summary:hover{background:#f6f8f1!important}
+#modalMonthDetail .monthMiniBottle{background:transparent!important;border:0!important;border-radius:0!important}
+#modalMonthDetail .monthCompactName small{font-family:monospace;font-size:11px;letter-spacing:.1px;color:#668065;font-weight:600}
+#modalMonthDetail .monthCompactName b{color:#294936;font-weight:650;line-height:1.4}
+#modalMonthDetail .monthCompactQty,#modalMonthDetail .monthCompactItem:not(.disc-row) .monthCompactQty{background:transparent!important;padding:0!important;text-align:right;justify-items:end}
+#modalMonthDetail .monthCompactQty strong{font-size:24px;font-variant-numeric:tabular-nums}
+#modalMonthDetail .monthCompactItem[open]{background:#f0f3e9!important;border-left:3px solid #bfa66d!important;border-bottom:0!important;margin:6px 0!important}
+#modalMonthDetail .monthCompactItem[open] summary{background:#f0f3e9!important;padding-left:8px}
+#modalMonthDetail .monthCompactDetail{padding:11px 12px 13px;background:#f0f3e9!important;border-top:1px solid #d9e2d1}
+#modalMonthDetail .monthCompactDetail h4{font-size:11px;color:#647862;font-weight:600}
+#modalMonthDetail .monthCompactCode{border:0;background:transparent;border-radius:0;padding:6px 0;margin:0;font-family:monospace;font-size:13px;color:#294936}
+#modalMonthDetail .monthCompactCode b{font-family:inherit;font-size:10px;line-height:1.4}
+#modalMonthDetail .monthCompactDetail dl{border-top:1px solid #dbe3d4}
+#modalMonthDetail .monthCompactItem[hidden],#modalMonthDetail .monthCompactGroup[hidden]{display:none!important}
+/* Laboratory Index: unified light metric strip, compact status dots. */
+#atReport[data-report-kind=stock]>.at-section{background:#203c2e;padding:14px 16px!important;border-radius:12px!important;gap:9px!important;margin:2px 0 12px!important}
+#atReport[data-report-kind=stock] #atReportTitle{color:#fffdf2!important;font-size:clamp(18px,2.4vw,23px)!important}
+#atReport[data-report-kind=stock] #atReportBack{background:transparent!important;border:1px solid #e4d3a747!important;color:#e0cfa5!important;border-radius:7px!important;padding:8px 11px!important}
+#atReport[data-report-kind=stock] #atReportBack:before{color:#e0cfa5!important}
+#atReport[data-report-kind=stock] .es-stock-bar{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:0;border:1px solid #d7dfd1;background:#fffefa!important;color:#294936!important;border-radius:10px;overflow:hidden;padding:0!important;margin:0 0 10px!important}
+#atReport[data-report-kind=stock] .es-stock-total,#atReport[data-report-kind=stock] .es-stock-stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;border:0;border-right:1px solid #dfe5d8;padding:12px 14px;font-size:11px;min-width:0}
+#atReport[data-report-kind=stock] .es-stock-total{background:#e7eee1}
+#atReport[data-report-kind=stock] .es-stock-stat:last-child{border-right:0}
+#atReport[data-report-kind=stock] .es-stock-total strong,#atReport[data-report-kind=stock] .es-stock-stat b{font-size:25px;font-weight:700;line-height:1.1;color:#31543a!important;font-variant-numeric:tabular-nums}
+#atReport[data-report-kind=stock] .es-stock-stat.low b{color:#9a753b!important}
+#atReport[data-report-kind=stock] .es-stock-stat.out b{color:#a16356!important}
+#atReport[data-report-kind=stock] .es-stock-total small,#atReport[data-report-kind=stock] .es-stock-stat small{display:flex;align-items:center;gap:4px;font-size:11px;color:#647862!important;font-weight:500}
+#atReport[data-report-kind=stock] .es-stock-stat i{width:6px;height:6px;border-radius:50%;background:#71966b;flex:none}
+#atReport[data-report-kind=stock] .es-stock-stat.low i{background:#ca9b4c}
+#atReport[data-report-kind=stock] .es-stock-stat.out i{background:#bc6a61}
+#atReport[data-report-kind=stock] .es-stock-searchbox{background:transparent!important;border:0!important;border-bottom:1px solid #cbd6c6!important;border-radius:0!important;padding:0 4px!important}
+#atReport[data-report-kind=stock] .es-stock-searchbox .input{min-height:38px}
+#atReport[data-report-kind=stock] .es-stock-table thead th{background:#e6ede0!important;padding:10px 12px!important}
+#atReport[data-report-kind=stock] .es-stock-table td{padding:8px 12px!important}
+#atReport[data-report-kind=stock] .es-stock-bottle{background:transparent!important}
+#atReport[data-report-kind=stock] .es-stock-identity small{font-family:monospace;letter-spacing:.15px}
+#atReport[data-report-kind=stock] .es-stock-badge{padding:0!important;border-radius:0!important;background:transparent!important;font-size:11px}
+#atReport[data-report-kind=stock] .es-stock-badge.low{color:#865e27!important}
+#atReport[data-report-kind=stock] .es-stock-badge.out{color:#9d5145!important}
+@media(max-width:600px){
+ #modalMonthDetail .sheet-heading{padding:13px 48px 12px 14px!important}
+ #modalMonthDetail #monthLedgerStats{padding:12px 12px 5px}
+ #modalMonthDetail .monthCompactStats{grid-template-columns:minmax(68px,1fr) minmax(0,2.55fr);gap:8px!important}
+ #modalMonthDetail .monthCompactStats>div.ledger-total{padding-right:8px!important}
+ #modalMonthDetail .monthCompactStats>div.ledger-total strong{font-size:28px}
+ #modalMonthDetail .monthCompactStats .monthUnits>span{flex:1 0 42px;padding:0 4px!important}
+ #modalMonthDetail .monthCompactStats .monthUnits b{font-size:20px}
+ #modalMonthDetail .monthCompactStats .monthUnits small{font-size:10px}
+ #modalMonthDetail .month-toolbar{padding:4px 12px 8px!important}
+ #modalMonthDetail #monthDetailContent{padding:0 12px 14px!important}
+ #modalMonthDetail .monthCompactItem summary{grid-template-columns:35px minmax(0,1fr) 39px 12px;gap:7px;padding:7px 2px;min-height:60px}
+ #modalMonthDetail .monthCompactItem[open] summary{padding-left:5px}
+ #modalMonthDetail .monthCompactQty strong{font-size:21px}
+ #atReport[data-report-kind=stock]>.at-section{padding:12px!important}
+ #atReport[data-report-kind=stock] #atReportBack{font-size:11px!important;padding:6px 8px!important}
+ #atReport[data-report-kind=stock] .es-stock-total,#atReport[data-report-kind=stock] .es-stock-stat{padding:10px 7px;gap:4px}
+ #atReport[data-report-kind=stock] .es-stock-total strong,#atReport[data-report-kind=stock] .es-stock-stat b{font-size:21px}
+ #atReport[data-report-kind=stock] .es-stock-total small,#atReport[data-report-kind=stock] .es-stock-stat small{font-size:10px}
+ #atReport[data-report-kind=stock] .es-stock-table th,#atReport[data-report-kind=stock] .es-stock-table td{padding:8px 5px!important}
+ #atReport[data-report-kind=stock] .es-stock-badge{font-size:10px}
 }
 </style></body>
 </html>
