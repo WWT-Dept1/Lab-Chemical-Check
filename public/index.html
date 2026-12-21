@@ -1093,9 +1093,21 @@ function renderItems(){
 
     var grid=document.createElement('div');
     grid.className='item-grid';
+    var memoOpen=!!st.titanMemoOpen||!!st.manualOpen;
+    var memoText=String(st.remark||'').trim();
     grid.innerHTML =
-      '<div class="field-row" style="grid-column:1/-1;"><label>หมายเหตุเพิ่มเติม</label>'+
-        '<input type="text" class="input remark-input" data-idx="'+idx+'" value="'+esc(st.remark)+'" placeholder="-"'+(qrOk||st.manualOpen?'':' disabled')+'/></div>';
+      '<div class="titan-memo" style="grid-column:1/-1;">'+
+        '<button type="button" class="titan-memo-toggle" aria-expanded="'+memoOpen+'" aria-controls="titanMemo_'+idx+'">'+
+          '<span class="titan-memo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3H6a2 2 0 0 0-2 2v15a1 1 0 0 0 1 1h13a2 2 0 0 0 2-2v-7M8 7h6M8 11h4m-4 4h3M13 17l1-4 6-6 3 3-6 6-4 1z"/></svg></span>'+
+          '<span class="titan-memo-copy"><b>หมายเหตุเพิ่มเติม</b><small class="titan-memo-preview">'+esc(memoText&&memoText!=='-'?memoText:'ยังไม่มีหมายเหตุ')+'</small></span>'+
+          '<span class="titan-memo-plus" aria-hidden="true"></span></button>'+
+        '<div class="titan-memo-body" id="titanMemo_'+idx+'"'+(memoOpen?'':' hidden')+'>'+
+          '<input type="text" class="input remark-input" aria-label="หมายเหตุเพิ่มเติม" data-idx="'+idx+'" value="'+esc(st.remark)+'" placeholder="ระบุหมายเหตุ..."'+(qrOk||st.manualOpen?'':' disabled')+'/>'+
+          ((!qrOk&&!st.manualOpen)?'<small class="titan-memo-locked">ระบุหมายเหตุได้หลังสแกน หรือเลือกตรวจสอบด้วยมือ</small>':'')+
+        '</div></div>';
+    var memoBtn=grid.querySelector('.titan-memo-toggle'), memoBody=grid.querySelector('.titan-memo-body'), memoInput=grid.querySelector('.remark-input');
+    memoBtn.addEventListener('click',function(){var opening=memoBody.hidden;memoBody.hidden=!opening;memoBtn.setAttribute('aria-expanded',String(opening));st.titanMemoOpen=opening;if(opening&&!memoInput.disabled)memoInput.focus();});
+    memoInput.addEventListener('input',function(){var val=String(this.value||'').trim();grid.querySelector('.titan-memo-preview').textContent=val&&val!=='-'?val:'ยังไม่มีหมายเหตุ';});
     card.appendChild(grid);
 
     if(mismatch && st.checked){
@@ -1139,14 +1151,16 @@ function renderItems(){
     }
     if(!st.checked){
       var hint=document.createElement('div');
-      hint.style.cssText='font-size:11px;color:var(--er);font-weight:600;margin-top:8px;';
+      hint.className='titan-detail-hint';
+      hint.setAttribute('role','note');
       hint.textContent = hasQr
-        ? '* กรุณาสแกน QR/บาร์โค้ดที่ขวดของรายการนี้ก่อน ระบบจะยืนยันและนับจำนวนให้อัตโนมัติ (ถ้าสแกนไม่ได้จริงๆ ใช้ลิงก์ "ตรวจสอบด้วยมือ" ด้านล่าง)'
-        : '* รายการนี้ไม่มี QR/บาร์โค้ด กรุณานับจำนวนจริงแล้วกดยืนยันด้วยมือ';
+        ? 'สแกน QR / บาร์โค้ดบนขวดก่อน ระบบจะยืนยันและนับจำนวนให้อัตโนมัติ หากสแกนไม่ได้ ให้เลือกตรวจสอบด้วยมือ'
+        : 'รายการนี้ไม่มี QR / บาร์โค้ด กรุณานับจำนวนจริงแล้วกดยืนยันด้วยมือ';
       card.appendChild(hint);
 
       /* ยืนยันด้วยมือ: รายการที่ไม่มี QR (ปกติ) หรือสแกนไม่ได้ (ต้องใส่หมายเหตุ) */
       var man=document.createElement('div');
+      man.className='titan-manual-panel';
       man.style.cssText='background:var(--warn-lt);border-radius:10px;padding:10px 12px;margin-top:10px;';
       var manCoded = hasQr && it.productCodes && it.productCodes.length && it.productCodes[0]!=='-';
       var manChips = '';
@@ -1167,36 +1181,38 @@ function renderItems(){
         '</div>';
       if(hasQr && !st.manualOpen){
         /* ตรวจสอบด้วยมือ: ซ่อนไว้ ต้องกดลิงก์เองก่อนจึงจะเห็น */
-        var emg=document.createElement('div');
-        emg.className='link-text';
-        emg.style.cssText='font-size:12px;opacity:.8;margin-top:10px;';
-        emg.textContent='✋ ตรวจสอบด้วยมือ';
+        var emg=document.createElement('button');
+        emg.type='button';
+        emg.className='link-text titan-tool titan-tool-manual';
+        emg.textContent='ตรวจสอบด้วยมือ';
         emg.onclick=function(){
           if(confirm('ระบบหลักคือสแกน QR ที่ขวด\nใช้ตรวจสอบด้วยมือเฉพาะกรณีสแกนไม่ได้จริงๆ (เช่น ป้ายขาด/สแกนไม่ติด) และต้องใส่หมายเหตุ\n\nต้องการตรวจสอบด้วยมือใช่หรือไม่?')){ st.manualOpen=true; renderItems(); }
         };
         card.appendChild(emg);
       } else {
         if(hasQr){
-          var cls=document.createElement('div');
-          cls.className='link-text';
-          cls.style.cssText='font-size:12px;margin-top:10px;';
-          cls.textContent='↩ กลับไปใช้การสแกน';
+          var cls=document.createElement('button');
+          cls.type='button';
+          cls.className='link-text titan-tool titan-tool-back';
+          cls.textContent='กลับไปใช้การสแกน';
           cls.onclick=function(){ st.manualOpen=false; renderItems(); };
           card.appendChild(cls);
         }
         card.appendChild(man);
       }
     } else if(!st.qrVerified){
-      var undo=document.createElement('div');
-      undo.className='link-text';
-      undo.textContent='↺ ยกเลิกการยืนยัน (นับ '+st.actualQty+' '+unit+')';
+      var undo=document.createElement('button');
+      undo.type='button';
+      undo.className='link-text titan-tool titan-tool-back';
+      undo.textContent='ยกเลิกการยืนยัน (นับ '+st.actualQty+' '+unit+')';
       undo.onclick=function(){ st.checked=false; st.checkedAt=''; st.actualQty=null; saveLocalDraft_(); renderItems(); updateProgress(); };
       card.appendChild(undo);
     }
 
-    var codeReqToggle = document.createElement('div');
-    codeReqToggle.className='link-text';
-    codeReqToggle.textContent='✏ ขอแก้ไขรหัสสินค้า (เพิ่ม/ลด)';
+    var codeReqToggle = document.createElement('button');
+    codeReqToggle.type='button';
+    codeReqToggle.className='link-text titan-tool titan-tool-code';
+    codeReqToggle.textContent='ขอแก้ไขรหัสสินค้า (เพิ่ม/ลด)';
     codeReqToggle.onclick=function(){
       var box=document.getElementById('codeReqBox_'+idx);
       box.style.display = (box.style.display==='none'||!box.style.display) ? 'block' : 'none';
@@ -1227,6 +1243,8 @@ function renderItems(){
     var detail=document.createElement('details');detail.className='at-details';detail.open=!!st.atExpanded||!!st.manualOpen||!!(mismatch&&st.checked)||!hasQr||!!st.checked;
     var summary=document.createElement('summary');summary.textContent='รายละเอียดและเครื่องมือเพิ่มเติม';detail.appendChild(summary);
     Array.from(card.children).slice(3).forEach(function(el){if(el.classList.contains('qr-gate')||el.classList.contains('qr-verified-strip')||el.classList.contains('open-choice-title')||el.classList.contains('open-choice-grid'))return;detail.appendChild(el);});
+    var toolButtons=Array.from(detail.children).filter(function(el){return el.classList.contains('titan-tool');});
+    if(toolButtons.length){var dock=document.createElement('div');dock.className='titan-tool-dock';detail.insertBefore(dock,toolButtons[0]);toolButtons.forEach(function(btn){dock.appendChild(btn);});}
     detail.addEventListener('toggle',function(){st.atExpanded=detail.open;});card.appendChild(detail);container.appendChild(card);
   });
 
@@ -3308,6 +3326,115 @@ const title=document.getElementById('qrScanTitle'),bottle=document.getElementByI
  #viewEmployee .scan-gate-arrow{width:33px;height:33px;flex-basis:33px}
 }
 @media(prefers-reduced-motion:reduce){#viewEmployee .scan-gate-icon:after{animation:none}#viewEmployee .qr-gate .btn-scan-qr,#viewEmployee .scan-gate-arrow{transition:none}}
+</style>
+<style id="titanium-minimal-detail-v2">
+#viewEmployee .item-card .at-details .item-grid{margin:4px 0 0;gap:9px}
+#viewEmployee .item-card .at-details .field-row label{font-size:12px!important;font-weight:600;letter-spacing:0;color:#536571;margin-bottom:7px}
+#viewEmployee .item-card .at-details .input{
+ box-sizing:border-box;min-height:46px;border:1px solid #d5dee4!important;border-radius:12px!important;
+ background:#fff!important;color:#26353d!important;padding:11px 12px!important;font-size:14px!important;
+ box-shadow:inset 0 1px 2px #26353d08;transition:border-color .2s,box-shadow .2s;max-width:100%;
+}
+#viewEmployee .item-card .at-details .input:disabled{background:#f1f3f4!important;color:#647580!important;opacity:1;cursor:not-allowed}
+#viewEmployee .item-card .at-details .input:focus{outline:none;border-color:#7998ad!important;box-shadow:0 0 0 3px #9fb7c82e}
+#viewEmployee .item-card .at-details .input::placeholder{color:#7c8a94}
+#viewEmployee .item-card .titan-detail-hint{
+ display:flex;align-items:flex-start;gap:9px;background:#f0f3f5;border:1px solid #dce3e8;
+ border-radius:12px;padding:11px 12px;margin:12px 0 10px;font-size:12px;font-weight:500;
+ line-height:1.65;color:#4e606d;text-align:left;
+}
+#viewEmployee .item-card .titan-detail-hint:before{
+ content:"";width:19px;height:19px;flex:0 0 19px;margin-top:1px;background:#637c8e;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5m0-8h.01'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#viewEmployee .item-card .at-details .titan-tool{
+ display:flex!important;align-items:center;gap:10px;width:100%;min-height:48px;
+ background:linear-gradient(145deg,#fdfefe,#f0f3f5)!important;border:1px solid #dce3e8!important;
+ color:#344650!important;border-radius:12px!important;padding:8px 10px!important;
+ margin:7px 0 0!important;font:inherit;font-size:13px!important;font-weight:600!important;text-align:left;
+ box-shadow:0 2px 4px #35434c08;cursor:pointer;transition:background .18s,transform .18s;
+}
+#viewEmployee .item-card .at-details .titan-tool:hover{background:#e8eef2!important}
+#viewEmployee .item-card .at-details .titan-tool:active{transform:scale(.98)}
+#viewEmployee .item-card .at-details .titan-tool:focus-visible{outline:2px solid #7694a9;outline-offset:2px}
+#viewEmployee .item-card .at-details .titan-tool:before{
+ content:"";flex:0 0 28px;width:28px;height:28px;border-radius:8px;
+ background-color:#dce5ea;background-position:center;background-size:17px;background-repeat:no-repeat;
+}
+#viewEmployee .item-card .at-details .titan-tool-manual:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475966' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='4' width='14' height='17' rx='2'/%3E%3Cpath d='M9 4V3h6v1M8 12l2 2 5-5M9 17h6'/%3E%3C/svg%3E")}
+#viewEmployee .item-card .at-details .titan-tool-code:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475966' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M4 5v14m4-14v14m4-14v9m4-9v8m4-8v8m-7 6h8m-4-4v8'/%3E%3C/svg%3E")}
+#viewEmployee .item-card .at-details .titan-tool-back:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475966' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 10 4 15l5 5M4 15h10a5 5 0 0 0 0-10h-1'/%3E%3C/svg%3E")}
+#viewEmployee .item-card .at-details .titan-tool:after{content:"";width:7px;height:7px;flex:0 0 7px;border-right:1.5px solid #627887;border-top:1.5px solid #627887;transform:rotate(45deg);margin-right:4px;margin-left:auto}
+#viewEmployee .item-card .at-details .titan-manual-panel,#viewEmployee .item-card .at-details .request-box,#viewEmployee .item-card .at-details .reason-row{
+ background:linear-gradient(145deg,#f4f6f7,#edf1f3)!important;border:1px solid #dbe3e8!important;
+ color:#475b69;border-radius:14px!important;padding:12px!important;margin-top:10px!important;
+}
+#viewEmployee .item-card .at-details .titan-manual-panel{--warn:#536b7c;--text-soft:#536571}
+#viewEmployee .item-card .at-details .request-box{--primary-dk:#344650;--text-faint:#536571}
+#viewEmployee .item-card .at-details .reason-row label{color:#805e36!important}
+#viewEmployee .item-card .at-details .request-box .input{width:100%;margin-bottom:7px}
+#viewEmployee .item-card .at-details .request-box textarea{min-height:76px}
+#viewEmployee .item-card .at-details .titan-manual-panel .btn-mini,#viewEmployee .item-card .at-details .request-box .btn-mini{
+ background:linear-gradient(145deg,#536b7c,#354953)!important;color:white!important;border:1px solid #4d606e!important;
+ border-radius:11px!important;min-height:42px;font-weight:600;padding:9px 12px!important;
+}
+#viewEmployee .item-card .at-details .titan-manual-panel .manual-qty{min-width:0;width:90px}
+#viewEmployee .item-card .at-details .titan-manual-panel .chips-row{gap:6px}
+@media(max-width:360px){#viewEmployee .item-card .at-details .titan-tool{font-size:12px!important;gap:7px;padding:8px!important}#viewEmployee .item-card .at-details .titan-manual-panel .manual-qty{flex-basis:66px!important;width:66px}}
+@media(prefers-reduced-motion:reduce){#viewEmployee .item-card .at-details .titan-tool,#viewEmployee .item-card .at-details .input{transition:none}}
+</style>
+<style id="titanium-memo-refined-v3">
+#viewEmployee .item-card .at-details .titan-memo{
+ border-radius:13px;background:linear-gradient(145deg,#f4f6f7,#e9eef1);border:1px solid #d8e1e6;overflow:hidden;
+}
+#viewEmployee .item-card .at-details .titan-memo-toggle{
+ display:flex;align-items:center;gap:11px;min-height:66px;width:100%;padding:9px 11px;background:transparent!important;border:0!important;
+ color:#344650;font:inherit;text-align:left;box-shadow:none!important;cursor:pointer;
+}
+#viewEmployee .item-card .titan-memo-icon{
+ display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:11px;
+ background:linear-gradient(145deg,#e7edf0,#cdd9e0);border:1px solid #f6f9fa;color:#455a68;
+}
+#viewEmployee .item-card .titan-memo-icon svg{width:24px;height:24px}
+#viewEmployee .item-card .titan-memo-copy{display:block;flex:1;min-width:0}
+#viewEmployee .item-card .titan-memo-copy b{display:block;font-size:14px;font-weight:600;color:#344650;line-height:1.4}
+#viewEmployee .item-card .titan-memo-copy small{display:block;font-size:11px;color:#657985;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#viewEmployee .item-card .titan-memo-plus{
+ display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:50%;
+ background:#455a68;color:white;position:relative;
+}
+#viewEmployee .item-card .titan-memo-plus:before,#viewEmployee .item-card .titan-memo-plus:after{
+ content:"";height:1.5px;width:12px;background:white;position:absolute;left:calc(50% - 6px);top:calc(50% - .75px);border-radius:2px;transition:transform .18s ease;pointer-events:none;
+}
+#viewEmployee .item-card .titan-memo-plus:after{transform:rotate(90deg)}
+#viewEmployee .item-card .titan-memo-toggle[aria-expanded="true"] .titan-memo-plus:after{transform:rotate(0)}
+#viewEmployee .item-card .titan-memo-toggle:focus-visible{outline:2px solid #7694a9;outline-offset:-3px}
+#viewEmployee .item-card .titan-memo-body{padding:0 11px 11px}
+#viewEmployee .item-card .titan-memo-body[hidden]{display:none!important}
+#viewEmployee .item-card .titan-memo-body .remark-input{width:100%;margin:0}
+#viewEmployee .item-card .titan-memo-locked{display:block;color:#647580;font-size:11px;line-height:1.5;margin:6px 0 0}
+#viewEmployee .item-card .titan-detail-hint{
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ padding:2px 2px!important;margin:10px 0 12px!important;gap:8px;font-size:11px!important;line-height:1.65;color:#687982;
+}
+#viewEmployee .item-card .titan-detail-hint:before{width:6px;height:6px;flex:0 0 6px;margin-top:6px;background:#b79d74;mask:none;border-radius:50%}
+#viewEmployee .item-card .titan-tool-dock{
+ display:flex;align-items:stretch;flex-wrap:wrap;border:1px solid #c9d2d8;border-radius:11px;overflow:hidden;
+ background:linear-gradient(180deg,#f9fafb,#e9edf0);box-shadow:0 2px 3px #34465009;margin-top:9px;
+}
+#viewEmployee .item-card .at-details .titan-tool-dock .titan-tool{
+ display:flex!important;align-items:center;justify-content:center;flex:1 1 0;width:auto;min-width:0;min-height:50px;
+ margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ padding:10px 7px!important;gap:7px;font-size:12px!important;line-height:1.45;white-space:normal;
+}
+#viewEmployee .item-card .at-details .titan-tool-dock .titan-tool:not(:first-child){border-left:1px solid #c9d2d8!important}
+#viewEmployee .item-card .at-details .titan-tool-dock .titan-tool:before{
+ width:20px;height:20px;flex:0 0 20px;background-color:transparent;border-radius:0;background-size:19px;
+}
+#viewEmployee .item-card .at-details .titan-tool-dock .titan-tool:after{display:none}
+#viewEmployee .item-card .at-details .titan-tool-dock .titan-tool:hover{background:#e1e8ed!important}
+@media(max-width:360px){#viewEmployee .item-card .at-details .titan-tool-dock .titan-tool{font-size:11px!important;gap:4px;padding:9px 5px!important}}
+@media(prefers-reduced-motion:reduce){#viewEmployee .item-card .titan-memo-plus:after{transition:none}}
 </style>
 </body>
 </html>
