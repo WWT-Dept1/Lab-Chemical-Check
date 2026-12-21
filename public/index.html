@@ -1072,7 +1072,7 @@ function renderItems(){
       } else {
         qrGate.className='qr-gate';
         qrGate.style.cssText='background:var(--warn-lt);color:var(--warn);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;font-weight:700;text-align:center;';
-        qrGate.innerHTML = '<span class="scan-gate-note">'+(st.scannedCodes.length?'ตรวจนับแล้ว '+st.scannedCodes.length+' / '+it.qty+' '+esc(unit):'สแกนรหัสบนขวดเพื่อเริ่มตรวจนับ')+'</span>'+ '<button class="btn-mini btn-scan-qr" data-idx="'+idx+'"><span class="scan-gate-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 7v10m3-10v10m4-10v10m3-10v10"/></svg></span><span class="scan-gate-copy"><b>'+ (st.scannedCodes.length?'สแกนขวดถัดไป':'สแกนยืนยันขวด') +'</b><small>เปิดกล้องอ่าน QR / บาร์โค้ด</small></span><span class="scan-gate-arrow">›</span></button>';
+        qrGate.innerHTML = '<span class="scan-gate-note">'+(st.scannedCodes.length?'ตรวจนับแล้ว '+st.scannedCodes.length+' / '+it.qty+' '+esc(unit):'')+'</span>'+ '<button class="btn-mini btn-scan-qr" data-idx="'+idx+'"><span class="scan-gate-icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M7 7v10m3-10v10m4-10v10m3-10v10"/></svg></span><span class="scan-gate-copy"><b>'+ (st.scannedCodes.length?'สแกนขวดถัดไป':'สแกนยืนยันขวด') +'</b><small>เปิดกล้องอ่าน QR / บาร์โค้ด</small></span><span class="scan-gate-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>';
       }
       card.appendChild(qrGate);
     }
@@ -3240,5 +3240,74 @@ function notice(el){const raw=el.textContent.trim();if(!raw){delete el.dataset.t
 ['qrScanMsg','cScanMsg','rscanMsg'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const observer=new MutationObserver(()=>{if(el.querySelector('.titan-notice-title'))return;observer.disconnect();try{notice(el)}finally{observer.observe(el,{childList:true,characterData:true,subtree:true})}});observer.observe(el,{childList:true,characterData:true,subtree:true})});
 const title=document.getElementById('qrScanTitle'),bottle=document.getElementById('titanBottle');if(title&&bottle)new MutationObserver(()=>{try{const it=STATE.items[qrScanTargetIdx];bottle.innerHTML=it?atBottle(it,qrScanTargetIdx):''}catch(e){bottle.textContent=''}}).observe(title,{childList:true,characterData:true,subtree:true});
 })();</script>
+<style id="titanium-minimal-scan-gate">
+/* Scope to the inventory card only; no camera or data-flow changes. */
+#viewEmployee .qr-gate{
+ background:linear-gradient(145deg,#f2f4f5 0%,#e9edef 100%)!important;
+ border:1px solid #dbe1e5!important;border-radius:19px!important;
+ padding:12px!important;text-align:left!important;color:#34434c!important;
+ box-shadow:inset 0 1px 1px #fff;
+}
+#viewEmployee .qr-gate .scan-gate-note{font-size:12px;color:#526575;font-weight:600;margin:0 0 9px 2px}
+#viewEmployee .qr-gate .scan-gate-note:empty{display:none}
+#viewEmployee .qr-gate .btn-scan-qr{
+ display:flex!important;align-items:center;gap:13px;width:100%;min-height:72px;
+ background:transparent!important;color:#26353d!important;
+ border:0!important;box-shadow:none!important;border-radius:14px!important;
+ padding:0!important;margin:0!important;text-align:left;cursor:pointer;
+ transition:transform .18s ease;
+}
+#viewEmployee .qr-gate .btn-scan-qr:hover{background:transparent!important;transform:none}
+#viewEmployee .qr-gate .btn-scan-qr:active{transform:scale(.975)}
+#viewEmployee .qr-gate .btn-scan-qr:focus-visible{outline:2px solid #627f95;outline-offset:4px}
+#viewEmployee .scan-gate-icon{
+ position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+ width:60px;height:60px;flex:0 0 60px;border-radius:15px;color:#35434c;
+ background:linear-gradient(145deg,#f4f7f8,#ccd6dc);
+ border:1px solid #fff;box-shadow:0 3px 8px #35434c16,inset 0 1px 0 #fff;
+}
+#viewEmployee .scan-gate-icon svg{width:32px;height:32px}
+#viewEmployee .scan-gate-icon:after{
+ content:"";position:absolute;left:14px;right:14px;top:17px;height:1.5px;
+ background:#6c92a9;box-shadow:0 0 7px #aacde2;opacity:.85;
+ animation:titanGateSweep 2.7s ease-in-out infinite;pointer-events:none;
+}
+@keyframes titanGateSweep{0%,100%{transform:translateY(0);opacity:.25}50%{transform:translateY(25px);opacity:1}}
+#viewEmployee .scan-gate-copy{flex:1;min-width:0}
+#viewEmployee .scan-gate-copy b{display:block;font-size:17px;font-weight:700;line-height:1.45;color:#26353d;white-space:normal}
+#viewEmployee .scan-gate-copy small{display:block;font-size:12px;font-weight:400;line-height:1.5;color:#536571;margin-top:3px}
+#viewEmployee .scan-gate-arrow{
+ display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;
+ background:linear-gradient(145deg,#4b5c69,#303f49);color:#fff;border:1px solid #52616b;
+ border-radius:50%;box-shadow:0 3px 7px #33434c26,inset 0 1px 0 #ffffff25;transition:transform .18s ease;
+}
+#viewEmployee .scan-gate-arrow svg{width:19px;height:19px}
+#viewEmployee .btn-scan-qr:hover .scan-gate-arrow{transform:translate(1px,-1px)}
+#viewEmployee .qr-gate ~ .at-details{margin-top:10px;border-top:1px solid #dce2e6;padding-top:3px}
+#viewEmployee .qr-gate ~ .at-details summary{
+ display:flex;align-items:center;gap:8px;list-style:none;min-height:44px;
+ color:#526575;font-size:13px!important;font-weight:500;padding:0 5px;
+}
+#viewEmployee .qr-gate ~ .at-details summary::-webkit-details-marker{display:none}
+#viewEmployee .qr-gate ~ .at-details summary:before{
+ content:"";display:block;width:17px;height:17px;flex:0 0 17px;
+ background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 17h16'/%3E%3Ccircle cx='9' cy='7' r='3' fill='white'/%3E%3Ccircle cx='15' cy='17' r='3' fill='white'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#viewEmployee .qr-gate ~ .at-details summary:after{
+ content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);
+ margin-left:auto;margin-right:5px;transition:transform .2s;flex:none;
+}
+#viewEmployee .qr-gate ~ .at-details[open] summary:after{transform:rotate(225deg)}
+@media(max-width:360px){
+ #viewEmployee .qr-gate{padding:10px!important}
+ #viewEmployee .qr-gate .btn-scan-qr{gap:9px}
+ #viewEmployee .scan-gate-icon{width:49px;height:49px;flex-basis:49px}
+ #viewEmployee .scan-gate-icon:after{left:9px;right:9px;top:11px}
+ #viewEmployee .scan-gate-copy b{font-size:15px}
+ #viewEmployee .scan-gate-copy small{font-size:11px}
+ #viewEmployee .scan-gate-arrow{width:33px;height:33px;flex-basis:33px}
+}
+@media(prefers-reduced-motion:reduce){#viewEmployee .scan-gate-icon:after{animation:none}#viewEmployee .qr-gate .btn-scan-qr,#viewEmployee .scan-gate-arrow{transition:none}}
+</style>
 </body>
 </html>
