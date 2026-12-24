@@ -644,11 +644,22 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 <!-- ===== Modal: สแกน QR/บาร์โค้ดยืนยันตัวสารเคมี ===== -->
 <div class="modal-overlay" id="modalQrScan">
   <div class="modal-box scanner-shell">
-    <div class="scanner-heading"><span class="scanner-kicker">ตรวจนับ / รายขวด</span><button class="modal-close" id="closeQrScan" aria-label="ปิด">✕</button>
-    <div class="titan-product"><div class="titan-bottle" id="titanBottle" aria-hidden="true"></div><div class="titan-copy"><div class="modal-title" id="qrScanTitle">สแกน QR/บาร์โค้ดยืนยัน</div>
-    <div class="modal-sub" id="qrScanSub">เล็งกล้องไปที่ QR/บาร์โค้ดบนขวดสารเคมี</div></div></div><div class="editorial-scan-hint"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8v8m3-8v8m4-8v8m3-8v8"/></svg><span>สแกนบาร์โค้ดเพื่อยืนยัน</span></div></div><div class="scanner-workspace"><div class="scanner-visual"><div class="scanner-label"><span>กล้อง</span><span>บาร์โค้ด / QR</span></div>
-    <div style="position:relative;border-radius:12px;overflow:hidden;margin-top:10px;height:52vh;min-height:240px;max-height:360px;">
-      <div class="scanbox" id="qrScanBox">
+    <header class="scanner-heading">
+      <div class="scanner-kicker">ตรวจนับรายขวด</div>
+      <div class="titan-product">
+        <div class="titan-bottle" id="titanBottle" aria-hidden="true"></div>
+        <div class="titan-copy"><div class="modal-title" id="qrScanTitle">สารเคมี</div>
+          <div class="modal-sub" id="qrScanSub">รหัสสารเคมี</div>
+        </div>
+      </div>
+      <div class="ev-progress"><span id="evCount">นับได้ 0 / 0 ขวด</span><div class="ev-track"><i id="evProgressFill"></i></div></div>
+    </header>
+    <div class="scanner-workspace">
+      <div class="scanner-visual">
+        <div class="ev-camera">
+          <div class="ev-camera-top"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 8v8m3-8v8m4-8v8m3-8v8"/></svg>บาร์โค้ด / QR</span></div>
+          <div class="ev-camera-stage">
+<div class="scanbox" id="qrScanBox">
         <div id="qrReaderBox" style="width:100%;height:100%;"></div>
         <div class="scanbox-corner tl"></div><div class="scanbox-corner tr"></div>
         <div class="scanbox-corner bl"></div><div class="scanbox-corner br"></div>
@@ -656,16 +667,22 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
         <div class="scanbox-flash" id="qrScanFlash"></div>
         <div class="scanbox-success" id="qrScanSuccess"></div>
         <button type="button" class="scanbox-torch" id="qrScanTorch" style="display:none;">🔦</button>
-        <div class="scanbox-tip">ถือกล้องนิ่ง ๆ ให้บาร์โค้ดเต็มกรอบเล็ง ห่างประมาณ 5–8 ซม. — ถ้ามีบาร์โค้ดอื่นชิดกัน ให้เอานิ้ว/กระดาษบังบาร์โค้ดข้างเคียงไว้ก่อนสแกน</div>
+        
+      </div>
+          </div>
+          <div class="ev-camera-tip">วางบาร์โค้ดให้อยู่ในกรอบ</div>
+        </div>
+      </div>
+      <div class="scanner-controls">
+        <div id="qrScanMsg" role="status" aria-live="polite"></div>
+        <details class="ev-manual" id="evManual">
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h.01M10 9h.01M14 9h.01M17 9h.01M7 12h.01M10 12h.01M14 12h.01M17 12h.01M8 15h8"/></svg><span>กรอกรหัสด้วยตนเอง</span><svg class="ev-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 10 4 4 4-4"/></svg></summary>
+          <div class="ev-manual-row"><input type="text" class="input" id="qrManualInput" aria-label="รหัสประจำขวด" placeholder="รหัสประจำขวด" autocomplete="off"/><button type="button" class="btn-primary" id="qrManualSubmit">ยืนยัน</button></div>
+        </details>
       </div>
     </div>
-    </div><div class="scanner-controls"><div class="scanner-label"><span>ยืนยันรหัส</span></div><div class="scanner-instruction">สแกนรหัสประจำขวดเพื่อยืนยันรายการที่เลือก</div><div id="qrScanMsg" style="font-size:12.5px;font-weight:600;text-align:center;margin-top:10px;min-height:18px;"></div>
-    <div class="modal-sub" style="margin-top:6px;">กรอกรหัสด้วยตนเอง หากไม่สามารถใช้กล้องได้</div>
-    <div style="display:flex;gap:8px;margin-top:6px;">
-      <input type="text" class="input" id="qrManualInput" placeholder="พิมพ์รหัส เช่น 01121-2026-13"/>
-      <button class="btn-primary" id="qrManualSubmit" style="flex-shrink:0;">ยืนยัน</button>
-    </div>
-  </div></div></div>
+    <footer class="ev-footer"><button class="ev-back" type="button" id="closeQrScan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5-7 7 7 7M4 12h16"/></svg>กลับรายการ</button></footer>
+  </div>
 </div>
 
 <!-- ===== Modal: สแกนต่อเนื่อง (สแกนต่อเนื่องแบบห้างสรรพสินค้า) ===== -->
@@ -1084,6 +1101,15 @@ function renderItems(){
       }
     }
 
+    if(st.checked && hasQr && STATE.items.some(function(other,j){
+      return !STATE.itemState[j].checked && (STATE.activeCat==='ทั้งหมด'||categoryOf(other.code)===STATE.activeCat) && atMatches(other);
+    })){
+      var nextButton=document.createElement('button');
+      nextButton.type='button';nextButton.className='ev-next-item';
+      nextButton.innerHTML='รายการถัดไป <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+      nextButton.onclick=function(){evNextCard(idx);};
+      card.appendChild(nextButton);
+    }
     if(hasQr){
       var qrGate=document.createElement('div');
       if(st.qrVerified && st.checked){
@@ -1263,7 +1289,7 @@ function renderItems(){
 
     var detail=document.createElement('details');detail.className='at-details';detail.open=!!st.atExpanded||!!st.manualOpen||!!(mismatch&&st.checked)||!hasQr||!!st.checked;
     var summary=document.createElement('summary');summary.textContent='รายละเอียดและเครื่องมือเพิ่มเติม';detail.appendChild(summary);
-    Array.from(card.children).slice(3).forEach(function(el){if(el.classList.contains('qr-gate')||el.classList.contains('qr-verified-strip')||el.classList.contains('open-choice-title')||el.classList.contains('open-choice-grid'))return;detail.appendChild(el);});
+    Array.from(card.children).slice(3).forEach(function(el){if(el.classList.contains('qr-gate')||el.classList.contains('qr-verified-strip')||el.classList.contains('open-choice-title')||el.classList.contains('open-choice-grid')||el.classList.contains('ev-next-item'))return;detail.appendChild(el);});
     var toolButtons=Array.from(detail.children).filter(function(el){return el.classList.contains('titan-tool');});
     if(toolButtons.length){var dock=document.createElement('div');dock.className='titan-tool-dock';detail.insertBefore(dock,toolButtons[0]);toolButtons.forEach(function(btn){dock.appendChild(btn);});}
     detail.addEventListener('toggle',function(){st.atExpanded=detail.open;});card.appendChild(detail);container.appendChild(card);
@@ -1916,6 +1942,37 @@ function watchScannerFreeze_(containerId, restartFn){
 
 var qrScanner = null;
 var qrScanTargetIdx = null;
+var evAccepting = false;
+var evLastAccepted = '';
+var evSession = 0;
+function evUpdateCount(idx){
+  var it=STATE.items[idx], st=STATE.itemState[idx];
+  var n=st.scannedCodes.length, total=Number(it.qty);
+  document.getElementById('evCount').textContent='นับได้ '+n+' / '+it.qty+' '+(it.unit||'ขวด');
+  document.getElementById('evProgressFill').style.width=(total>0?Math.min(100,n/total*100):0)+'%';
+}
+function evFocusCard(idx){
+  requestAnimationFrame(function(){
+    var card=document.getElementById('chem'+idx);
+    if(card) card.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+}
+function evNextCard(idx){
+  var pending=STATE.items.map(function(it,i){return i;}).filter(function(i){
+    return !STATE.itemState[i].checked && document.getElementById('chem'+i);
+  });
+  var next=pending.find(function(i){return i>Number(idx);});
+  if(next===undefined)next=pending[0];
+  if(next!==undefined)evFocusCard(next);
+}
+function evReturnToCard(){
+  var idx=qrScanTargetIdx;
+  evSession++; evAccepting=false; evLastAccepted='';
+  qrScanTargetIdx=null;
+  document.getElementById('modalQrScan').classList.remove('open');
+  stopQrScanner();
+  if(idx!==null){renderItems();updateProgress();scheduleAutoSaveDraft();evFocusCard(idx);}
+}
 var qrScanFreezeTimer = null;
 var qrScanBoxSyncStop = null;
 
@@ -1923,8 +1980,11 @@ function openQrScan(idx){
   var it = STATE.items[idx];
   if(!it) return;
   qrScanTargetIdx = idx;
+  evSession++; evAccepting=false; evLastAccepted='';
+  document.getElementById('evManual').open=false;
+  evUpdateCount(idx);
   document.getElementById('qrScanTitle').textContent = it.name;
-  document.getElementById('qrScanSub').textContent = 'รหัสสารเคมี '+it.code;
+  document.getElementById('qrScanSub').textContent = String(it.code);
   var msgEl = document.getElementById('qrScanMsg');
   msgEl.textContent=''; msgEl.style.color='var(--text-soft)';
   document.getElementById('qrManualInput').value='';
@@ -2008,29 +2068,34 @@ function stopQrScanner(cb){
   } else if(cb) cb();
 }
 function handleQrResult(code){
-  if(qrScanTargetIdx===null) return;
+  if(qrScanTargetIdx===null || evAccepting) return;
   var idx=qrScanTargetIdx, it=STATE.items[idx], st=STATE.itemState[idx];
   var codes = (it.productCodes||[]).map(function(c){ return String(c).trim(); }).filter(function(c){ return c && c!=='-'; });
   var normalized = String(code).trim();
+  if(!normalized || normalized===evLastAccepted) return;
   var match = codes.indexOf(normalized) > -1;
   match = match && auditCodeMatches(normalized).length===1;
   var msgEl = document.getElementById('qrScanMsg');
   if(match){
     if(!auditRecordScan(idx,normalized)){msgEl.textContent='ขวดนี้ตรวจนับแล้ว';msgEl.style.color='var(--warn)';return;}
-    saveLocalDraft_();
+    evAccepting=true; evLastAccepted=normalized;
+    var session=evSession;
+    var isComplete=Number(st.actualQty)>=Number(it.qty);
+    evUpdateCount(idx);
+    saveLocalDraft_(); updateProgress(); scheduleAutoSaveDraft();
     msgEl.style.color='var(--ok)';
-    msgEl.textContent='✓ ยืนยันตัวสารเคมีสำเร็จ';
+    msgEl.textContent=isComplete?'✓ ตรวจนับ '+st.actualQty+' '+(it.unit||'ขวด')+' แล้ว':'✓ นับแล้ว '+st.actualQty+' / '+it.qty+' — สแกนขวดถัดไป';
     playScanBeep(true);
     showScanSuccessPop('qrScanSuccess');
     var qrFlashEl = document.getElementById('qrScanFlash');
     if(qrFlashEl){ qrFlashEl.style.background='rgba(26,156,107,.30)'; setTimeout(function(){ qrFlashEl.style.background='rgba(0,0,0,0)'; }, 200); }
     if(navigator.vibrate) navigator.vibrate(40);
     setTimeout(function(){
-      document.getElementById('modalQrScan').classList.remove('open');
-      qrScanTargetIdx=null;
-      stopQrScanner();
-      renderItems(); scheduleAutoSaveDraft();
-    }, 900);
+      if(session!==evSession || qrScanTargetIdx===null) return;
+      if(isComplete){evReturnToCard();return;}
+      evAccepting=false;
+      document.getElementById('qrManualInput').value='';
+    }, 750);
   } else {
     msgEl.style.color='var(--er)';
     msgEl.textContent='✗ สแกนได้รหัส "'+esc(normalized)+'" ซึ่งไม่ตรงกับรายการ "'+esc(it.name)+'" (ต้องเป็น '+esc(codes.join(', '))+') กรุณาลองใหม่';
@@ -2040,11 +2105,12 @@ function handleQrResult(code){
     if(navigator.vibrate) navigator.vibrate(120);
   }
 }
-document.getElementById('closeQrScan').onclick=function(){
-  document.getElementById('modalQrScan').classList.remove('open');
-  qrScanTargetIdx=null;
-  stopQrScanner();
-};
+document.getElementById('closeQrScan').onclick=evReturnToCard;
+new MutationObserver(function(){
+  if(/เปิดกล้องไม่สำเร็จ|ไม่สามารถโหลดกล้อง|ไม่สามารถเปิดกล้องได้/.test(document.getElementById('qrScanMsg').textContent)){
+    document.getElementById('evManual').open=true;
+  }
+}).observe(document.getElementById('qrScanMsg'),{childList:true,characterData:true,subtree:true});
 document.getElementById('qrManualSubmit').onclick=function(){
   var v=document.getElementById('qrManualInput').value.trim();
   if(!v){ return; }
@@ -3829,5 +3895,52 @@ body .at-nav button.active:after{
 #modalQrScan .editorial-scan-hint{display:flex;align-items:center;gap:9px;background:#e9efe7;color:#345b40;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600}
 @media(max-width:350px){#modalQrScan .titan-bottle{width:65px!important;min-width:65px!important}#modalQrScan #qrScanTitle{font-size:19px!important}}
 @media(prefers-reduced-motion:no-preference){#modalQrScan.open .titan-product{animation:editorialEnter .28s ease-out both}@keyframes editorialEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+</style><style id="editorial-v2-single-scan">
+#modalQrScan{align-items:center!important;padding:8px!important;background:#26342cc2!important}
+#modalQrScan .scanner-shell{width:min(100%,460px)!important;max-width:460px!important;max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important;margin:0!important;min-height:0!important;border-radius:25px!important;background:#fbfcf8!important;scrollbar-width:thin;scrollbar-color:#cbd7c9 transparent;overscroll-behavior:contain}
+#modalQrScan .scanner-heading{padding:15px 18px 9px!important;border:0!important;background:transparent!important}
+#modalQrScan .scanner-kicker{font-size:12px!important;letter-spacing:0;padding:0!important;color:#657668!important}
+#modalQrScan .titan-product{gap:12px!important;margin:4px 0 8px!important}
+#modalQrScan .titan-bottle{width:94px!important;min-width:94px!important;height:100px!important}
+#modalQrScan .titan-bottle svg,#modalQrScan .titan-bottle img{width:90px!important;height:96px!important}
+#modalQrScan #qrScanTitle{font-size:clamp(19px,5.3vw,24px)!important;letter-spacing:-.025em;line-height:1.24!important;margin:0!important}
+#modalQrScan #qrScanSub{display:inline-flex!important;border-radius:7px;background:#e9eee5;padding:3px 10px!important;font-size:12px!important;color:#526b56!important;font-weight:700;margin:7px 0 0!important}
+#modalQrScan .ev-progress{display:flex;align-items:center;gap:12px;color:#526b56;font-size:12px;font-weight:650}
+#modalQrScan .ev-progress span{white-space:nowrap}
+#modalQrScan .ev-track{height:5px;flex:1;background:#e6ebe3;border-radius:9px;overflow:hidden}
+#modalQrScan .ev-track i{height:100%;display:block;width:0;background:#71977b;border-radius:9px;transition:width .3s ease}
+#modalQrScan .scanner-workspace{display:flex!important;flex-direction:column!important;gap:8px!important;padding:9px 14px 0!important;align-items:stretch!important}
+#modalQrScan .scanner-visual{width:100%}
+#modalQrScan .ev-camera{background:#1c2620;border-radius:18px;overflow:hidden;color:#e1e9e1}
+#modalQrScan .ev-camera-top{padding:10px 13px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#c9d8ce}
+#modalQrScan .ev-camera-top span{display:flex;align-items:center;gap:6px}
+#modalQrScan .ev-camera-top svg{width:17px;height:17px}
+#modalQrScan .ev-camera-stage{height:clamp(240px,39vh,320px);height:clamp(240px,39dvh,320px);overflow:hidden;position:relative}
+#modalQrScan .scanbox{background:#121915}
+#modalQrScan .scanbox::after{border:1px solid #c0d8c65e!important;border-radius:8px;box-shadow:0 0 0 100vmax #0005!important}
+#modalQrScan .scanbox-corner{width:21px;height:21px;border-width:2px;border-color:#c4dfcc!important;filter:none!important;animation:none!important;border-radius:0}
+#modalQrScan .scanbox-corner.tl{border-top-left-radius:8px}#modalQrScan .scanbox-corner.tr{border-top-right-radius:8px}#modalQrScan .scanbox-corner.bl{border-bottom-left-radius:8px}#modalQrScan .scanbox-corner.br{border-bottom-right-radius:8px}
+#modalQrScan .scanbox-scanline{height:1.5px;background:linear-gradient(90deg,transparent,#a7cdb4,transparent)!important;box-shadow:none!important}
+#modalQrScan .ev-camera-tip{padding:11px 12px;text-align:center;font-size:12px;color:#e1e9e1}
+#modalQrScan .scanner-controls{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;width:100%;min-width:0}
+#modalQrScan #qrScanMsg{margin:0 0 7px!important;padding:10px!important;border-radius:11px!important}
+#modalQrScan .ev-manual{border:0;background:transparent}
+#modalQrScan .ev-manual summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;cursor:pointer;color:#596b5c;font-size:13px;font-weight:550;list-style:none}
+#modalQrScan .ev-manual summary::-webkit-details-marker{display:none}
+#modalQrScan .ev-manual summary svg{width:20px;height:20px;flex-shrink:0}
+#modalQrScan .ev-manual summary .ev-chevron{width:16px;height:16px}
+#modalQrScan .ev-manual[open] .ev-chevron{transform:rotate(180deg)}
+#modalQrScan .ev-manual-row{display:flex;gap:8px;padding-bottom:8px}
+#modalQrScan #qrManualInput{flex:1;min-width:0;font-size:16px!important;border-color:#d5dfd3!important}
+#modalQrScan #qrManualSubmit{flex-shrink:0;padding:0 14px;background:#4d6e56!important;border-color:#4d6e56!important;color:#fff!important}
+#modalQrScan .ev-footer{position:sticky;bottom:0;z-index:10;padding:8px 14px max(12px,env(safe-area-inset-bottom));background:#fbfcf8;box-shadow:0 -1px 0 #e7ebe3}
+#modalQrScan .ev-back,.ev-next-item{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;border-radius:12px;border:1px solid #dce4d8;background:#e9eee5;color:#405a46;font-size:14px;font-family:inherit;font-weight:650;cursor:pointer;box-shadow:none;transition:background .2s,transform .2s}
+#modalQrScan .ev-back svg,.ev-next-item svg{height:19px;width:19px}
+#modalQrScan .ev-back:active,.ev-next-item:active{transform:scale(.98);background:#dce6d8}
+#modalQrScan .ev-back:focus-visible,.ev-next-item:focus-visible{outline:2px solid #789a7d;outline-offset:2px}
+#viewEmployee .ev-next-item{margin:12px 0 0}
+#viewEmployee .item-card{scroll-margin-top:12px}
+@media(max-width:360px){#modalQrScan .scanner-heading{padding:12px 13px 8px!important}#modalQrScan .titan-bottle{width:76px!important;min-width:76px!important;height:82px!important}#modalQrScan .titan-bottle svg,#modalQrScan .titan-bottle img{width:74px!important;height:80px!important}}
+@media(prefers-reduced-motion:reduce){#modalQrScan .ev-track i,#modalQrScan .ev-back{transition:none}#modalQrScan .scanbox-scanline{animation:none;top:50%}}
 </style></body>
 </html>
