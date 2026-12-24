@@ -467,7 +467,7 @@ body.admin-mode{padding-bottom:0}.admin-mode .at-nav{display:none}.admin-mode .a
 .scanner-heading .scanner-kicker{color:#c5d5b5;margin-bottom:9px;}
 .scanner-heading .modal-title,.continuous-heading .modal-title{color:#fff!important;font-size:23px!important;line-height:1.4;}
 .scanner-heading .modal-sub,.continuous-heading .modal-sub{color:#e3d4df!important;margin:6px 0 0;}
-#closeQrScan,#closeContinuousScan{background:#c5d5b5!important;color:#34483f!important;width:42px;height:42px;border-radius:12px;}
+#closeContinuousScan{background:#c5d5b5!important;color:#34483f!important;width:42px;height:42px;border-radius:12px;}
 .scanner-workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:22px;padding:24px;align-items:start;}
 .scanner-visual{min-width:0;}.scanner-controls{border:1px solid #e6d8c6;background:white;border-radius:16px;padding:20px;min-width:0;}
 .scanner-instruction{font-size:19px;font-weight:600;line-height:1.5;margin:14px 0;color:#34483f;}
@@ -681,7 +681,7 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
         </details>
       </div>
     </div>
-    <footer class="ev-footer"><button class="ev-back" type="button" id="closeQrScan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5-7 7 7 7M4 12h16"/></svg>กลับรายการ</button></footer>
+    <footer class="ev-footer"><button class="ev-back" type="button" id="evBackButton" aria-label="กลับรายการ" title="กลับรายการ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 5-7 7 7 7M4 12h16"/></svg></button></footer>
   </div>
 </div>
 
@@ -2105,7 +2105,7 @@ function handleQrResult(code){
     if(navigator.vibrate) navigator.vibrate(120);
   }
 }
-document.getElementById('closeQrScan').onclick=evReturnToCard;
+document.getElementById('evBackButton').onclick=evReturnToCard;
 new MutationObserver(function(){
   if(/เปิดกล้องไม่สำเร็จ|ไม่สามารถโหลดกล้อง|ไม่สามารถเปิดกล้องได้/.test(document.getElementById('qrScanMsg').textContent)){
     document.getElementById('evManual').open=true;
@@ -3332,7 +3332,7 @@ body .at-nav button:hover .nav-emblem{transform:translateY(-3px)!important}body 
 #modalQrScan .modal-title,#modalContinuousScan .modal-title,#viewReceive .rscan-header .modal-title{color:#303943!important}
 #modalQrScan .modal-sub,#modalContinuousScan .continuous-heading .modal-sub,#viewReceive .rscan-header .modal-sub{color:#526477!important}
 #modalQrScan .scanner-kicker,#modalQrScan .scanner-label,#modalContinuousScan .scanner-label{color:#526477!important;letter-spacing:.5px}
-#closeQrScan,#closeContinuousScan{background:linear-gradient(145deg,#fff,#dce2e8)!important;color:#303943!important;border:1px solid #bdc8d2!important;border-radius:50%!important;box-shadow:0 3px 8px #30394315}
+#closeContinuousScan{background:linear-gradient(145deg,#fff,#dce2e8)!important;color:#303943!important;border:1px solid #bdc8d2!important;border-radius:50%!important;box-shadow:0 3px 8px #30394315}
 #modalQrScan .scanner-controls,#modalContinuousScan .continuous-controls{background:#fff!important;border:1px solid #d6dde4!important;box-shadow:0 5px 18px #3039430a}
 #modalQrScan .scanner-instruction{color:#303943!important;font-size:17px!important}
 #qrManualSubmit,#nordicManual,#btnRscanSave{background:linear-gradient(135deg,#64788c,#45596e)!important;color:#fff!important;border:1px solid #52677c!important;border-radius:11px!important}
@@ -3885,7 +3885,6 @@ body .at-nav button.active:after{
 </style><style>
 #modalQrScan .scanner-heading{background:#fcfcf9!important;padding:16px 18px 13px!important;border-bottom:1px solid #dce3d9!important;box-shadow:none!important;color:#253d30!important}
 #modalQrScan .scanner-kicker{color:#536b56!important;font-size:12px!important;letter-spacing:.04em;display:block;padding-right:48px;margin:0!important}
-#modalQrScan #closeQrScan{top:9px!important;right:12px!important;width:40px!important;height:40px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#58635b!important}
 #modalQrScan .titan-product{flex-direction:row-reverse!important;gap:12px!important;margin:12px 0 10px!important;align-items:center!important}
 #modalQrScan .titan-copy{flex:1;min-width:0}
 #modalQrScan #qrScanTitle{font-size:clamp(20px,5vw,27px)!important;line-height:1.22!important;letter-spacing:-.025em;color:#253d30!important;overflow-wrap:anywhere}
@@ -3942,5 +3941,10 @@ body .at-nav button.active:after{
 #viewEmployee .item-card{scroll-margin-top:12px}
 @media(max-width:360px){#modalQrScan .scanner-heading{padding:12px 13px 8px!important}#modalQrScan .titan-bottle{width:76px!important;min-width:76px!important;height:82px!important}#modalQrScan .titan-bottle svg,#modalQrScan .titan-bottle img{width:74px!important;height:80px!important}}
 @media(prefers-reduced-motion:reduce){#modalQrScan .ev-track i,#modalQrScan .ev-back{transition:none}#modalQrScan .scanbox-scanline{animation:none;top:50%}}
+</style><style id="editorial-v2-back-icon">
+#modalQrScan .ev-footer{display:flex!important;align-items:center!important;justify-content:center!important}
+#modalQrScan #evBackButton{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:48px!important;min-height:48px!important;margin:0!important;padding:0!important;border:1px solid #dce4d8!important;border-radius:999px!important;background:#e9eee5!important;color:#405a46!important;box-shadow:none!important;cursor:pointer;touch-action:manipulation}
+#modalQrScan #evBackButton svg{display:block!important;width:24px!important;height:24px!important;flex:none!important}
+#modalQrScan #evBackButton:active{background:#dce6d8!important;transform:scale(.96)}
 </style></body>
 </html>
