@@ -570,11 +570,14 @@ document.getElementById('labInfoToggle').onclick=function(){setLabInfoOpen_(this
 <g class="at-orbital-ticks" stroke="#ead9af" stroke-opacity=".45" stroke-width="1.2"><path d="M120 11v7m0 204v7M11 120h7m204 0h7M43 43l5 5m144 144l5 5M43 197l5-5M192 48l5-5"/></g>
 </svg></div></section>
 <div class="at-operator at-operator-compact"><label>ชื่อผู้ตรวจนับ<input class="input" id="employeeName" placeholder="ชื่อ–นามสกุล"/></label>
-  <div class="audit-compact-strip">
-    <div class="audit-gauge" id="auditGauge" role="progressbar" aria-label="ความคืบหน้าการตรวจนับ" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
-      <svg viewBox="0 0 56 56" aria-hidden="true" fill="none"><path class="audit-gauge-track" d="M11 45 A24 24 0 1 1 45 45" pathLength="100"/><path id="progressFill" class="audit-gauge-fill" d="M11 45 A24 24 0 1 1 45 45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><path class="audit-gauge-tick" d="M9 49h5m14 3v-4m14 1h5"/><path class="audit-gauge-check" d="m17 28 7 7 15-15"/><text id="auditGaugePercent" x="28" y="33" text-anchor="middle">0%</text></svg>
+  <div class="audit-compact-strip audit-linear-strip">
+    <div class="audit-compact-copy" id="progressNum" aria-label="ตรวจนับแล้ว 0 จาก 0 รายการ">
+      <div class="audit-linear-top"><div class="audit-compact-numbers"><strong id="atChecked">0</strong><span class="audit-compact-total">/<b id="atTotal">0</b></span><span class="audit-linear-unit">รายการ</span></div><span id="auditGaugePercent" class="audit-linear-percent" aria-hidden="true">0%</span></div>
+      <div class="audit-gauge audit-linear-gauge" id="auditGauge" role="progressbar" aria-label="ความคืบหน้าการตรวจนับ" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" style="--audit-fill:0%">
+        <div class="audit-linear-track"><div id="progressFill" class="audit-linear-fill"></div></div><div class="audit-linear-ruler" aria-hidden="true"></div><span class="audit-linear-marker" aria-hidden="true"></span>
+      </div>
+      <div class="audit-compact-caption"><span>ตรวจนับแล้ว</span><span>เหลือ <b id="atPending">0</b></span></div>
     </div>
-    <div class="audit-compact-copy" id="progressNum" aria-label="ตรวจนับแล้ว 0 จาก 0 รายการ"><div class="audit-compact-numbers"><strong id="atChecked">0</strong><span class="audit-compact-total">/<b id="atTotal">0</b></span></div><div class="audit-compact-caption">ตรวจนับแล้ว <span class="audit-compact-dot"></span> เหลือ <span id="atPending">0</span></div></div>
     <button class="btn-save-draft audit-compact-save" id="btnSaveDraft" type="button" aria-label="บันทึกและพักการตรวจนับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/><path d="M10 8v4m4-4v4"/></svg><span id="auditSaveLabel">บันทึกพัก</span></button>
   </div>
   <div class="audit-compact-feedback"><div id="draftStatusText" class="draft-status" role="status"></div><div id="auditRoundDate" class="audit-round-date"></div></div>
@@ -1479,7 +1482,8 @@ function renderItems(){
 function renderAuditCompactProgress_(done,total){
   done=Math.max(0,Math.min(Number(done)||0,Number(total)||0));total=Math.max(0,Number(total)||0);
   var percent=total?100*done/total:0,gauge=document.getElementById('auditGauge'),number=document.getElementById('atChecked'),last=Number(number.textContent);
-  document.getElementById('progressFill').setAttribute('stroke-dashoffset',String(100-percent));
+  gauge.style.setProperty('--audit-fill',percent+'%');
+  document.getElementById('progressFill').style.width=percent+'%';
   document.getElementById('auditGaugePercent').textContent=Math.floor(percent)+'%';
   gauge.setAttribute('aria-valuemax',String(total));gauge.setAttribute('aria-valuenow',String(done));
   gauge.classList.toggle('is-complete',total>0&&done===total);
@@ -4362,6 +4366,30 @@ body.admin-mode .at-nav{display:none!important}
 #viewEmployee .audit-compact-feedback #auditRoundDate{font-size:10px!important;margin:0!important;color:#728272;white-space:nowrap}
 @media(max-width:350px){#viewEmployee .audit-compact-strip{grid-template-columns:48px minmax(0,1fr) auto;gap:7px}#viewEmployee .audit-gauge{width:48px;height:48px}#viewEmployee .audit-gauge svg{width:44px;height:44px}#viewEmployee #atChecked{font-size:28px!important}#viewEmployee #btnSaveDraft.audit-compact-save{min-width:62px;padding:6px!important}#viewEmployee .audit-compact-caption{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#viewEmployee .audit-gauge-fill,#viewEmployee .audit-gauge-check,#viewEmployee .audit-gauge text{transition:none!important}#viewEmployee .audit-number-tick,#viewEmployee .audit-gauge-tick-in{animation:none!important}}
+</style>
+
+<style id="audit-progress-linear-v11">
+#viewEmployee .audit-compact-strip.audit-linear-strip{grid-template-columns:minmax(0,1fr) auto!important;gap:12px!important;min-height:60px;padding-top:8px!important;align-items:center}
+#viewEmployee .audit-linear-strip .audit-compact-copy{display:grid!important;gap:4px!important;min-width:0}
+#viewEmployee .audit-linear-top{display:flex;align-items:baseline;justify-content:space-between;gap:7px}
+#viewEmployee .audit-linear-strip .audit-compact-numbers{gap:3px!important;line-height:1.05!important}
+#viewEmployee .audit-linear-strip #atChecked{font-size:30px!important;color:#345942;letter-spacing:-.8px}
+#viewEmployee .audit-linear-strip .audit-compact-total{font-size:19px!important;color:#829480}
+#viewEmployee .audit-linear-unit{font-size:11px;color:#758775;margin-left:3px;font-weight:500;white-space:nowrap}
+#viewEmployee .audit-linear-percent{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#618069}
+#viewEmployee .audit-gauge.audit-linear-gauge{width:100%!important;height:11px!important;min-width:0;display:block!important;position:relative;border-radius:0!important;background:transparent!important;box-shadow:none!important;animation:none!important;overflow:visible}
+#viewEmployee .audit-linear-track{position:absolute;left:0;right:0;top:0;height:5px;background:#e0e8dd;border-radius:10px;overflow:hidden}
+#viewEmployee .audit-linear-fill{height:100%;width:0;background:linear-gradient(90deg,#89a58c,#4c7556);border-radius:10px;transition:width .48s cubic-bezier(.22,1,.36,1)}
+#viewEmployee .audit-linear-ruler{position:absolute;left:0;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,#a6b6a2 0 1px,transparent 1px 10%);opacity:.55;pointer-events:none}
+#viewEmployee .audit-linear-marker{position:absolute;top:-2px;left:clamp(0px,var(--audit-fill),calc(100% - 8px));width:8px;height:8px;border:1.5px solid #fffefa;border-radius:50%;background:#4c7556;box-shadow:0 0 0 1px #729179;transform:translateX(-1px);transition:left .48s cubic-bezier(.22,1,.36,1);pointer-events:none}
+#viewEmployee .audit-linear-gauge[aria-valuenow="0"] .audit-linear-marker{opacity:0}
+#viewEmployee .audit-linear-gauge.is-complete .audit-linear-marker{box-shadow:0 0 0 2px #a8c3a5}
+#viewEmployee .audit-linear-strip .audit-compact-caption{display:flex!important;justify-content:space-between!important;flex-wrap:nowrap!important;font-size:10.5px!important;gap:5px!important;color:#6b7f6e!important;line-height:1.2!important}
+#viewEmployee .audit-linear-strip .audit-compact-caption b{font-weight:600;color:#4a6a50}
+#viewEmployee #btnSaveDraft.audit-compact-save{display:flex!important;flex-direction:row!important;gap:5px!important;min-height:43px!important;min-width:0!important;padding:8px 9px!important;border:1px solid #dce6d8!important;border-radius:11px!important;background:#f3f6ef!important;font-size:11px!important;line-height:1.2!important}
+#viewEmployee #btnSaveDraft.audit-compact-save svg{width:17px!important;height:17px!important}
+@media(max-width:350px){#viewEmployee .audit-compact-strip.audit-linear-strip{gap:8px!important}#viewEmployee .audit-linear-strip #atChecked{font-size:27px!important}#viewEmployee .audit-linear-strip .audit-compact-total{font-size:17px!important}#viewEmployee .audit-linear-unit{font-size:10px}#viewEmployee #btnSaveDraft.audit-compact-save{padding:7px!important;font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){#viewEmployee .audit-linear-fill,#viewEmployee .audit-linear-marker{transition:none!important}}
 </style>
 </body>
 </html>
