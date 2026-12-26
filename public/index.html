@@ -829,11 +829,10 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 
 <!-- ===== Modal: ตารางสรุปสารเคมีคงเหลือของเดือน ===== -->
 <div class="modal-overlay" id="modalMonthDetail">
-  <div class="modal-box modal-box-xl">
-    <button class="modal-close" id="closeMonthDetail">✕</button>
-    <div class="sheet-heading"><div class="month-ledger-period" id="monthDetailPeriod"></div><div class="modal-title" id="monthDetailTitle">สารเคมีคงเหลือ</div>
-    <div class="modal-sub" id="monthDetailSub">-</div></div><div id="monthLedgerStats"></div><div class="month-toolbar"><input id="monthSearch" class="input" placeholder="ค้นหาสารเคมี / รหัสขวด"/><label><input id="monthDiff" type="checkbox"> เฉพาะรายการที่มีของคงเหลือ</label></div>
-    <div id="monthDetailContent"></div>
+  <div class="modal-box modal-box-xl" role="dialog" aria-modal="true" aria-labelledby="monthDetailTitle">
+    <header class="sheet-heading month-docked-head"><button class="modal-close" id="closeMonthDetail" type="button" aria-label="กลับหน้ารายงาน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div class="month-head-copy"><div class="modal-title" id="monthDetailTitle">สารเคมีคงเหลือ</div><div class="month-ledger-period" id="monthDetailPeriod"></div></div></header>
+    <div class="month-scroll-body" id="monthScrollBody"><div id="monthLedgerStats"></div><div class="modal-sub month-approved-note" id="monthDetailSub" role="status">-</div><div class="month-toolbar"><input id="monthSearch" class="input" placeholder="ค้นหาสารเคมี / รหัสขวด" aria-label="ค้นหาสารเคมีหรือรหัสขวด"/><label class="month-filter"><input id="monthDiff" type="checkbox"><span>เฉพาะที่มีคงเหลือ</span></label></div>
+    <div id="monthDetailContent"></div></div>
   </div>
 </div>
 
@@ -2802,13 +2801,14 @@ function openMonthDetail(monthKey, label){
   document.getElementById('monthDetailSub').textContent = 'กำลังโหลด...';
   document.getElementById('monthDetailContent').innerHTML = '<div class="loading-dots">กำลังโหลด...</div>';
   document.getElementById('modalMonthDetail').classList.add('open');
+  document.getElementById('monthScrollBody').scrollTop=0;
   google.script.run.withSuccessHandler(renderMonthDetail).withFailureHandler(onError).getMonthlyRemainingSummary(monthKey);
 }
 document.getElementById('closeMonthDetail').onclick=function(){ document.getElementById('modalMonthDetail').classList.remove('open'); };
 function renderMonthDetail(data){
  var el=document.getElementById('monthDetailContent'),sub=document.getElementById('monthDetailSub');
  var rows=(data.items||[]).filter(function(it){return it.checked;});
- sub.textContent='รายการคงเหลือจากใบตรวจนับที่อนุมัติแล้ว';
+ sub.textContent='ยอดตามใบตรวจนับที่อนุมัติแล้ว';
  var available=rows.filter(function(it){return Number(it.actualQty)>0;});
  var totals={};available.forEach(function(it){var u=it.unit||'ขวด';totals[u]=(totals[u]||0)+Number(it.actualQty);});
  document.getElementById('monthLedgerStats').innerHTML='<div class="monthCompactStats"><div class="ledger-total"><strong>'+available.length+'</strong><small>รายการคงเหลือ</small></div><div class="monthUnits" aria-label="ยอดคงเหลือแยกหน่วย">'+(Object.keys(totals).map(function(u){return '<span><b>'+esc(totals[u])+'</b><small>'+esc(u)+'</small></span>';}).join('')||'<span><b>0</b><small>ยอดคงเหลือ</small></span>')+'</div></div>';
@@ -4095,5 +4095,72 @@ body .at-nav button.active:after{
 #modalAuditReview .audit-issue-btn small{font-size:12px!important}
 @media(max-width:350px){#modalAuditReview .audit-review-head h2{font-size:19px!important}#modalAuditReview .audit-review-body{padding:0 12px 12px!important}#modalAuditReview .audit-stat-number>b{font-size:28px!important}#modalAuditReview .audit-stat-mini small{font-size:11px!important}#modalAuditReview .audit-stat-mini b{font-size:21px!important}}
 @media(prefers-reduced-motion:reduce){#modalAuditReview .audit-stat-track i{transition:none}}
-</style></body>
+</style>
+<style id="month-stock-docked-v8">
+#modalMonthDetail{padding:12px;align-items:center!important;background:#263b30a8!important}
+#modalMonthDetail .modal-box{display:flex!important;flex-direction:column;overflow:hidden!important;width:min(100%,760px)!important;max-width:760px!important;max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;min-height:0!important;border:1px solid #dae3d7!important;border-radius:22px!important;background:#f1f4ee!important;box-shadow:0 16px 55px #1f352934!important;padding:0!important}
+#modalMonthDetail .sheet-heading.month-docked-head{position:relative!important;flex:none!important;display:flex;align-items:center;gap:13px;padding:13px 18px!important;background:#fdfefb!important;border-bottom:1px solid #dce4d8!important;border-radius:0!important;color:#294535!important;z-index:5}
+#modalMonthDetail #closeMonthDetail{position:static!important;display:grid;place-items:center;flex:0 0 44px;width:44px!important;height:44px!important;border-radius:15px!important;color:#3a5b45!important;border:1px solid #dce5d9!important;background:#eef3eb!important;box-shadow:none!important;padding:0!important;font-size:0!important}
+#modalMonthDetail #closeMonthDetail svg{width:23px;height:23px}
+#modalMonthDetail .month-head-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+#modalMonthDetail .month-docked-head .modal-title{font-size:20px!important;color:#284435!important;line-height:1.25!important;font-weight:750!important;margin:0!important;letter-spacing:-.35px}
+#modalMonthDetail .month-docked-head .month-ledger-period{font-size:12px!important;color:#677d6a!important;margin:0!important;font-weight:500!important;line-height:1.35}
+#modalMonthDetail .month-scroll-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c5d0c1 transparent;padding:0 0 max(12px,env(safe-area-inset-bottom));}
+#modalMonthDetail #monthLedgerStats{background:transparent!important;padding:16px 16px 0!important}
+#modalMonthDetail .monthCompactStats{display:grid!important;grid-template-columns:minmax(95px,.9fr) minmax(0,2fr)!important;gap:0!important;align-items:stretch!important;border:1px solid #dce6d8;border-radius:18px;background:#fbfdf9;overflow:hidden;margin:0!important}
+#modalMonthDetail .monthCompactStats>div.ledger-total{display:flex!important;flex-direction:column;justify-content:center;gap:6px;background:#dfeadf!important;border:0!important;border-radius:0!important;padding:15px 12px!important}
+#modalMonthDetail .monthCompactStats>div.ledger-total strong{font-size:35px!important;line-height:1!important;letter-spacing:-1px;color:#315941!important}
+#modalMonthDetail .monthCompactStats>div.ledger-total small{color:#496b53!important;font-size:11px!important;margin:0!important}
+#modalMonthDetail .monthCompactStats>div.monthUnits{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start;align-content:center;gap:12px 0!important;padding:13px 5px!important;border:0!important;background:transparent!important}
+#modalMonthDetail .monthCompactStats .monthUnits>span{flex:1 0 50px!important;padding:0 8px!important;min-width:0;gap:3px!important;overflow-wrap:anywhere}
+#modalMonthDetail .monthCompactStats .monthUnits b{font-size:23px!important;line-height:1.1!important;color:#345540!important;letter-spacing:-.5px}
+#modalMonthDetail .monthCompactStats .monthUnits small{font-size:11px!important;color:#66796b!important;margin:0!important}
+#modalMonthDetail .month-approved-note{margin:8px 17px 12px!important;font-size:11px!important;color:#6a7e6d!important;line-height:1.45!important;display:flex;align-items:center;gap:6px}
+#modalMonthDetail .month-approved-note:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#87a18a}
+#modalMonthDetail .month-toolbar{background:transparent!important;border:0!important;padding:0 16px 9px!important;gap:8px!important;display:flex!important;flex-direction:column;align-items:stretch!important}
+#modalMonthDetail .month-toolbar .input{height:45px!important;min-height:45px!important;flex:none!important;background-color:#fffefa!important;border:1px solid #d9e3d7!important;border-radius:13px!important;padding:9px 12px 9px 37px!important;background-position:12px center!important;font-size:14px!important;box-shadow:none!important}
+#modalMonthDetail .month-toolbar .month-filter{min-height:42px!important;display:inline-flex!important;align-items:center!important;gap:8px!important;align-self:flex-start;padding:0 4px!important;font-size:12px!important;color:#4b6552!important;cursor:pointer}
+#modalMonthDetail .month-filter input{margin:0!important;accent-color:#4a7656!important;width:18px!important;height:18px!important;flex:none}
+#modalMonthDetail #monthDetailContent{padding:0 16px 18px!important}
+#modalMonthDetail .monthCompactGroup{margin:6px 0 20px!important}
+#modalMonthDetail .monthCompactGroup h3{font-size:13px!important;color:#4e6c55!important;margin:0 0 9px!important;gap:8px!important}
+#modalMonthDetail .monthCompactGroup h3:before{width:7px!important;height:7px!important;border-radius:50%!important;background:#85a083!important}
+#modalMonthDetail .monthCompactGroup h3:after{background:#dce5d8!important}
+#modalMonthDetail .monthCompactItem,#modalMonthDetail .monthCompactItem[open]{border:1px solid #dce5d9!important;border-radius:14px!important;background:#fffefa!important;margin:0 0 7px!important;overflow:hidden!important;box-shadow:none!important}
+#modalMonthDetail .monthCompactItem summary,#modalMonthDetail .monthCompactItem[open] summary{grid-template-columns:46px minmax(0,1fr) 49px 16px!important;gap:9px!important;min-height:77px!important;padding:9px!important;background:#fffefa!important}
+#modalMonthDetail .monthCompactItem[open]{border-color:#a7c1a7!important}
+#modalMonthDetail .monthCompactItem[open] summary{background:#f5f9f3!important}
+#modalMonthDetail .monthMiniBottle{width:46px!important;height:54px!important;border-radius:11px!important;background:#eef3eb!important;border:0!important}
+#modalMonthDetail .monthMiniBottle svg{width:38px!important;height:46px!important}
+#modalMonthDetail .monthCompactName{min-width:0}
+#modalMonthDetail .monthCompactName small{font-family:inherit!important;color:#748576!important;font-size:11px!important;overflow-wrap:anywhere}
+#modalMonthDetail .monthCompactName b{font-size:14px!important;line-height:1.4!important;color:#2e4637!important;overflow-wrap:anywhere}
+#modalMonthDetail .monthCompactName em{font-size:11px!important;color:#64866a!important}
+#modalMonthDetail .monthCompactQty,#modalMonthDetail .monthCompactItem:not(.disc-row) .monthCompactQty{background:#eaf1e7!important;padding:6px 3px!important;border-radius:10px!important;text-align:center!important;justify-items:center!important;min-width:0}
+#modalMonthDetail .monthCompactItem:not(.disc-row) .monthCompactQty{background:#eeeee9!important}
+#modalMonthDetail .monthCompactQty strong{font-size:23px!important;line-height:1.1!important;color:#355d42!important}
+#modalMonthDetail .monthCompactQty small{font-size:10px!important;line-height:1.25!important;overflow-wrap:anywhere}
+#modalMonthDetail .monthChevron{width:16px!important;height:16px!important}
+#modalMonthDetail .monthCompactDetail{background:#f5f9f3!important;border-top:1px solid #dce8d9!important;padding:12px!important}
+@media(max-width:600px){
+ #modalMonthDetail{padding:8px!important}
+ #modalMonthDetail .modal-box{max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important;border-radius:20px!important}
+ #modalMonthDetail .sheet-heading.month-docked-head{padding:11px 13px!important}
+ #modalMonthDetail #monthLedgerStats{padding:12px 12px 0!important}
+ #modalMonthDetail .month-approved-note{margin:8px 13px 11px!important}
+ #modalMonthDetail .month-toolbar{padding:0 12px 7px!important}
+ #modalMonthDetail #monthDetailContent{padding:0 12px 14px!important}
+}
+@media(max-width:350px){
+ #modalMonthDetail .monthCompactStats>div.ledger-total{padding:12px 9px!important}
+ #modalMonthDetail .monthCompactStats .monthUnits>span{flex-basis:39px!important;padding:0 5px!important}
+ #modalMonthDetail .monthCompactStats .monthUnits b{font-size:20px!important}
+ #modalMonthDetail .monthCompactItem summary,#modalMonthDetail .monthCompactItem[open] summary{grid-template-columns:38px minmax(0,1fr) 40px 12px!important;gap:6px!important;padding:8px!important}
+ #modalMonthDetail .monthMiniBottle{width:38px!important;height:49px!important}
+ #modalMonthDetail .monthMiniBottle svg{width:33px!important;height:43px!important}
+ #modalMonthDetail .monthCompactName b{font-size:13px!important}
+ #modalMonthDetail .monthCompactQty strong{font-size:20px!important}
+}
+</style>
+</body>
 </html>
