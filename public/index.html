@@ -532,7 +532,14 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 </head>
 <body>
 
-<header class="at-header lab-dynamic-header"><div class="lab-head-main"><div class="lab-head-logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h10M17 6v12L8 31q-1 3 3 3h18q4 0 3-3l-9-13V6M13 25q7-5 14 0"/><circle cx="18" cy="28" r="1.5"/><circle cx="23" cy="30" r="1"/><circle cx="30" cy="9" r="2"/></svg></div><div class="lab-head-copy"><div class="at-brand">ระบบจัดการสารเคมี</div><div class="lab-ticker" aria-label="Chemical Management System"><span aria-hidden="true">Chemical Management System</span><span aria-hidden="true">Environmental Science Laboratory · Branch 01</span><span aria-hidden="true">Natural Rubber Thread Co., Ltd.</span></div></div></div><details class="lab-head-details"><summary aria-label="รายละเอียดหน่วยงาน" title="รายละเอียดหน่วยงาน"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></summary><div class="lab-head-info"><strong>Natural Rubber Thread Co., Ltd.</strong><div>ห้องปฏิบัติการวิทยาศาสตร์สิ่งแวดล้อม · สาขา 1</div><small>Environmental Science Laboratory · Branch 01</small></div></details><button id="btnGoBackend" class="at-admin jewel-admin" type="button"><span class="jewel-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></span><span>จัดการระบบ</span></button></header>
+<header class="at-header lab-dynamic-header"><div class="lab-head-main"><div class="lab-head-logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6h10M17 6v12L8 31q-1 3 3 3h18q4 0 3-3l-9-13V6M13 25q7-5 14 0"/><circle cx="18" cy="28" r="1.5"/><circle cx="23" cy="30" r="1"/><circle cx="30" cy="9" r="2"/></svg></div><div class="lab-head-copy"><div class="at-brand">ระบบจัดการสารเคมี</div><div class="lab-ticker" aria-label="Chemical Management System"><span aria-hidden="true">Chemical Management System</span><span aria-hidden="true">Environmental Science Laboratory · Branch 01</span><span aria-hidden="true">Natural Rubber Thread Co., Ltd.</span></div></div></div><button type="button" id="labInfoToggle" class="lab-info-toggle" aria-label="รายละเอียดหน่วยงาน" aria-expanded="false" aria-controls="labInfoPanel" title="รายละเอียดหน่วยงาน"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="lab-head-info" id="labInfoPanel" hidden><strong>Natural Rubber Thread Co., Ltd.</strong><div>ห้องปฏิบัติการวิทยาศาสตร์สิ่งแวดล้อม · สาขา 1</div><small>Environmental Science Laboratory · Branch 01</small></div><button id="btnGoBackend" class="at-admin jewel-admin" type="button"><span class="jewel-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg></span><span>จัดการระบบ</span></button></header><script>
+function setLabInfoOpen_(open){
+ var b=document.getElementById('labInfoToggle'),p=document.getElementById('labInfoPanel');
+ if(!b||!p)return;
+ b.setAttribute('aria-expanded',String(!!open));p.hidden=!open;
+}
+document.getElementById('labInfoToggle').onclick=function(){setLabInfoOpen_(this.getAttribute('aria-expanded')!=='true');};
+</script>
 <nav class="at-nav" aria-label="โหมดปฏิบัติงาน"><button aria-label="ตรวจนับสารเคมี" id="atHome" class="active"><span class="nav-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4M8 8v8m4-8v8m4-8v8"/></svg></span><span class="nav-index">01</span><span class="nav-caption">ตรวจนับ</span></button><button aria-label="รับเข้าสารเคมี" id="btnGoReceive"><span class="nav-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l8-5 8 5v10l-8 3-8-3zM4 9l8 4 8-4m-8 4v9M12 2v6m-3-3 3 3 3-3"/></svg></span><span class="nav-index">02</span><span class="nav-caption">รับเข้า</span></button><button aria-label="วันหมดอายุและวันเปิดใช้" id="atExpiry"><span class="nav-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v5m10-5v5M3 10h18m-12 5 2 2 4-4"/></svg></span><span class="nav-index">03</span><span class="nav-caption">หมดอายุ</span></button><button aria-label="การแจ้งเตือน" id="atAlerts"><span class="nav-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 8-3 8-3 10h18c0-2-3-2-3-10M10 21h4"/></svg></span><span class="nav-index">04</span><span class="nav-caption">แจ้งเตือน</span></button><button aria-label="สรุปคงเหลือ" id="atStock"><span class="nav-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v4H3zM5 10v11h14V10m-9 4h4"/></svg></span><span class="nav-index">05</span><span class="nav-caption">คงเหลือ</span></button><button aria-label="คงเหลือรายเดือน" id="btnGoSummary"><span class="nav-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17v-4m5 4V8m5 9v-6"/></svg></span><span class="nav-index">06</span><span class="nav-caption">รายเดือน</span></button></nav><div id="haloNavInfo" aria-live="polite"><div><strong>ตรวจนับสารเคมี</strong><small>INVENTORY CHECK</small></div><span class="haloWorkspace">WORKSPACE</span></div>
 <div id="viewEmployee"><div class="wrap at-workspace"><div class="workspace-top">
 <section class="at-hero"><div><small></small><h1>ตรวจนับสารเคมี</h1><p id="todayDateText"></p>  <button class="at-scan" id="btnOpenContinuousScan" style="margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;">
@@ -582,18 +589,18 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 <!-- ===================== หน้าหลังบ้าน (PIN gate) ===================== -->
 <div id="viewBackendGate" class="wrap hidden">
 <section class="access-layout">
-<aside class="access-art"><div class="access-overline"><span></span> F-WWT-28</div><div class="access-graphic" aria-hidden="true"><svg viewBox="0 0 300 240" fill="none"><circle cx="150" cy="120" r="102" stroke="#f5ddb7" stroke-opacity=".2"/><circle cx="150" cy="120" r="78" stroke="#f5ddb7" stroke-opacity=".4" stroke-dasharray="3 8"/><path d="M150 48 212 72v49c0 35-27 62-62 79-35-17-62-44-62-79V72z" fill="#ffffff0b" stroke="#f5ddb7" stroke-width="2"/><rect x="125" y="108" width="50" height="40" rx="8" stroke="#f5ddb7" stroke-width="3"/><path d="M135 108V95a15 15 0 0 1 30 0v13M150 124v9" stroke="#f5ddb7" stroke-width="3" stroke-linecap="round"/><g class="access-orbit"><circle cx="150" cy="18" r="5" fill="#f5ddb7"/><circle cx="150" cy="222" r="3" fill="#d1a6bc"/></g></svg></div><div><small></small><h2>ตรวจสอบและอนุมัติใบตรวจนับ</h2><p>สำหรับผู้ตรวจสอบและผู้ดูแลทะเบียนสารเคมี</p></div><footer>ฝ่ายบำบัดน้ำเสีย · F-WWT-28</footer></aside>
-<div class="access-form"><button class="access-back" id="btnGateBack" type="button">← กลับหน้าตรวจนับ</button><div class="access-copy"><div class="access-tag"></div><h1>เข้าสู่ระบบผู้ดูแล</h1><p>สำหรับผู้ตรวจสอบและผู้ดูแลระบบ</p></div><div class="access-field"><label for="gatePinInput">รหัส PIN</label><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="input pin-text-input" id="gatePinInput" placeholder="••••••" maxlength="20"/></div><div class="pin-error" id="gatePinError" aria-live="polite"></div><button class="btn-primary btn-block" id="btnGatePinConfirm">เข้าสู่ระบบ</button><div class="access-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> จำกัดสิทธิ์เฉพาะผู้ได้รับอนุญาต</div></div></section></div>
+
+<div class="access-form"><button class="access-back admin-back-icon" id="btnGateBack" type="button" aria-label="กลับหน้าตรวจนับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div class="access-copy"><span class="access-lock" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M24 4 40 10v13c0 9-6 15-16 21C14 38 8 32 8 23V10z"/><rect x="17" y="20" width="14" height="13" rx="3"/><path d="M20 20v-4a4 4 0 0 1 8 0v4m-4 5v4"/></svg></span><h1>เข้าสู่ระบบผู้ดูแล</h1><p>ตรวจสอบและอนุมัติใบตรวจนับ</p></div><div class="access-field"><label for="gatePinInput">รหัส PIN</label><input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" class="input pin-text-input" id="gatePinInput" placeholder="••••••" maxlength="20"/></div><div class="pin-error" id="gatePinError" aria-live="polite"></div><button class="btn-primary btn-block" id="btnGatePinConfirm">เข้าสู่ระบบ</button><div class="access-note"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> จำกัดสิทธิ์เฉพาะผู้ได้รับอนุญาต</div></div></section></div>
 
 <!-- ===================== หน้าหลังบ้าน (หลัง PIN ผ่าน) ===================== -->
 <div id="viewBackend" class="wrap hidden admin-workspace">
- <aside class="admin-side"><div class="admin-kicker">F-WWT-28</div><h2>ระบบผู้ดูแล</h2><p>ตรวจสอบและอนุมัติ</p>
- <div class="be-tabs"><button class="be-tab active" data-tab="dash"><i>01</i> ภาพรวมระบบ</button><button class="be-tab" data-tab="pending"><i>02</i> รอตรวจสอบ <span class="badge-count hidden" id="pendingBadge"></span></button><button class="be-tab" data-tab="master"><i>03</i> ทะเบียนสารเคมี</button></div>
- <button class="mode-btn" id="btnExitBackend">← กลับหน้าปฏิบัติงาน</button></aside>
- <main class="admin-main"><div class="admin-pagehead"><div><div class="admin-kicker">F-WWT-28</div><h1 id="adminHeading">ภาพรวมการตรวจสอบ</h1></div><span class="admin-live">ผู้ดูแลระบบ</span></div>
- <div id="beTabDash" class="be-panel"><div class="admin-overview"><section class="admin-focus"><div class="admin-kicker"></div><div class="admin-big" id="statPendingCount">—</div><h2>ใบตรวจนับรออนุมัติ</h2><p>ตรวจทานผลก่อนรับรองยอดคงเหลือ</p><button type="button" onclick="setActiveBeTab('pending')">ดูใบตรวจนับรออนุมัติ <span>↗</span></button></section><section class="admin-secondary"><div><small></small><strong id="statItemCount">—</strong><span>รายการสารเคมีในทะเบียน</span></div><div><small></small><strong id="statReqCount">—</strong><span>คำขอแก้ไขค้าง</span></div></section></div>
+ <aside class="admin-side"><div class="admin-nav-head"><button type="button" class="mode-btn admin-back-icon" id="btnExitBackend" aria-label="กลับหน้าปฏิบัติงาน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div><h2>ระบบผู้ดูแล</h2><small>F-WWT-28</small></div></div>
+ <div class="be-tabs"><button class="be-tab active" data-tab="dash">ภาพรวม</button><button class="be-tab" data-tab="pending">รอตรวจสอบ <span class="badge-count hidden" id="pendingBadge"></span></button><button class="be-tab" data-tab="master">ทะเบียนสารเคมี</button></div>
+ </aside>
+ <main class="admin-main"><div class="admin-pagehead"><h1 id="adminHeading">ภาพรวม</h1></div>
+ <div id="beTabDash" class="be-panel"><div class="admin-overview"><section class="admin-focus"><div class="admin-kicker"></div><div class="admin-big" id="statPendingCount">—</div><h2>ใบตรวจนับรออนุมัติ</h2><button type="button" onclick="setActiveBeTab('pending')">ตรวจสอบ <span>›</span></button></section><section class="admin-secondary"><div><small></small><strong id="statItemCount">—</strong><span>รายการสารเคมีในทะเบียน</span></div><div><small></small><strong id="statReqCount">—</strong><span>คำขอแก้ไขค้าง</span></div></section></div>
  <section class="admin-archive"><div class="admin-sectionhead"><div><small></small><h2>รายงานประจำเดือน</h2></div><span>เฉพาะใบที่อนุมัติแล้ว</span></div><div id="archiveContent"><div class="loading-dots">กำลังโหลด...</div></div></section></div>
- <div id="beTabPending" class="be-panel hidden"><div class="admin-sectionhead"><div><small></small><h2>รายการที่ต้องดำเนินการ</h2></div></div><div id="pendingContent"><div class="loading-dots">กำลังโหลด...</div></div></div>
+ <div id="beTabPending" class="be-panel hidden"><div id="pendingContent"><div class="loading-dots">กำลังโหลด...</div></div></div>
  <div id="beTabMaster" class="be-panel hidden"><div class="admin-sectionhead"><h2>ทะเบียนรายการหลัก</h2><button class="btn-primary" id="btnAdminAddNew">+ เพิ่มรายการใหม่</button></div><div id="adminListContent"></div></div></main>
 </div>
 
@@ -786,12 +793,12 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 
 <!-- ===== Modal: รายละเอียดใบตรวจนับ + อนุมัติ ===== -->
 <div class="modal-overlay" id="modalReviewDetail">
-  <div class="modal-box">
-    <button class="modal-close" id="closeReviewDetail">✕</button>
-    <div class="sheet-heading"><div class="sheet-kicker">ใบตรวจนับ</div><div class="modal-title" id="detailEmployeeName">-</div>
-    <div class="modal-sub" id="detailMeta">-</div></div><div class="review-work"><section class="review-records"><div class="review-toolbar"><h3>รายการตรวจนับ</h3><input id="reviewSearch" class="input" placeholder="ค้นหาชื่อ / รหัส"/><label><input id="reviewDiff" type="checkbox"> เฉพาะยอดไม่ตรง</label></div>
-    <div id="detailItemsContent" style="max-height:42vh; overflow-y:auto; margin-bottom:12px;"></div>
-    </section><aside class="review-side"><div class="sheet-kicker"></div><h3>อนุมัติผลตรวจนับ</h3><p>ตรวจสอบข้อมูลก่อนลงลายเซ็น</p><div id="reviewTotals"></div><div id="detailApproveSection"></div></aside></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detailEmployeeName">
+    <header class="sheet-heading review-docked-head"><button class="modal-close admin-back-icon" id="closeReviewDetail" type="button" aria-label="กลับรายการรอตรวจสอบ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><div class="review-head-copy"><div class="modal-title" id="detailEmployeeName">ใบตรวจนับ</div><div class="modal-sub" id="detailMeta"></div></div></header>
+    <div class="review-scroll" id="reviewScrollBody"><div id="reviewTotals"></div><div class="review-work"><section class="review-records"><div class="review-toolbar"><input id="reviewSearch" class="input" placeholder="ค้นหาชื่อ / รหัส" aria-label="ค้นหาชื่อหรือรหัส"/><label><input id="reviewDiff" type="checkbox"> เฉพาะยอดไม่ตรง</label></div>
+    <div id="detailItemsContent"></div>
+    </section><aside class="review-side" id="reviewApprovalCard"><h3>อนุมัติใบตรวจนับ</h3><div id="detailApproveSection"></div></aside></div></div>
+    <footer class="review-docked-footer" id="reviewFooter" hidden><button type="button" id="reviewJumpApprove" class="btn-primary">ไปยังการอนุมัติ <span aria-hidden="true">↓</span></button></footer>
   </div>
 </div>
 
@@ -2681,6 +2688,7 @@ document.getElementById('btnSuccessClose').onclick=function(){ window.location.r
    ============================================================ */
 var CURRENT_VIEW = 'emp';
 function showView(name){
+  setLabInfoOpen_(false);
   if(CURRENT_VIEW === 'receive' && name !== 'receive'){ stopRscanScanner(); }
   CURRENT_VIEW = name; document.body.classList.toggle('admin-mode',name==='backend'||name==='gate'); document.getElementById('atReport').classList.toggle('hidden',name!=='atReport'); document.querySelectorAll('.at-nav button').forEach(function(b){b.classList.toggle('active',b.id===({emp:'atHome',receive:'btnGoReceive',summary:'btnGoSummary'}[name]||''));});
   document.getElementById('viewEmployee').classList.toggle('hidden', name!=='emp');
@@ -2731,7 +2739,8 @@ document.querySelectorAll('.be-tab').forEach(function(tab){
   tab.onclick=function(){ setActiveBeTab(this.dataset.tab); };
 });
 function setActiveBeTab(name){
-  BE.activeTab = name; document.getElementById('adminHeading').textContent=({dash:'ภาพรวมการตรวจสอบ',pending:'คิวตรวจสอบและอนุมัติ',master:'จัดการทะเบียนสารเคมี'})[name];
+  setLabInfoOpen_(false);
+  BE.activeTab = name; document.getElementById('adminHeading').textContent=({dash:'ภาพรวม',pending:'รอตรวจสอบ',master:'ทะเบียนสารเคมี'})[name];
   document.querySelectorAll('.be-tab').forEach(function(t){ t.classList.toggle('active', t.dataset.tab===name); });
   document.getElementById('beTabDash').classList.toggle('hidden', name!=='dash');
   document.getElementById('beTabPending').classList.toggle('hidden', name!=='pending');
@@ -2835,28 +2844,22 @@ function loadPending(){
 function tsFromId_(id){ var m=String(id).match(/(\d+)$/); return m ? Number(m[1]) : 0; }
 function prependPendingBar_(el){
   var bar=document.createElement('div');
-  bar.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--text-faint);margin:0 2px 6px;';
-  var t=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-  var info=document.createElement('span');
-  info.textContent='เซิร์ฟเวอร์ส่งมา: ใบตรวจนับ '+BE.pending.length+' ใบ · คำขอแก้ไข '+BE.editRequests.length+' รายการ (โหลดเมื่อ '+t+')';
-  var btn=document.createElement('button');
-  btn.className='btn-mini'; btn.textContent='🔄 รีเฟรช';
-  btn.onclick=function(){ loadPending(); };
-  bar.appendChild(info); bar.appendChild(btn);
-  el.insertBefore(bar, el.firstChild);
-  if(BE.pending.length){
-    var det=document.createElement('div');
-    det.style.cssText='font-size:10.5px;color:var(--text-faint);margin:0 2px 8px;line-height:1.5;word-break:break-all;';
-    det.textContent='ใบที่ได้รับ: '+BE.pending.map(function(x){ return (x.employeeName||'?')+' | '+x.submissionId+' | '+(x.status||'-')+' | '+x.submittedAt; }).join('  ///  ');
-    el.insertBefore(det, bar.nextSibling);
-  }
+  bar.className='admin-queue-bar';
+  var info=document.createElement('div');
+  info.className='admin-queue-counts';
+  info.innerHTML='<span><b>'+BE.pending.length+'</b> ใบตรวจนับ</span><span><b>'+BE.editRequests.length+'</b> คำขอแก้ไข</span>';
+  var btn=document.createElement('button');btn.type='button';
+  btn.className='admin-refresh';btn.setAttribute('aria-label','รีเฟรชรายการ');
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.4 6M20 4v7h-7"/></svg>';
+  btn.onclick=function(){loadPending();};
+  bar.appendChild(info);bar.appendChild(btn);el.insertBefore(bar,el.firstChild);
 }
 function renderPending(){
   var el=document.getElementById('pendingContent');
   var merged = BE.pending.map(function(s){ return { kind:'submission', ts: tsFromId_(s.submissionId), data:s }; })
     .concat(BE.editRequests.map(function(r){ return { kind:'request', ts: tsFromId_(r.requestId), data:r }; }));
   merged.sort(function(a,b){ if(a.kind!==b.kind) return a.kind==='submission' ? -1 : 1; return b.ts - a.ts; });
-  if(!merged.length){ el.innerHTML='<div class=\"empty-state\">ไม่มีรายการรอตรวจสอบ 🎉</div>'; prependPendingBar_(el); return; }
+  if(!merged.length){ el.innerHTML='<div class=\"empty-state\">ไม่มีรายการรอตรวจสอบ</div>'; prependPendingBar_(el); return; }
   el.innerHTML='';
   var subCount = BE.pending.length, reqCount = BE.editRequests.length, lastKind = '';
   merged.forEach(function(m){
@@ -2864,20 +2867,20 @@ function renderPending(){
     if(m.kind !== lastKind){
       lastKind = m.kind;
       var hd = document.createElement('div');
-      hd.style.cssText = 'font-size:13px;font-weight:800;color:var(--text-soft);margin:14px 2px 8px;';
-      hd.textContent = m.kind==='submission' ? ('📋 ใบตรวจนับรออนุมัติ ('+subCount+') — อนุมัติแล้วจึงนับเข้าสรุปรายเดือน') : ('✏ คำขอแก้ไขรหัส/รายละเอียด ('+reqCount+')');
+      hd.className='admin-queue-group';
+      hd.textContent = m.kind==='submission' ? ('ใบตรวจนับรออนุมัติ') : ('คำขอแก้ไข');
       el.appendChild(hd);
     }
     if(m.kind==='submission'){
       var sub=m.data;
-      var card=document.createElement('div');
-      card.className='list-row';
-      card.innerHTML =
-        '<div class="list-info">'+
-          '<div class="list-name">📋 '+esc(sub.employeeName)+'</div>'+
-          '<div class="list-meta">ส่งเมื่อ '+fmtDate(sub.submittedAt)+' &middot; '+(sub.itemCount||0)+' รายการ'+
-          (sub.discrepancyCount>0 ? ' &middot; <span style="color:var(--er);font-weight:700;">⚠ '+sub.discrepancyCount+' ไม่ตรง</span>' : ' &middot; <span style="color:var(--ok);font-weight:700;">✓ ครบถ้วน</span>')+
-          '</div></div><div class="list-action">ตรวจสอบ/อนุมัติ ➔</div>';
+      var card=document.createElement('button');card.type='button';
+      card.className='list-row admin-queue-card';
+      var diff=Number(sub.discrepancyCount)||0;
+      card.innerHTML='<span class="queue-doc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></span>'+
+        '<span class="list-info"><span class="list-name">'+esc(sub.employeeName)+'</span>'+
+        '<span class="list-meta">'+esc(fmtDate(sub.submittedAt))+' · '+esc(sub.itemCount||0)+' รายการ</span>'+
+        '<span class="queue-status '+(diff?'warn':'ok')+'">'+(diff?esc(diff)+' ยอดไม่ตรง':'ไม่พบยอดต่าง')+'</span></span>'+
+        '<span class="queue-chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>';
       card.onclick=function(){ openReviewDetail(sub.submissionId); };
       el.appendChild(card);
     } else {
@@ -2901,8 +2904,8 @@ function renderPending(){
       var bad=document.createElement('div');
       bad.className='list-row';
       bad.style.cssText='border-color:var(--er);background:var(--er-lt);cursor:default;';
-      var raw=''; try{ raw=JSON.stringify(m.data).slice(0,300); }catch(e2){}
-      bad.textContent='⚠ แสดงรายการนี้ไม่ได้ ('+(err&&err.message?err.message:err)+') '+raw;
+      console.error('แสดงรายการรอตรวจสอบไม่สำเร็จ',err);
+      bad.textContent='แสดงรายการนี้ไม่ได้ กรุณารีเฟรชอีกครั้ง';
       el.appendChild(bad);
     }
   });
@@ -2917,6 +2920,13 @@ function resolveReq(requestId, action){
   }).withFailureHandler(onError).resolveEditRequest(BE.pin, requestId, action);
 }
 function openReviewDetail(submissionId){
+  document.getElementById('reviewFooter').hidden=true;
+  document.getElementById('reviewApprovalCard').hidden=true;
+  document.getElementById('reviewTotals').innerHTML='';
+  document.getElementById('detailEmployeeName').textContent='ใบตรวจนับ';
+  document.getElementById('detailMeta').textContent='กำลังโหลด…';
+  document.getElementById('detailApproveSection').innerHTML='';
+  document.getElementById('reviewScrollBody').scrollTop=0;
   document.getElementById('detailItemsContent').innerHTML='<div class="loading-dots">กำลังโหลด...</div>';
   document.getElementById('modalReviewDetail').classList.add('open');
   google.script.run.withSuccessHandler(function(detail){ BE.currentDetail=detail; renderReviewDetail(detail); })
@@ -2924,31 +2934,27 @@ function openReviewDetail(submissionId){
 }
 document.getElementById('closeReviewDetail').onclick=function(){ document.getElementById('modalReviewDetail').classList.remove('open'); };
 
+document.getElementById('reviewJumpApprove').onclick=function(){document.getElementById('reviewApprovalCard').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
 function renderReviewDetail(detail){
-  document.getElementById('detailEmployeeName').textContent = 'พนักงาน: ' + detail.employeeName;
-  document.getElementById('detailMeta').textContent = 'เวลาส่ง: '+fmtDate(detail.submittedAt);
+  document.getElementById('detailEmployeeName').textContent = detail.employeeName || 'ใบตรวจนับ';
+  document.getElementById('detailMeta').textContent = 'ส่ง '+fmtDate(detail.submittedAt);
+  document.getElementById('reviewApprovalCard').hidden=false;
+  document.getElementById('reviewFooter').hidden=detail.status==='ตรวจสอบแล้ว';
   var canEditDirectly = (detail.status !== 'ตรวจสอบแล้ว');
   var itemsEl=document.getElementById('detailItemsContent');
   itemsEl.innerHTML='';
-  if(detail.status!=='ตรวจสอบแล้ว'){
-    var jump=document.createElement('div');
-    jump.className='link-text';
-    jump.style.cssText='margin:0 0 10px;font-weight:700;';
-    jump.textContent='⬇ ไปที่ปุ่มลงลายเซ็นและอนุมัติ';
-    jump.onclick=function(){ var t=document.getElementById('detailApproveSection'); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); };
-    itemsEl.appendChild(jump);
-  }
   detail.items.forEach(function(it, idx){
     var row=document.createElement('div');
     row.className='detail-item'+(it.hasDiscrepancy?' disc':'');
     row.innerHTML =
-      '<div class="detail-item-name">'+esc(it.code)+' &middot; '+esc(it.name)+'</div>'+
-      '<div class="detail-item-row"><span>เอกสาร: <b>'+it.expectedQty+'</b></span><span>นับได้จริง: <b>'+it.actualQty+'</b></span></div>'+
+      '<div class="review-item-id"><span>'+esc(it.code)+'</span><span class="review-item-status '+(it.hasDiscrepancy?'warn':'ok')+'">'+(it.hasDiscrepancy?'ยอดไม่ตรง':'ยอดตรง')+'</span></div>'+
+      '<div class="detail-item-name">'+esc(it.name)+'</div>'+
+      '<div class="review-item-qty"><div><small>ตามทะเบียน</small><b>'+esc(it.expectedQty)+'</b></div><div><small>นับได้จริง</small><b>'+esc(it.actualQty)+'</b></div></div>'+ 
       (it.checkedAt? '<div class="detail-item-row"><span>เวลาตรวจเช็ค: <b>'+esc(it.checkedAt)+'</b></span></div>' : '')+
       (it.qrCode? '<div class="detail-item-row"><span>สแกนยืนยันรหัส: <b>'+esc(it.qrCode)+'</b></span></div>' : '')+
       (it.remainingApprox? '<div class="detail-item-row"><span>เหลือประมาณ (ขวดเปิด): '+esc(it.remainingApprox)+'</span></div>' : '')+
       (it.remark? '<div class="detail-item-row"><span>หมายเหตุ: '+esc(it.remark)+'</span></div>' : '')+
-      (canEditDirectly ? '<div class="link-text link-edit-item" data-idx="'+idx+'">✎ แก้ไขรายการนี้</div>' : '')+
+      (canEditDirectly ? '<button type="button" class="link-text link-edit-item" data-idx="'+idx+'">แก้ไขรายการ</button>' : '')+
       '<div class="detail-item-edit hidden" id="editBox_'+idx+'">'+
         '<div class="field-row"><label>ชื่อรายการ</label><input type="text" class="input" id="editName_'+idx+'" value="'+esc(it.name)+'"/></div>'+
         '<div class="field-row"><label>ผู้ผลิต</label><input type="text" class="input" id="editMfr_'+idx+'" value="'+esc(it.manufacturer)+'"/></div>'+
@@ -2975,7 +2981,7 @@ function renderReviewDetail(detail){
     };
   });
 
-  document.getElementById('reviewTotals').innerHTML='<div><strong>'+detail.items.length+'</strong> รายการทั้งหมด</div><div><strong>'+detail.items.filter(function(it){return it.hasDiscrepancy;}).length+'</strong> ยอดไม่ตรง</div>'; document.getElementById('reviewSearch').value='';document.getElementById('reviewDiff').checked=false;
+  document.getElementById('reviewTotals').innerHTML='<div><strong>'+detail.items.length+'</strong><small>รายการทั้งหมด</small></div><div><strong>'+detail.items.filter(function(it){return it.hasDiscrepancy;}).length+'</strong><small>ยอดไม่ตรง</small></div>'; document.getElementById('reviewSearch').value='';document.getElementById('reviewDiff').checked=false;
   var approveEl = document.getElementById('detailApproveSection');
   if(detail.status==='ตรวจสอบแล้ว'){
     approveEl.innerHTML = '<div style="text-align:center;padding:12px;border-radius:12px;background:var(--ok-lt);color:var(--ok);font-weight:700;font-size:13px;">✓ ตรวจสอบและอนุมัติแล้วโดย '+esc(detail.reviewerName)+'</div>';
@@ -4161,6 +4167,140 @@ body .at-nav button.active:after{
  #modalMonthDetail .monthCompactName b{font-size:13px!important}
  #modalMonthDetail .monthCompactQty strong{font-size:20px!important}
 }
+</style>
+<style id="admin-sage-v9">
+/* Header information occupies its own row; it no longer floats over navigation. */
+body .lab-dynamic-header .lab-head-main{grid-column:1;grid-row:1}
+body .lab-dynamic-header .lab-info-toggle{grid-column:2;grid-row:1;display:grid;place-items:center;width:36px;height:44px;background:transparent;border:0;color:#d0e2cc;cursor:pointer;padding:0}
+body .lab-dynamic-header .lab-info-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+body .lab-dynamic-header #labInfoPanel{grid-row:2;grid-column:1/-1;position:static!important;width:auto!important;max-width:100%;padding:10px 12px!important;box-shadow:none!important;animation:none!important;border-radius:12px!important;background:#375642;color:#e1eadd;border:1px solid #9eb99845;overflow-wrap:anywhere}
+body .lab-dynamic-header #labInfoPanel[hidden]{display:none!important}
+body .lab-dynamic-header #btnGoBackend{grid-row:1;grid-column:3}
+body.admin-mode .lab-dynamic-header{grid-template-columns:minmax(0,1fr) auto!important}
+body.admin-mode .lab-dynamic-header #btnGoBackend{display:none!important}
+body.admin-mode .at-nav{display:none!important}
+@media(max-width:520px){body .lab-dynamic-header .lab-info-toggle{width:30px}body .lab-dynamic-header .at-brand{font-size:16px!important;line-height:1.3!important}body .lab-dynamic-header #btnGoBackend{padding:5px 7px!important;font-size:10px!important}}
+/* One family of ivory / sage surfaces. */
+#viewBackend.admin-workspace:not(.hidden){max-width:1140px!important;gap:18px!important;padding:16px!important;grid-template-columns:205px minmax(0,1fr)}
+#viewBackend .admin-side{background:#fdfefb!important;border:1px solid #dce5d7!important;box-shadow:none!important;border-radius:19px!important;padding:13px!important;min-height:0!important;color:#294536!important}
+#viewBackend .admin-nav-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+#viewBackend .admin-nav-head h2{font-size:18px!important;line-height:1.3;margin:0!important;color:#294536!important}
+#viewBackend .admin-nav-head small{color:#758776;font-size:10px;font-weight:500}
+#viewBackend #btnExitBackend.admin-back-icon,#viewBackendGate #btnGateBack.admin-back-icon,#modalReviewDetail #closeReviewDetail{display:grid!important;place-items:center;flex:0 0 44px;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;border:1px solid #dce5d8!important;border-radius:14px!important;background:#eaf1e7!important;color:#476a50!important;padding:0!important;box-shadow:none!important;margin:0!important}
+.admin-back-icon svg{width:22px;height:22px}
+#viewBackend .admin-side .be-tabs{margin:0!important;gap:5px!important;background:#edf2e9!important;border:0!important;border-radius:13px!important;padding:4px!important}
+#viewBackend .admin-side .be-tab{justify-content:flex-start;position:relative;min-height:44px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#607565!important;box-shadow:none!important;font-size:13px!important;line-height:1.35!important;font-weight:600!important;padding:8px 10px!important}
+#viewBackend .admin-side .be-tab.active{background:#fffefa!important;color:#345c43!important;box-shadow:0 1px 4px #294d3420!important}
+#viewBackend #pendingBadge{min-width:19px;height:19px;background:#b1774f!important;color:#fff!important;font-size:10px;margin:0 0 0 3px}
+#viewBackend .admin-pagehead{margin:0 0 12px!important}
+#viewBackend .admin-pagehead h1{font-size:23px!important;line-height:1.3!important;color:#2b4635;margin:0!important}
+#viewBackend .admin-overview{gap:10px!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+#viewBackend .admin-focus{min-height:0!important;padding:17px!important;border-radius:18px!important;background:#dfeadf!important;border:1px solid #d2e0d0!important;color:#2e5039!important;box-shadow:none!important}
+#viewBackend .admin-focus:after{display:none!important}
+#viewBackend .admin-big{font-size:46px!important;margin:0 0 4px!important;line-height:1!important;color:#315c41!important}
+#viewBackend .admin-focus h2{font-size:15px!important;line-height:1.4;margin:7px 0 12px!important}
+#viewBackend .admin-focus button{display:flex!important;justify-content:space-between!important;align-items:center!important;width:100%!important;min-height:42px;background:#f6faf3!important;border:1px solid #c9dbca!important;color:#3d6249!important;border-radius:11px!important;padding:8px 10px!important;font-size:13px!important;gap:6px!important}
+#viewBackend .admin-secondary{grid-template-columns:1fr!important;gap:8px!important}
+#viewBackend .admin-secondary>div{min-width:0;border:1px solid #dce5d8!important;background:#fffefa!important;border-radius:15px!important;padding:12px!important;color:#35563d!important}
+#viewBackend .admin-secondary strong{font-size:27px!important;line-height:1.2;color:#345c41!important}
+#viewBackend .admin-secondary span{font-size:11px!important;color:#637968!important}
+#viewBackend .admin-sectionhead{margin:0 0 10px!important}
+#viewBackend .admin-sectionhead h2{font-size:18px!important;color:#344e3c!important;margin:0!important}
+#viewBackend .admin-sectionhead>span{color:#738675!important;font-size:11px}
+#viewBackend .admin-archive{margin-top:18px!important}
+#viewBackend .admin-archive .month-card{min-height:0!important;border-radius:14px!important;padding:12px!important;gap:8px}
+#viewBackend .admin-queue-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 16px;padding:9px 10px 9px 14px;background:#e2eddf;border:1px solid #d4e2d1;border-radius:15px}
+#viewBackend .admin-queue-counts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:12px;color:#4b6650}
+#viewBackend .admin-queue-counts span{display:flex;gap:5px;align-items:baseline}
+#viewBackend .admin-queue-counts b{font-size:24px;font-weight:750;line-height:1;color:#31593d;font-variant-numeric:tabular-nums}
+#viewBackend .admin-refresh{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid #cfdfce;background:#f8fbf6;color:#4a6d51;border-radius:12px;cursor:pointer;padding:0}
+#viewBackend .admin-refresh svg{width:22px;height:22px}
+#viewBackend .admin-queue-group{font-size:13px;font-weight:700;color:#516f57;margin:15px 2px 9px;display:flex;gap:10px;align-items:center}
+#viewBackend .admin-queue-group:after{content:"";height:1px;background:#d8e3d5;flex:1}
+#viewBackend #pendingContent .admin-queue-card{display:grid!important;grid-template-columns:44px minmax(0,1fr) 22px!important;align-items:center!important;text-align:left;width:100%;padding:12px!important;gap:10px!important;border:1px solid #dce5d8!important;background:#fffefa!important;border-radius:15px!important;box-shadow:none!important;margin:0 0 8px!important;font:inherit;cursor:pointer}
+#viewBackend #pendingContent .admin-queue-card:hover{background:#f7faf5!important}
+#viewBackend .queue-doc-icon{display:grid;place-items:center;width:44px;height:49px;border-radius:12px;background:#eaf1e7;color:#628168}
+#viewBackend .queue-doc-icon svg{width:24px;height:24px}
+#viewBackend #pendingContent .admin-queue-card .list-info{min-width:0;display:grid;gap:5px}
+#viewBackend #pendingContent .admin-queue-card .list-name{font-size:15px!important;font-weight:700;color:#2d4936;line-height:1.4;overflow-wrap:anywhere}
+#viewBackend #pendingContent .admin-queue-card .list-meta{font-family:inherit!important;font-size:11px!important;color:#718173;line-height:1.45;margin:0;overflow-wrap:anywhere}
+#viewBackend .queue-status{justify-self:start;display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:7px;background:#e7efe3;color:#487450;font-size:11px;font-weight:600;line-height:1.3}
+#viewBackend .queue-status:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+#viewBackend .queue-status.warn{background:#f7eedc;color:#936a31}
+#viewBackend .queue-chevron{color:#7c9480;display:grid;place-items:center}
+#viewBackend .queue-chevron svg{width:20px;height:20px}
+#viewBackend #pendingContent .detail-item{background:#fffefa!important;border:1px solid #dce5d8!important;border-radius:15px!important;padding:13px!important}
+#viewBackend #adminListContent .list-row{border:1px solid #dce5d8!important;border-radius:14px!important;background:#fffefa!important;box-shadow:none!important}
+/* Compact PIN entry */
+#viewBackendGate.wrap{width:100%!important;max-width:440px!important;padding:20px 14px 32px!important}
+#viewBackendGate .access-layout{display:block!important;min-height:0!important;border:1px solid #dce5d8!important;border-radius:22px!important;background:#fffefa!important;box-shadow:none!important}
+#viewBackendGate .access-form{display:flex!important;flex-direction:column;justify-content:flex-start!important;min-height:0!important;padding:18px 24px 23px!important;gap:0!important}
+#viewBackendGate .access-copy{margin:9px 0 22px!important;text-align:center}
+#viewBackendGate .access-lock{display:grid;place-items:center;width:76px;height:76px;border-radius:25px;background:#e5eee2;color:#54775a;margin:4px auto 14px;border:1px solid #dce7d8}
+#viewBackendGate .access-lock svg{width:46px;height:46px}
+#viewBackendGate .access-copy h1{font-size:23px!important;color:#2d4936!important;line-height:1.35;margin:0!important}
+#viewBackendGate .access-copy p{font-size:12px!important;color:#6b8170!important;line-height:1.5;margin:6px 0 0!important}
+#viewBackendGate .access-field{margin:0!important}
+#viewBackendGate #gatePinInput{min-height:56px!important;height:56px!important;border:1px solid #d5e1d4!important;border-radius:13px!important;background:#f1f5ef!important;font-size:20px!important;letter-spacing:5px!important;padding:8px!important;color:#365c40!important}
+#viewBackendGate #gatePinError{min-height:17px!important;margin:6px 0!important}
+#viewBackendGate #btnGatePinConfirm{min-height:50px!important;border-radius:13px!important;background:#43684e!important;color:#fff!important;box-shadow:none!important;margin:0!important}
+#viewBackendGate .access-note{font-size:11px!important;color:#718675!important;margin:13px 0 0!important;justify-content:center}
+/* Review drawer: header and compact action stay visible while the entire content scrolls. */
+#modalReviewDetail{padding:10px!important;align-items:center!important;background:#283d31ac!important}
+#modalReviewDetail .modal-box{width:min(100%,960px)!important;max-width:960px!important;display:flex!important;flex-direction:column!important;min-height:0!important;max-height:calc(100vh - 20px)!important;max-height:calc(100dvh - 20px)!important;overflow:hidden!important;border:1px solid #dbe5d9!important;border-radius:20px!important;background:#f1f4ee!important;padding:0!important;box-shadow:0 18px 55px #25372c3a!important}
+#modalReviewDetail .review-docked-head{position:relative!important;display:flex!important;align-items:center;gap:11px;flex:none;padding:12px 16px!important;background:#fffefa!important;border-bottom:1px solid #dce5d8!important;border-radius:0!important;color:#294536!important}
+#modalReviewDetail #closeReviewDetail{position:static!important}
+#modalReviewDetail .review-head-copy{min-width:0}
+#modalReviewDetail .review-docked-head .modal-title{font-size:19px!important;font-weight:700!important;color:#2d4836!important;line-height:1.3!important;margin:0!important;overflow-wrap:anywhere}
+#modalReviewDetail .review-docked-head .modal-sub{font-size:12px!important;color:#718274!important;margin:4px 0 0!important;line-height:1.4}
+#modalReviewDetail .review-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c6d4c4 transparent}
+#modalReviewDetail #reviewTotals{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:14px 14px 0!important}
+#modalReviewDetail #reviewTotals:empty{display:none!important}
+#modalReviewDetail #reviewTotals>div{display:flex;align-items:baseline;gap:7px;background:#e0ebdf!important;border-radius:13px!important;border:1px solid #d5e2d3!important;padding:11px!important;color:#365c42!important}
+#modalReviewDetail #reviewTotals>div+div{background:#f6efdf!important;border-color:#eae0c9!important;color:#856638!important}
+#modalReviewDetail #reviewTotals strong{font-size:25px!important;line-height:1!important;margin:0!important;font-variant-numeric:tabular-nums}
+#modalReviewDetail #reviewTotals small{font-size:11px!important;font-weight:500!important}
+#modalReviewDetail .review-work{display:grid!important;grid-template-columns:minmax(0,1fr) 260px!important;padding:12px 14px 16px!important;gap:12px!important;align-items:start}
+#modalReviewDetail .review-toolbar{display:flex!important;flex-direction:column;align-items:stretch!important;gap:7px!important;margin:0 0 9px!important}
+#modalReviewDetail #reviewSearch{flex:none!important;min-height:44px!important;background:#fffefa!important;border:1px solid #dce5d8!important;border-radius:12px!important;font-size:14px!important;padding:9px 12px!important;box-shadow:none!important}
+#modalReviewDetail .review-toolbar label{min-height:40px;font-size:12px!important;color:#4f6954;cursor:pointer}
+#modalReviewDetail .review-toolbar input[type=checkbox]{accent-color:#49764f;width:17px;height:17px}
+#modalReviewDetail #detailItemsContent{overflow:visible!important;max-height:none!important;padding:0!important;display:flex!important;flex-direction:column;gap:8px!important;margin:0!important}
+#modalReviewDetail .detail-item{display:flex!important;flex-direction:column!important;gap:6px!important;background:#fffefa!important;border:1px solid #dce5d8!important;border-radius:14px!important;padding:12px!important;box-shadow:none!important;margin:0!important;overflow-wrap:anywhere}
+#modalReviewDetail .detail-item[hidden]{display:none!important}
+#modalReviewDetail .detail-item.disc{border-color:#e5d5b8!important;background:#fffaf1!important}
+#modalReviewDetail .review-item-id{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:700;color:#607b65}
+#modalReviewDetail .review-item-status{font-size:10px;padding:3px 7px;background:#e4efe1;color:#49734e;border-radius:6px;white-space:nowrap}
+#modalReviewDetail .review-item-status.warn{background:#f6e8cc;color:#926832}
+#modalReviewDetail .detail-item-name{font-size:15px!important;font-weight:700!important;color:#304936!important;line-height:1.4!important}
+#modalReviewDetail .review-item-qty{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:2px 0 3px}
+#modalReviewDetail .review-item-qty>div{padding:8px 10px;background:#f0f4ee;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:4px}
+#modalReviewDetail .review-item-qty small{font-size:11px;color:#68806b}
+#modalReviewDetail .review-item-qty b{font-size:20px;color:#355b40;line-height:1;font-variant-numeric:tabular-nums}
+#modalReviewDetail .detail-item.disc .review-item-qty>div:last-child{background:#f3e7ce}
+#modalReviewDetail .detail-item-row{font-size:12px!important;line-height:1.5!important;color:#627466!important;min-width:0}
+#modalReviewDetail .detail-item-row b{font-weight:600!important;color:#38523e!important}
+#modalReviewDetail .link-edit-item{align-self:flex-start;min-height:39px!important;padding:7px 10px!important;border:1px solid #dce6d9!important;border-radius:9px!important;background:#eef3eb!important;color:#496c51!important;font-size:12px!important;cursor:pointer;font-family:inherit!important;margin:4px 0 0!important}
+#modalReviewDetail .review-side{position:static!important;padding:14px!important;border:1px solid #dce5d8!important;border-radius:15px!important;background:#fffefa!important;animation:none!important;min-width:0}
+#modalReviewDetail .review-side[hidden],#modalReviewDetail .review-docked-footer[hidden]{display:none!important}
+#modalReviewDetail .review-side h3{font-size:17px!important;color:#315039!important;margin:0 0 12px!important}
+#modalReviewDetail #detailApproveSection{padding:0!important;background:transparent!important;border:0!important;margin:0!important}
+#modalReviewDetail #btnOpenReviewerSign,#modalReviewDetail #reviewJumpApprove{min-height:45px!important;border-radius:12px!important;background:#456b50!important;color:white!important;box-shadow:none!important;font-size:13px!important}
+#modalReviewDetail .review-docked-footer{flex:none;background:#fffefa;border-top:1px solid #dce5d8;display:flex;justify-content:flex-end;padding:9px 14px calc(9px + env(safe-area-inset-bottom))}
+#modalReviewDetail #reviewJumpApprove{width:100%;max-width:280px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px!important}
+@media(max-width:700px){
+ #viewBackend.admin-workspace:not(.hidden){display:flex!important;flex-direction:column!important;padding:12px!important;gap:15px!important}
+ #viewBackend .admin-side .be-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #viewBackend .admin-side .be-tab{justify-content:center!important;font-size:12px!important;padding:7px 3px!important;gap:3px!important}
+ #viewBackend .admin-overview{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+ #modalReviewDetail{padding:8px!important}
+ #modalReviewDetail .modal-box{max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important}
+ #modalReviewDetail .review-docked-head{padding:11px 12px!important}
+ #modalReviewDetail .review-work{grid-template-columns:1fr!important;padding:10px 12px 14px!important}
+ #modalReviewDetail #reviewTotals{margin:12px 12px 0!important}
+ #modalReviewDetail #reviewJumpApprove{max-width:none!important}
+}
+@media(max-width:350px){#viewBackend .admin-side .be-tab{font-size:11px!important}#viewBackend .admin-queue-counts{gap:7px 10px;font-size:11px}#viewBackend .admin-queue-counts b{font-size:21px}#viewBackend .admin-queue-card{gap:7px!important}#modalReviewDetail .review-item-qty>div{padding:8px 6px}}
 </style>
 </body>
 </html>
