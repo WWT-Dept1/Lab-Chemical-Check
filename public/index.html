@@ -569,8 +569,16 @@ document.getElementById('labInfoToggle').onclick=function(){setLabInfoOpen_(this
 <g clip-path="url(#atOrbClip)"><g class="at-orbital-laser"><rect x="52" y="110" width="136" height="20" fill="url(#atOrbBeam)" opacity=".12"/><path d="M52 120h136" stroke="url(#atOrbBeam)" stroke-width="3" filter="url(#atOrbGlow)"/><path d="M62 120h116" stroke="url(#atOrbBeam)" stroke-width="1.1"/></g></g>
 <g class="at-orbital-ticks" stroke="#ead9af" stroke-opacity=".45" stroke-width="1.2"><path d="M120 11v7m0 204v7M11 120h7m204 0h7M43 43l5 5m144 144l5 5M43 197l5-5M192 48l5-5"/></g>
 </svg></div></section>
-<div class="at-operator"><label>ชื่อผู้ตรวจนับ<input class="input" id="employeeName" placeholder="ชื่อ–นามสกุล"/></label><div class="at-progress"><div class="progress-num" id="progressNum">0/0</div><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div id="draftStatusText" class="draft-status" role="status"></div><div id="auditRoundDate" class="audit-round-date"></div></div><button class="btn-save-draft" id="btnSaveDraft">บันทึกและพัก</button></div>
-<section class="at-metrics"><div><small>รายการสารเคมี</small><strong id="atTotal">—</strong></div><div><small>ยืนยันแล้ว</small><strong id="atChecked">—</strong></div><div><small>รอตรวจนับ</small><strong id="atPending">—</strong></div></section>
+<div class="at-operator at-operator-compact"><label>ชื่อผู้ตรวจนับ<input class="input" id="employeeName" placeholder="ชื่อ–นามสกุล"/></label>
+  <div class="audit-compact-strip">
+    <div class="audit-gauge" id="auditGauge" role="progressbar" aria-label="ความคืบหน้าการตรวจนับ" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+      <svg viewBox="0 0 56 56" aria-hidden="true" fill="none"><path class="audit-gauge-track" d="M11 45 A24 24 0 1 1 45 45" pathLength="100"/><path id="progressFill" class="audit-gauge-fill" d="M11 45 A24 24 0 1 1 45 45" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><path class="audit-gauge-tick" d="M9 49h5m14 3v-4m14 1h5"/><path class="audit-gauge-check" d="m17 28 7 7 15-15"/><text id="auditGaugePercent" x="28" y="33" text-anchor="middle">0%</text></svg>
+    </div>
+    <div class="audit-compact-copy" id="progressNum" aria-label="ตรวจนับแล้ว 0 จาก 0 รายการ"><div class="audit-compact-numbers"><strong id="atChecked">0</strong><span class="audit-compact-total">/<b id="atTotal">0</b></span></div><div class="audit-compact-caption">ตรวจนับแล้ว <span class="audit-compact-dot"></span> เหลือ <span id="atPending">0</span></div></div>
+    <button class="btn-save-draft audit-compact-save" id="btnSaveDraft" type="button" aria-label="บันทึกและพักการตรวจนับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1Z"/><path d="M10 8v4m4-4v4"/></svg><span id="auditSaveLabel">บันทึกพัก</span></button>
+  </div>
+  <div class="audit-compact-feedback"><div id="draftStatusText" class="draft-status" role="status"></div><div id="auditRoundDate" class="audit-round-date"></div></div>
+</div>
 </div><section class="at-collection rail-refined"><div class="at-section rail-title-row"><h2>รายการตรวจนับ</h2><div class="rail-controls"><button class="at-arrow" id="atRailPrev" type="button" onclick="atRailStep_(-1)" aria-label="รายการก่อนหน้า"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="at-arrow" id="atRailNext" type="button" onclick="atRailStep_(1)" aria-label="รายการถัดไป"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div><div id="atRail" class="at-rail" role="region" aria-label="รายการตรวจนับ" tabindex="0"></div></section>
 <section class="fg-registry" aria-label="ทะเบียนสารเคมี"><div class="fg-top"><div><div class="fg-kicker">CHEMICAL INVENTORY</div><h2>ทะเบียนสารเคมี</h2></div><div class="fg-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="atSearch" class="input at-search" placeholder="ค้นหาชื่อหรือรหัสสารเคมี" aria-label="ค้นหาชื่อหรือรหัสสารเคมี"/></div></div><div class="cat-tabs" id="catTabs"></div><div class="fg-bottom"><i></i><span id="fgStatus">แสดงทุกพื้นที่จัดเก็บ</span><span class="fg-line"></span><span class="fg-view">STORAGE VIEW</span></div></section><div id="atelierLoad" role="status" class="at-load">กำลังดึงข้อมูลจาก Google Sheets…</div><div id="itemsContainer"></div></div><div class="sign-bar audit-dock"><div class="sign-bar-inner audit-dock-inner">
   <div class="audit-dock-status"><div class="audit-dock-count"><b id="auditDockCount">—</b><small> รายการพร้อมส่ง</small></div><div id="auditDockStatus" aria-live="polite">กำลังโหลดทะเบียน</div></div>
@@ -1468,11 +1476,21 @@ function renderItems(){
   });
 }
 
+function renderAuditCompactProgress_(done,total){
+  done=Math.max(0,Math.min(Number(done)||0,Number(total)||0));total=Math.max(0,Number(total)||0);
+  var percent=total?100*done/total:0,gauge=document.getElementById('auditGauge'),number=document.getElementById('atChecked'),last=Number(number.textContent);
+  document.getElementById('progressFill').setAttribute('stroke-dashoffset',String(100-percent));
+  document.getElementById('auditGaugePercent').textContent=Math.floor(percent)+'%';
+  gauge.setAttribute('aria-valuemax',String(total));gauge.setAttribute('aria-valuenow',String(done));
+  gauge.classList.toggle('is-complete',total>0&&done===total);
+  document.getElementById('progressNum').setAttribute('aria-label','ตรวจนับแล้ว '+done+' จาก '+total+' รายการ');
+  document.getElementById('atTotal').textContent=total;number.textContent=done;document.getElementById('atPending').textContent=Math.max(0,total-done);
+  if(done>last){number.classList.remove('audit-number-tick');void number.offsetWidth;number.classList.add('audit-number-tick');gauge.classList.remove('audit-gauge-tick-in');void gauge.offsetWidth;gauge.classList.add('audit-gauge-tick-in');}
+}
 function updateProgress(){
   var total = STATE.items.length;
   var touched = Object.keys(STATE.itemState).filter(function(k){ return STATE.itemState[k].checked===true; }).length;
-  document.getElementById('progressFill').style.width = total? (touched/total*100)+'%':'0%';
-  document.getElementById('progressNum').textContent = touched+'/'+total+' ยืนยันแล้ว'; document.getElementById('atTotal').textContent=total;document.getElementById('atChecked').textContent=touched;document.getElementById('atPending').textContent=Math.max(0,total-touched);
+  renderAuditCompactProgress_(touched,total);
   checkSubmitEnabled();
 }
 function checkSubmitEnabled(){
@@ -1572,8 +1590,8 @@ function saveDraftNow(isAuto){
   if(navigator.onLine===false){draftStatus_(localOk?'เก็บในเครื่องแล้ว · รออินเทอร์เน็ต':'ออฟไลน์และยังบันทึกไม่ได้','warn');return;}
   var json=JSON.stringify(buildDraftStateObject());
   if(json===draftLastCloudJson){if(!isAuto)draftStatus_('บันทึกความคืบหน้าไว้แล้ว','ok');return;}
-  draftSyncBusy=true;draftSyncQueued=false;btn.disabled=true;btn.textContent='กำลังบันทึก…';draftStatus_('กำลังบันทึกขึ้นระบบ…','none');
-  function finish(){draftSyncBusy=false;btn.disabled=false;btn.textContent='บันทึกและพัก';if(auditSubmitBusy)return;if(draftSyncQueued){draftSyncQueued=false;clearTimeout(draftAutoSaveTimer);draftAutoSaveTimer=setTimeout(function(){saveDraftNow(true);},300);}}
+  draftSyncBusy=true;draftSyncQueued=false;btn.disabled=true;document.getElementById('auditSaveLabel').textContent='กำลังบันทึก';draftStatus_('กำลังบันทึกขึ้นระบบ…','none');
+  function finish(){draftSyncBusy=false;btn.disabled=false;document.getElementById('auditSaveLabel').textContent='บันทึกพัก';if(auditSubmitBusy)return;if(draftSyncQueued){draftSyncQueued=false;clearTimeout(draftAutoSaveTimer);draftAutoSaveTimer=setTimeout(function(){saveDraftNow(true);},300);}}
   function failed(err){draftStatus_((localOk?'บันทึกในเครื่องแล้ว แต่ซิงก์ไม่สำเร็จ':'บันทึกไม่สำเร็จ')+' · '+String(err&&err.message||err||'ลองใหม่'), 'warn');clearTimeout(draftRetryTimer);draftRetryTimer=setTimeout(function(){saveDraftNow(true);},12000);finish();}
   google.script.run.withSuccessHandler(function(res){if(res&&res.success===false){failed(res.message||'ระบบไม่ยืนยันการบันทึก');return;}draftLastCloudJson=json;if(JSON.stringify(buildDraftStateObject())===json)draftStatus_('บันทึกขึ้นระบบแล้ว'+(res&&res.savedAt?' · '+res.savedAt:''),'ok');else draftSyncQueued=true;finish();}).withFailureHandler(failed).saveDraft(name,json);
 }
@@ -4301,6 +4319,49 @@ body.admin-mode .at-nav{display:none!important}
  #modalReviewDetail #reviewJumpApprove{max-width:none!important}
 }
 @media(max-width:350px){#viewBackend .admin-side .be-tab{font-size:11px!important}#viewBackend .admin-queue-counts{gap:7px 10px;font-size:11px}#viewBackend .admin-queue-counts b{font-size:21px}#viewBackend .admin-queue-card{gap:7px!important}#modalReviewDetail .review-item-qty>div{padding:8px 6px}}
+</style>
+
+<style id="audit-progress-calibration-v10">
+/* A single compact instrument-style strip within the existing operator card. */
+#viewEmployee .workspace-top{gap:10px!important}
+#viewEmployee .workspace-top .at-hero{grid-row:auto}
+#viewEmployee .at-operator.at-operator-compact{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:center;gap:8px!important;padding:11px 12px!important;border-radius:17px!important;border:1px solid #dce4d8!important;background:#fffefa!important;box-shadow:none!important}
+#viewEmployee .at-operator-compact>label{grid-column:1/-1}
+#viewEmployee .audit-compact-strip{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:60px;padding:6px 0 0;border-top:1px solid #e4e9df}
+#viewEmployee .audit-gauge{width:54px;height:54px;display:grid;place-items:center;background:#edf2e9;border-radius:15px;flex:none;position:relative}
+#viewEmployee .audit-gauge svg{width:48px;height:48px;overflow:visible}
+#viewEmployee .audit-gauge-track{stroke:#d3dfd1;stroke-width:4.4;stroke-linecap:round}
+#viewEmployee .audit-gauge-fill{stroke:#53795b;stroke-width:4.4;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.22,1,.36,1)}
+#viewEmployee .audit-gauge-tick{stroke:#a4b7a0;stroke-width:1.15;stroke-linecap:round}
+#viewEmployee .audit-gauge-check{opacity:0;stroke:#4c7756;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+#viewEmployee .audit-gauge text{font-size:12px;font-weight:700;fill:#52705a;font-variant-numeric:tabular-nums;font-family:inherit;transition:opacity .2s}
+#viewEmployee .audit-gauge.is-complete .audit-gauge-check{opacity:1}
+#viewEmployee .audit-gauge.is-complete text{opacity:0}
+#viewEmployee .audit-gauge-tick-in{animation:auditCompactGauge .45s ease-out}
+@keyframes auditCompactGauge{0%{box-shadow:0 0 0 0 #719c7960}100%{box-shadow:0 0 0 6px #719c7900}}
+#viewEmployee .audit-compact-copy{min-width:0;display:grid;gap:3px}
+#viewEmployee .audit-compact-numbers{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-variant-numeric:tabular-nums;color:#345a41;line-height:1}
+#viewEmployee #atChecked{font-size:31px!important;font-weight:750;letter-spacing:-1px;display:inline-block;transform-origin:center}
+#viewEmployee .audit-compact-total{font-size:17px;color:#85947f;font-weight:550;letter-spacing:-.25px}
+#viewEmployee .audit-compact-total b{font-weight:600}
+#viewEmployee .audit-compact-caption{display:flex;flex-wrap:wrap;align-items:center;gap:3px;color:#637768;font-size:11px;line-height:1.3}
+#viewEmployee .audit-compact-dot{width:3px;height:3px;border-radius:50%;background:#9aab95}
+#viewEmployee .audit-number-tick{animation:auditCompactNumber .32s cubic-bezier(.2,.8,.25,1.25)}
+@keyframes auditCompactNumber{0%{transform:translateY(3px) scale(.94);opacity:.5}70%{transform:translateY(-1px) scale(1.045);opacity:1}100%{transform:none;opacity:1}}
+#viewEmployee #btnSaveDraft.audit-compact-save{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:69px;min-height:51px;padding:7px 9px!important;background:#eaf0e6!important;border:1px solid #dce6d8!important;border-radius:12px!important;color:#4d7054!important;font-size:10.5px!important;font-weight:650;line-height:1.2;box-shadow:none!important;white-space:nowrap}
+#viewEmployee #btnSaveDraft.audit-compact-save svg{width:20px;height:20px;flex:none}
+#viewEmployee #btnSaveDraft.audit-compact-save:active{background:#dfeadf!important}
+#viewEmployee #btnSaveDraft.audit-compact-save:disabled{opacity:.72!important;cursor:wait}
+#viewEmployee .audit-compact-feedback{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;min-width:0}
+#viewEmployee .audit-compact-feedback:has(#draftStatusText:empty):has(#auditRoundDate:empty){display:none}
+#viewEmployee .audit-compact-feedback #draftStatusText{width:auto!important;flex:1 1 auto;min-width:0;margin:0!important;font-size:11px!important;line-height:1.45;overflow-wrap:anywhere;display:flex;align-items:baseline;gap:5px}
+#viewEmployee .audit-compact-feedback #draftStatusText:empty,#viewEmployee .audit-compact-feedback #auditRoundDate:empty{display:none!important}
+#viewEmployee .audit-compact-feedback #draftStatusText::before{content:"";display:inline-block;width:6px;height:6px;flex:0 0 6px;margin-top:5px;border-radius:50%;background:#9aa996}
+#viewEmployee .audit-compact-feedback #draftStatusText[data-tone="ok"]::before{background:#6e9871}
+#viewEmployee .audit-compact-feedback #draftStatusText[data-tone="warn"]::before{background:#c39657}
+#viewEmployee .audit-compact-feedback #auditRoundDate{font-size:10px!important;margin:0!important;color:#728272;white-space:nowrap}
+@media(max-width:350px){#viewEmployee .audit-compact-strip{grid-template-columns:48px minmax(0,1fr) auto;gap:7px}#viewEmployee .audit-gauge{width:48px;height:48px}#viewEmployee .audit-gauge svg{width:44px;height:44px}#viewEmployee #atChecked{font-size:28px!important}#viewEmployee #btnSaveDraft.audit-compact-save{min-width:62px;padding:6px!important}#viewEmployee .audit-compact-caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#viewEmployee .audit-gauge-fill,#viewEmployee .audit-gauge-check,#viewEmployee .audit-gauge text{transition:none!important}#viewEmployee .audit-number-tick,#viewEmployee .audit-gauge-tick-in{animation:none!important}}
 </style>
 </body>
 </html>
