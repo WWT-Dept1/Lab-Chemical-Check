@@ -562,18 +562,13 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
 <g clip-path="url(#atOrbClip)"><g class="at-orbital-laser"><rect x="52" y="110" width="136" height="20" fill="url(#atOrbBeam)" opacity=".12"/><path d="M52 120h136" stroke="url(#atOrbBeam)" stroke-width="3" filter="url(#atOrbGlow)"/><path d="M62 120h116" stroke="url(#atOrbBeam)" stroke-width="1.1"/></g></g>
 <g class="at-orbital-ticks" stroke="#ead9af" stroke-opacity=".45" stroke-width="1.2"><path d="M120 11v7m0 204v7M11 120h7m204 0h7M43 43l5 5m144 144l5 5M43 197l5-5M192 48l5-5"/></g>
 </svg></div></section>
-<div class="at-operator"><label>ชื่อผู้ตรวจนับ<input class="input" id="employeeName" placeholder="ชื่อ–นามสกุล"/></label><div class="at-progress"><div class="progress-num" id="progressNum">0/0</div><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div id="draftStatusText" class="draft-status"></div></div><button class="btn-save-draft" id="btnSaveDraft">บันทึกความคืบหน้า</button></div>
+<div class="at-operator"><label>ชื่อผู้ตรวจนับ<input class="input" id="employeeName" placeholder="ชื่อ–นามสกุล"/></label><div class="at-progress"><div class="progress-num" id="progressNum">0/0</div><div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div id="draftStatusText" class="draft-status" role="status"></div><div id="auditRoundDate" class="audit-round-date"></div></div><button class="btn-save-draft" id="btnSaveDraft">บันทึกและพัก</button></div>
 <section class="at-metrics"><div><small>รายการสารเคมี</small><strong id="atTotal">—</strong></div><div><small>ยืนยันแล้ว</small><strong id="atChecked">—</strong></div><div><small>รอตรวจนับ</small><strong id="atPending">—</strong></div></section>
 </div><section class="at-collection"><div class="at-section"><div><small></small><h2>สารเคมีในทะเบียน</h2></div><div><button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:-320,behavior:'smooth'})" aria-label="เลื่อนซ้าย">‹</button> <button class="at-arrow" onclick="document.getElementById('atRail').scrollBy({left:320,behavior:'smooth'})" aria-label="เลื่อนขวา">›</button></div></div><div id="atRail" class="at-rail"></div></section>
-<section class="fg-registry" aria-label="ทะเบียนสารเคมี"><div class="fg-top"><div><div class="fg-kicker">CHEMICAL INVENTORY</div><h2>ทะเบียนสารเคมี</h2></div><div class="fg-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="atSearch" class="input at-search" placeholder="ค้นหาชื่อหรือรหัสสารเคมี" aria-label="ค้นหาชื่อหรือรหัสสารเคมี"/></div></div><div class="cat-tabs" id="catTabs"></div><div class="fg-bottom"><i></i><span id="fgStatus">แสดงทุกพื้นที่จัดเก็บ</span><span class="fg-line"></span><span class="fg-view">STORAGE VIEW</span></div></section><div id="atelierLoad" role="status" class="at-load">กำลังดึงข้อมูลจาก Google Sheets…</div><div id="itemsContainer"></div></div><div class="sign-bar">
-  <div class="sign-bar-inner">
-    <div class="sign-status card" id="btnOpenSign">
-      <div class="seal" id="employeeSeal">✎</div>
-      <div class="sign-status-text"><b id="signStatusMain">เซ็นชื่อผู้ตรวจนับ</b>แตะเพื่อลงลายเซ็น</div>
-    </div>
-    <button class="btn-submit" id="btnSubmit" disabled>ส่งใบตรวจนับ</button>
-  </div>
-</div>
+<section class="fg-registry" aria-label="ทะเบียนสารเคมี"><div class="fg-top"><div><div class="fg-kicker">CHEMICAL INVENTORY</div><h2>ทะเบียนสารเคมี</h2></div><div class="fg-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="atSearch" class="input at-search" placeholder="ค้นหาชื่อหรือรหัสสารเคมี" aria-label="ค้นหาชื่อหรือรหัสสารเคมี"/></div></div><div class="cat-tabs" id="catTabs"></div><div class="fg-bottom"><i></i><span id="fgStatus">แสดงทุกพื้นที่จัดเก็บ</span><span class="fg-line"></span><span class="fg-view">STORAGE VIEW</span></div></section><div id="atelierLoad" role="status" class="at-load">กำลังดึงข้อมูลจาก Google Sheets…</div><div id="itemsContainer"></div></div><div class="sign-bar audit-dock"><div class="sign-bar-inner audit-dock-inner">
+  <div class="audit-dock-status"><div class="audit-dock-count"><b id="auditDockCount">—</b><small> รายการพร้อมส่ง</small></div><div id="auditDockStatus" aria-live="polite">กำลังโหลดทะเบียน</div></div>
+  <button class="btn-submit audit-dock-cta" id="btnSubmit" disabled><span id="auditDockLabel">ตรวจสอบก่อนส่ง</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+</div></div>
 </div>
 
 <div id="atReport" class="wrap hidden"><div class="at-section"><h2 id="atReportTitle"></h2><button class="btn-ghost" id="atReportBack">กลับหน้าตรวจนับ</button></div><div id="atReportBody"></div><button id="btnGoBeautifulStock" class="btn-ghost">ดูประวัติการเปิดใช้สารเคมี</button></div>
@@ -616,12 +611,25 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
   </div>
 </div>
 
+<!-- ตรวจสอบรายการก่อนส่ง -->
+<div class="modal-overlay" id="modalAuditReview">
+  <div class="modal-box audit-review-shell" role="dialog" aria-modal="true" aria-labelledby="auditReviewTitle">
+    <header class="audit-review-head"><div class="audit-review-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="5" width="14" height="16" rx="3"/><path d="M9 5V3h6v2M9 13l2 2 4-4"/></svg></div><button id="auditReviewClose" class="audit-icon-back" type="button" aria-label="กลับหน้าตรวจนับ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m11 5-7 7 7 7M4 12h16"/></svg></button><h2 id="auditReviewTitle">ตรวจทานก่อนส่ง</h2><p id="auditReviewSubtitle"></p></header>
+    <div class="audit-review-body">
+      <div class="audit-review-stats" id="auditReviewStats"></div>
+      <div id="auditReviewIssues" class="audit-review-issues"></div>
+      <div id="auditReviewSign" hidden><button type="button" class="audit-sign-btn" id="btnOpenSign"><span class="seal" id="employeeSeal">✎</span><span><b id="signStatusMain">ลงลายเซ็นผู้ตรวจนับ</b><small>รับรองข้อมูลที่ตรวจนับ</small></span><span aria-hidden="true">›</span></button></div>
+      <div id="auditReviewMessage" class="audit-review-message" role="status" hidden></div>
+    </div>
+    <footer class="audit-review-footer"><button type="button" class="audit-confirm" id="auditReviewSend">ส่งใบตรวจนับ</button></footer>
+  </div>
+</div>
 <!-- ===== Modal: สำเร็จ ===== -->
 <div class="modal-overlay" id="modalSuccess">
   <div class="modal-box" style="text-align:center;">
     <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
     <div class="modal-title">ส่งใบตรวจนับเรียบร้อย</div>
-    <div class="modal-sub">สถานะ: รอผู้ตรวจสอบอนุมัติ</div>
+    <div class="modal-sub">สถานะ: รอผู้ตรวจสอบอนุมัติ</div><div class="audit-receipt" id="auditReceipt"></div>
     <button class="btn-primary btn-block" id="btnSuccessClose">เสร็จสิ้น</button>
   </div>
 </div>
@@ -632,11 +640,11 @@ html,body{max-width:100%;overflow-x:clip;font-size:15px}body{padding-bottom:calc
     <div class="success-icon" style="background:var(--primary-lt);color:var(--primary-dk);">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 106 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
     </div>
-    <div class="modal-title">พบข้อมูลที่บันทึกไว้ก่อนหน้า</div>
+    <div class="modal-title">มีการตรวจนับที่ยังไม่เสร็จ</div><div id="auditRestoreProgress" class="audit-restore-progress"></div>
     <div class="modal-sub" id="restoreDraftSub">-</div>
     <div style="display:flex;gap:8px;margin-top:6px;">
-      <button class="btn-ghost" id="btnRestoreDraftNo">เริ่มนับใหม่</button>
-      <button class="btn-primary" id="btnRestoreDraftYes">โหลดข้อมูลเดิม</button>
+      <button class="btn-ghost" id="btnRestoreDraftNo">เริ่มรอบใหม่</button>
+      <button class="btn-primary" id="btnRestoreDraftYes">ตรวจนับต่อ</button>
     </div>
   </div>
 </div>
@@ -1030,6 +1038,46 @@ function composeRemark(st){
   return st.remark ? (r+' — '+st.remark) : r;
 }
 
+function auditCodes_(v){return Array.isArray(v)?v.map(function(x){return String(x).trim();}).filter(function(x){return x&&x!=='-';}):[];}
+function auditIssues_(it,st){
+  if(!st||!st.checked) return ['ยังไม่ยืนยันจำนวนที่ตรวจนับ'];
+  var issues=[], n=Number(st.actualQty), expected=Number(it.qty), codes=auditCodes_(it.productCodes), scanned=auditCodes_(st.scannedCodes), gone=auditCodes_(st.goneCodes), opened=auditCodes_(st.openBottles);
+  if(st.masterChanged)issues.push('ทะเบียนรายการนี้เปลี่ยนหลังบันทึกร่าง กรุณาตรวจสอบและเริ่มนับเฉพาะรายการนี้ใหม่');
+  if(st.actualQty===null||st.actualQty===''||!Number.isFinite(n)||n<0) issues.push('กรอกจำนวนที่นับได้ให้ถูกต้อง');
+  if(n!==expected){
+    if(!String(st.reason||'').trim())issues.push('ระบุสาเหตุที่ยอดไม่ตรง');
+    if(st.reason==='อื่นๆ'&&!String(st.reasonOther||'').trim())issues.push('พิมพ์รายละเอียดของสาเหตุ');
+  }
+  if(codes.length&&it.requireQr!==false){
+    if(scanned.length!==n||new Set(scanned).size!==scanned.length)issues.push('จำนวนที่นับและรหัสขวดไม่ตรงกัน');
+    if(scanned.some(function(c){return codes.indexOf(c)<0||auditCodeMatches(c).length!==1;}))issues.push('มีรหัสตรวจนับที่ทะเบียนเปลี่ยนหรือซ้ำ กรุณาตรวจรายการนี้อีกครั้ง');
+    if(opened.some(function(c){return scanned.indexOf(c)<0;}))issues.push('สถานะเปิดใช้ต้องเป็นขวดที่นับได้จริง');
+    var short=Math.max(0,expected-n), candidates=Array.from(new Set(codes)).filter(function(c){return scanned.indexOf(c)<0;});
+    var required=Math.min(short,candidates.length);
+    if(gone.length!==required||new Set(gone).size!==gone.length||gone.some(function(c){return candidates.indexOf(c)<0;}))issues.push(required?'เลือกรหัสขวดที่ขาดให้ครบ '+required+' รหัส':'ลบรหัสขวดที่ขาดซึ่งไม่ตรงกับยอดจริง');
+    if(short>candidates.length&&required===gone.length&&!(st.reason==='อื่นๆ'&&String(st.reasonOther||'').trim()))issues.push('ทะเบียนมีรหัสไม่ครบ: เลือกเหตุผลอื่นๆ และอธิบายยอดที่ไม่มีรหัสให้ผู้ตรวจสอบ');
+  }
+  if(opened.length&&!String(st.remainingApprox||'').trim())issues.push('ระบุปริมาณคงเหลือของขวดที่เปิดใช้');
+  return issues;
+}
+function auditReadiness_(){
+  var entries=STATE.items.map(function(it,idx){return {idx:idx,it:it,st:STATE.itemState[idx],issues:auditIssues_(it,STATE.itemState[idx])};});
+  return {entries:entries,done:entries.filter(function(e){return e.st&&e.st.checked;}).length,ready:entries.filter(function(e){return !e.issues.length;}).length,diff:entries.filter(function(e){return e.st&&e.st.checked&&Number(e.st.actualQty)!==Number(e.it.qty);}).length,problems:entries.filter(function(e){return e.issues.length;})};
+}
+function auditGoItem_(idx){
+  STATE.activeCat='ทั้งหมด';document.getElementById('atSearch').value='';renderCatTabs();
+  if(STATE.itemState[idx])STATE.itemState[idx].atExpanded=true;
+  renderItems();document.getElementById('modalAuditReview').classList.remove('open');
+  requestAnimationFrame(function(){var card=document.getElementById('chem'+idx);if(card){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('audit-focus');setTimeout(function(){card.classList.remove('audit-focus');},1500);}});
+}
+function auditUpdateVisible_(){
+  document.querySelectorAll('[data-audit-issue]').forEach(function(el){
+    var idx=Number(el.dataset.auditIssue),st=STATE.itemState[idx];if(!st)return;
+    var list=auditIssues_(STATE.items[idx],st);
+    el.hidden=!st.checked||!list.length;el.querySelector('span').textContent=list.length?list[0]:'';
+    var card=el.closest('.item-card');if(card)card.classList.toggle('audit-needs-fix',!!st.checked&&!!list.length);
+  });
+}
 function renderItems(){
   var container = document.getElementById('itemsContainer');
   container.innerHTML='';
@@ -1101,14 +1149,12 @@ function renderItems(){
       }
     }
 
-    if(st.checked && hasQr && STATE.items.some(function(other,j){
-      return !STATE.itemState[j].checked && (STATE.activeCat==='ทั้งหมด'||categoryOf(other.code)===STATE.activeCat) && atMatches(other);
-    })){
-      var nextButton=document.createElement('button');
-      nextButton.type='button';nextButton.className='ev-next-item';
-      nextButton.innerHTML='รายการถัดไป <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
-      nextButton.onclick=function(){evNextCard(idx);};
-      card.appendChild(nextButton);
+    if(st.checked){
+      var issueBox=document.createElement('div');issueBox.className='audit-item-issue';issueBox.dataset.auditIssue=idx;
+      var currentIssues=auditIssues_(it,st);issueBox.hidden=!currentIssues.length;issueBox.innerHTML='<span></span>';issueBox.querySelector('span').textContent=currentIssues[0]||'';card.appendChild(issueBox);
+      var nextButton=document.createElement('button');nextButton.type='button';nextButton.className='ev-next-item';
+      nextButton.innerHTML=(STATE.items.some(function(other,j){return !STATE.itemState[j]||!STATE.itemState[j].checked;})?'รายการถัดไป':'ตรวจทานก่อนส่ง')+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+      nextButton.onclick=function(){evNextCard(idx);};card.appendChild(nextButton);
     }
     if(hasQr){
       var qrGate=document.createElement('div');
@@ -1173,7 +1219,7 @@ function renderItems(){
         var need = Number(it.qty) - Number(st.actualQty);
         var goneLbl = (st.reason && st.reason!=='อื่นๆ' && st.reason!=='รับเข้าใหม่') ? st.reason : 'หมด/หาย';
         var gl=document.createElement('div'); gl.className='chips-label';
-        gl.textContent='แตะเลือกรหัสขวดที่'+goneLbl+' (เลือกแล้ว '+st.goneCodes.length+' / ต้องเป็น '+need+')';
+        var avail=auditCodes_(it.productCodes).filter(function(c){return auditCodes_(st.scannedCodes).indexOf(c)<0;}); var required=Math.min(need,new Set(avail).size); gl.textContent='เลือกรหัสขวดที่'+goneLbl+' ('+st.goneCodes.length+' / '+required+')'+(required<need?' · รหัสในทะเบียนไม่ครบ ให้ระบุเหตุผลอื่นๆ':'');
         card.appendChild(gl);
         var gr=document.createElement('div'); gr.className='chips-row';
         it.productCodes.forEach(function(pc){
@@ -1184,7 +1230,7 @@ function renderItems(){
             '<span class="chip-code">'+esc(pc)+'</span>'+(isGone?'<span class="chip-tag">'+esc(goneLbl)+'</span>':'');
           ch.onclick=function(){
             var i=st.goneCodes.indexOf(pc);
-            if(i>-1) st.goneCodes.splice(i,1); else st.goneCodes.push(pc);
+            if(i>-1) st.goneCodes.splice(i,1); else if(st.goneCodes.length<required) st.goneCodes.push(pc); else {alert('เลือกครบตามยอดที่ขาดแล้ว หากต้องการเปลี่ยนให้แตะยกเลิกรหัสเดิมก่อน');return;}
             saveLocalDraft_(); renderItems();
           };
           gr.appendChild(ch);
@@ -1287,9 +1333,10 @@ function renderItems(){
       '<button class="btn-mini btn-send-codereq" data-idx="'+idx+'">ส่งคำขอแก้ไข</button>';
     card.appendChild(codeReqBox);
 
+    if(st.checked||st.scannedCodes.length){var reset=document.createElement('button');reset.type='button';reset.className='link-text titan-tool audit-reset-item';reset.textContent='เริ่มนับรายการนี้ใหม่';reset.onclick=function(){if(!confirm('เริ่มนับเฉพาะ '+it.name+' ใหม่ใช่หรือไม่? รายการอื่นจะไม่ถูกลบ'))return;STATE.itemState[idx]={actualQty:null,openBottles:[],goneCodes:[],remark:it.note||'',remainingApprox:'',reason:'',reasonOther:'',checked:false,checkedAt:'',qrVerified:false,qrCode:'',scannedCodes:[],atExpanded:true};renderItems();updateProgress();scheduleAutoSaveDraft();};card.appendChild(reset);}
     var detail=document.createElement('details');detail.className='at-details';detail.open=!!st.atExpanded||!!st.manualOpen||!!(mismatch&&st.checked)||!hasQr||!!st.checked;
     var summary=document.createElement('summary');summary.textContent='รายละเอียดและเครื่องมือเพิ่มเติม';detail.appendChild(summary);
-    Array.from(card.children).slice(3).forEach(function(el){if(el.classList.contains('qr-gate')||el.classList.contains('qr-verified-strip')||el.classList.contains('open-choice-title')||el.classList.contains('open-choice-grid')||el.classList.contains('ev-next-item'))return;detail.appendChild(el);});
+    Array.from(card.children).slice(3).forEach(function(el){if(el.classList.contains('qr-gate')||el.classList.contains('qr-verified-strip')||el.classList.contains('open-choice-title')||el.classList.contains('open-choice-grid')||el.classList.contains('ev-next-item')||el.classList.contains('audit-item-issue'))return;detail.appendChild(el);});
     var toolButtons=Array.from(detail.children).filter(function(el){return el.classList.contains('titan-tool');});
     if(toolButtons.length){var dock=document.createElement('div');dock.className='titan-tool-dock';detail.insertBefore(dock,toolButtons[0]);toolButtons.forEach(function(btn){dock.appendChild(btn);});}
     detail.addEventListener('toggle',function(){st.atExpanded=detail.open;});card.appendChild(detail);container.appendChild(card);
@@ -1307,7 +1354,7 @@ function renderItems(){
     };
   });
   container.querySelectorAll('.man-all').forEach(function(a){
-    a.onclick=function(){ var i=this.dataset.idx; STATE.itemState[i].scannedCodes = STATE.items[i].productCodes.slice(); saveLocalDraft_(); renderItems(); };
+    a.onclick=function(){ if(!confirm('ยืนยันว่าเห็นขวดจริงทุกรหัสในรายการนี้แล้วใช่หรือไม่?'))return; var i=this.dataset.idx; STATE.itemState[i].scannedCodes = Array.from(new Set(auditCodes_(STATE.items[i].productCodes))); STATE.itemState[i].goneCodes=[]; saveLocalDraft_(); renderItems(); };
   });
   container.querySelectorAll('.btn-manual-confirm').forEach(function(btn){
     btn.onclick=function(){
@@ -1315,10 +1362,10 @@ function renderItems(){
       var q=document.getElementById('manualQty_'+i).value;
       var coded = it.requireQr!==false && it.productCodes && it.productCodes.length && it.productCodes[0]!=='-';
       if(coded){ q = st.scannedCodes.length; if(q===0 && !confirm('ยังไม่ได้เลือกรหัสที่มีอยู่เลย = ไม่เหลือสารเคมีรายการนี้ ใช่หรือไม่?')) return; }
-      if(q===''||isNaN(Number(q))||Number(q)<0){ alert('กรุณากรอกจำนวนที่นับได้'); return; }
+      if(q===''||!Number.isFinite(Number(q))||Number(q)<0){ alert('กรุณากรอกจำนวนที่นับได้'); return; }
       var needQr = it.requireQr!==false && it.productCodes && it.productCodes.length && it.productCodes[0]!=='-';
       if(needQr && !String(st.remark||'').trim()){ alert('สแกนไม่ได้ กรุณาระบุหมายเหตุ เช่น ป้ายขาด/สแกนไม่ติด'); return; }
-      st.actualQty=Number(q); st.checked=true; st.checkedAt=new Date().toISOString();
+      st.actualQty=Number(q); st.checked=true; st.checkedAt=new Date().toISOString(); st.manualVerified=true;
       saveLocalDraft_(); renderItems(); updateProgress();
     };
   });
@@ -1402,138 +1449,126 @@ function updateProgress(){
   checkSubmitEnabled();
 }
 function checkSubmitEnabled(){
-  var nameOk = document.getElementById('employeeName').value.trim().length>0;
-  var total = STATE.items.length;
-  var allChecked = total>0 && Object.keys(STATE.itemState).every(function(k){ return STATE.itemState[k].checked===true; });
-  var btn = document.getElementById('btnSubmit');
-  btn.disabled = !(nameOk && STATE.employeeSignature && allChecked);
-  btn.title = allChecked ? '' : 'กรุณายืนยันการตรวจนับให้ครบทุกรายการก่อน';
+  var info=auditReadiness_(), total=STATE.items.length, btn=document.getElementById('btnSubmit');
+  btn.disabled=!total||!LOCAL_DRAFT_DECIDED||auditSubmitBusy;
+  document.getElementById('auditDockCount').textContent=total?info.ready+'/'+total:'—';
+  document.getElementById('auditDockLabel').textContent=total&&info.ready===total?'ตรวจทานและส่ง':'ตรวจสอบก่อนส่ง';
+  document.getElementById('auditDockStatus').textContent=total?(info.ready===total?'พร้อมตรวจทาน':info.done-info.ready>0?'ต้องแก้ไข '+(info.done-info.ready)+' รายการ':'รอตรวจนับ '+(total-info.done)+' รายการ'):'กำลังโหลดทะเบียน';
+  btn.title='ดูความพร้อมและแก้รายการก่อนส่ง';
+  auditUpdateVisible_();
 }
 document.getElementById('employeeName').addEventListener('input', checkSubmitEnabled);
 
 /* ============================================================
    Draft (บันทึกความคืบหน้า)
    ============================================================ */
-var draftAutoSaveTimer = null;
-var draftPromptedForName = '';
+var draftAutoSaveTimer=null, draftPromptedForName='', draftSyncBusy=false, draftSyncQueued=false, draftLookupBusy=false, draftLookupError=false, draftLastCloudJson='', draftRetryTimer=null;
+var auditSubmitBusy=false,auditSendUncertain=false,auditSignatureFingerprint='',auditRoundId='',auditStartedAt='',auditRoundOwner='',auditLocalSaved=false;
+var LOCAL_DRAFT_KEY='wwt28_checklist_draft_v1',LOCAL_DRAFT_READY=false,LOCAL_DRAFT_DECIDED=false;
+function draftProgress_(obj){var p={done:0,touched:0,bottles:0};Object.keys(obj||{}).forEach(function(k){if(k==='__auditRound')return;var x=obj[k];if(!x||typeof x!=='object')return;var count=Array.isArray(x.scannedCodes)?x.scannedCodes.length:0;p.bottles+=count;if(x.checked)p.done++;if(x.touched||x.checked||count||x.actualQty!==null&&x.actualQty!==undefined&&x.actualQty!==''||(x.goneCodes||[]).length||(x.openBottles||[]).length||x.reason)p.touched++;});return p;}
+function draftRoundId_(){return 'AUD-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
 function buildDraftStateObject(){
-  var obj = {};
-  STATE.items.forEach(function(it, idx){
-    var st = STATE.itemState[idx];
-    obj[itemKey(it)] = { actualQty: st.actualQty, openBottles: st.openBottles, goneCodes: st.goneCodes, remark: st.remark, remainingApprox: st.remainingApprox, reason: st.reason, reasonOther: st.reasonOther, checked: st.checked, checkedAt: st.checkedAt, qrVerified: st.qrVerified, qrCode: st.qrCode, scannedCodes: st.scannedCodes };
-  });
+  var obj={};
+  STATE.items.forEach(function(it,idx){var st=STATE.itemState[idx];if(!st)return;var changed=st.checked||st.qrVerified||(st.scannedCodes||[]).length||(st.openBottles||[]).length||(st.goneCodes||[]).length||st.actualQty!==null&&st.actualQty!==undefined&&st.actualQty!==''||st.reason||st.remainingApprox||String(st.remark||'')!==String(it.note||'');if(!changed)return;obj[itemKey(it)]={touched:true,masterChanged:!!st.masterChanged,expectedAtCount:it.qty,registeredAtCount:auditCodes_(it.productCodes).slice().sort().join('|'),actualQty:st.actualQty,openBottles:st.openBottles||[],goneCodes:st.goneCodes||[],remark:st.remark||'',remainingApprox:st.remainingApprox||'',reason:st.reason||'',reasonOther:st.reasonOther||'',checked:!!st.checked,checkedAt:st.checkedAt||'',qrVerified:!!st.qrVerified,qrCode:st.qrCode||'',scannedCodes:st.scannedCodes||[],manualVerified:!!st.manualVerified};});
+  if(auditRoundId)obj.__auditRound={id:auditRoundId,startedAt:auditStartedAt,owner:auditRoundOwner};
   return obj;
 }
+function auditDate_(v){var d=new Date(v);return isNaN(d.getTime())?'':d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});}
+function auditRoundUI_(){document.getElementById('auditRoundDate').textContent=auditStartedAt?'เริ่มรอบ '+auditDate_(auditStartedAt):'';}
+function draftEnsureRound_(obj){if(!auditRoundId&&draftProgress_(obj).touched){auditRoundId=draftRoundId_();auditStartedAt=new Date().toISOString();}if(auditRoundId&&!auditRoundOwner){var nm=document.getElementById('employeeName').value.trim();if(nm)auditRoundOwner=nm;}auditRoundUI_();}
 function applyDraftStateObject(obj){
-  STATE.items.forEach(function(it, idx){
-    var saved = obj[itemKey(it)];
-    if(saved){
-      STATE.itemState[idx] = {
-        actualQty: (saved.actualQty!==undefined && saved.actualQty!==null && saved.actualQty!=='') ? saved.actualQty : null,
-        openBottles: saved.openBottles || [], goneCodes: saved.goneCodes || [], remark: saved.remark || '', remainingApprox: saved.remainingApprox || '',
-        reason: saved.reason || '', reasonOther: saved.reasonOther || '', checked: !!saved.checked, checkedAt: saved.checkedAt || '',
-        qrVerified: !!saved.qrVerified, qrCode: saved.qrCode || '', scannedCodes: saved.scannedCodes || []
-      };
-    }
-  });
+  if(!obj||typeof obj!=='object')throw new Error('ข้อมูลร่างไม่ถูกต้อง');
+  var meta=obj.__auditRound||{};
+  auditRoundId=meta.id||draftRoundId_();auditStartedAt=meta.startedAt||new Date().toISOString();auditRoundOwner=meta.owner||document.getElementById('employeeName').value.trim();
+  STATE.items.forEach(function(it,idx){var saved=obj[itemKey(it)];if(!saved){STATE.itemState[idx]={actualQty:null,openBottles:[],goneCodes:[],remark:it.note||'',remainingApprox:'',reason:'',reasonOther:'',checked:false,checkedAt:'',qrVerified:false,qrCode:'',scannedCodes:[]};return;}STATE.itemState[idx]={actualQty:saved.actualQty!==undefined&&saved.actualQty!==null&&saved.actualQty!==''?saved.actualQty:null,openBottles:auditCodes_(saved.openBottles),goneCodes:auditCodes_(saved.goneCodes),remark:saved.remark||'',remainingApprox:saved.remainingApprox||'',reason:saved.reason||'',reasonOther:saved.reasonOther||'',checked:!!saved.checked,checkedAt:saved.checkedAt||'',qrVerified:!!saved.qrVerified,qrCode:saved.qrCode||'',scannedCodes:auditCodes_(saved.scannedCodes),manualVerified:!!saved.manualVerified,masterChanged:!!saved.masterChanged||saved.expectedAtCount!==undefined&&Number(saved.expectedAtCount)!==Number(it.qty)||saved.registeredAtCount!==undefined&&saved.registeredAtCount!==auditCodes_(it.productCodes).slice().sort().join('|')};});
+  auditRoundUI_();
 }
-var LOCAL_DRAFT_KEY = 'wwt28_checklist_draft_v1';
-var LOCAL_DRAFT_READY = false;
-var LOCAL_DRAFT_DECIDED = false;
+function draftStatus_(msg,tone){var el=document.getElementById('draftStatusText');el.textContent=msg;el.dataset.tone=tone||'none';}
+function readLocalDraft_(){try{var raw=localStorage.getItem(LOCAL_DRAFT_KEY);return raw?JSON.parse(raw):null;}catch(e){return null;}}
+function clearLocalDraft_(){try{localStorage.removeItem(LOCAL_DRAFT_KEY);}catch(e){}auditLocalSaved=false;}
 function saveLocalDraft_(){
-  if(!LOCAL_DRAFT_READY || !STATE.items.length) return;
-  try{
-    var nameEl = document.getElementById('employeeName');
-    localStorage.setItem(LOCAL_DRAFT_KEY, JSON.stringify({
-      name: nameEl ? nameEl.value.trim() : '',
-      savedAt: new Date().toISOString(),
-      state: buildDraftStateObject()
-    }));
-  }catch(e){}
+  if(!LOCAL_DRAFT_READY||!STATE.items.length||auditSubmitBusy)return false;
+  var state=buildDraftStateObject();draftEnsureRound_(state);state=buildDraftStateObject();
+  if(!auditRoundId&&!draftProgress_(state).touched){checkSubmitEnabled();return true;}
+  var name=document.getElementById('employeeName').value.trim();
+  if(auditRoundOwner&&name!==auditRoundOwner){document.getElementById('employeeName').value=auditRoundOwner;name=auditRoundOwner;}
+  try{localStorage.setItem(LOCAL_DRAFT_KEY,JSON.stringify({name:name,savedAt:new Date().toISOString(),sendUncertain:!!auditSendUncertain,state:state}));auditLocalSaved=true;}catch(e){auditLocalSaved=false;}
+  var json=JSON.stringify(state);
+  if(json!==draftLastCloudJson){
+    draftStatus_(auditLocalSaved?(name?'เก็บในเครื่องแล้ว · รอซิงก์':'เก็บในเครื่องแล้ว · ระบุชื่อเพื่อซิงก์'):'ยังบันทึกในเครื่องไม่ได้ · กรุณาเชื่อมต่อเพื่อบันทึก','warn');
+    if(name&&!draftLookupBusy&&!draftLookupError&&!auditSendUncertain){clearTimeout(draftAutoSaveTimer);draftAutoSaveTimer=setTimeout(function(){saveDraftNow(true);},1600);}
+  }
+  checkSubmitEnabled();return auditLocalSaved;
 }
-function clearLocalDraft_(){ try{ localStorage.removeItem(LOCAL_DRAFT_KEY); }catch(e){} }
-function readLocalDraft_(){
-  try{ var raw = localStorage.getItem(LOCAL_DRAFT_KEY); return raw ? JSON.parse(raw) : null; }catch(e){ return null; }
-}
-function countCheckedInObj_(obj){
-  var n = 0; for(var k in obj){ if(obj[k] && obj[k].checked) n++; } return n;
+function draftShowPrompt_(d,source){
+  var p=draftProgress_(d.state),modal=document.getElementById('modalRestoreDraft'),name=document.getElementById('employeeName');
+  document.getElementById('restoreDraftSub').textContent=(d.name?'ผู้ตรวจนับ '+d.name+' · ':'')+(source==='local'?'บันทึกในเครื่อง':'บันทึกจากระบบ')+(d.savedAt?' · '+(auditDate_(d.savedAt)||String(d.savedAt)):'');
+  document.getElementById('auditRestoreProgress').innerHTML='<b>'+p.done+' / '+STATE.items.length+'</b><small> รายการยืนยันแล้ว</small><div class="audit-restore-track"><i style="width:'+Math.min(100,STATE.items.length?100*p.done/STATE.items.length:0)+'%"></i></div><span>สแกนสะสม '+p.bottles+' รหัส · เริ่มตรวจแล้ว '+p.touched+' รายการ</span>';
+  modal.classList.add('open');
+  document.getElementById('btnRestoreDraftYes').onclick=function(){
+    if(source==='cloud'&&draftProgress_(buildDraftStateObject()).touched&&!confirm('ขณะนี้มีการตรวจนับในเครื่องด้วย ต้องการใช้ร่างที่บันทึกจากระบบแทนจริงหรือไม่?'))return;
+    try{
+      if(d.name)name.value=d.name;
+      auditSendUncertain=!!d.sendUncertain;
+      applyDraftStateObject(d.state);
+      if(!d.state.__auditRound&&d.savedAt&&!isNaN(new Date(d.savedAt).getTime()))auditStartedAt=new Date(d.savedAt).toISOString();auditRoundUI_();
+      auditRoundOwner=name.value.trim();draftPromptedForName=auditRoundOwner;
+      LOCAL_DRAFT_DECIDED=LOCAL_DRAFT_READY=true;draftLookupBusy=false;modal.classList.remove('open');
+      draftLastCloudJson=source==='cloud'?JSON.stringify(buildDraftStateObject()):'';
+      STATE.items.forEach(function(it,i){if(STATE.itemState[i]&&STATE.itemState[i].checked)STATE.itemState[i].atExpanded=false;});
+      renderItems();updateProgress();saveLocalDraft_();
+      if(source==='cloud')draftStatus_('โหลดร่างจากระบบแล้ว','ok');
+      var next=auditReadiness_().problems[0];if(next)auditGoItem_(next.idx);
+    }catch(err){alert('ไม่สามารถกู้คืนร่างได้: '+(err.message||err));}
+  };
+  document.getElementById('btnRestoreDraftNo').onclick=function(){
+    if(!confirm(source==='local'?'ไม่ใช้ร่างที่บันทึกไว้ในเครื่อง และเริ่มรอบใหม่ใช่หรือไม่?':'ไม่โหลดร่างจากระบบ ใช้ข้อมูลในเครื่องหรือเริ่มรอบใหม่ใช่หรือไม่?'))return;
+    if(source==='local'){clearLocalDraft_();auditRoundId='';auditStartedAt='';auditRoundOwner='';}
+    LOCAL_DRAFT_DECIDED=LOCAL_DRAFT_READY=true;draftLookupBusy=false;modal.classList.remove('open');updateProgress();saveLocalDraft_();
+  };
 }
 function offerLocalDraftRestore_(){
-  var d = readLocalDraft_();
-  var n = d && d.state ? countCheckedInObj_(d.state) : 0;
-  if(!d || !n){ LOCAL_DRAFT_READY = true; LOCAL_DRAFT_DECIDED = true; return; }
-  var dt = new Date(d.savedAt);
-  var whenTxt = isNaN(dt.getTime()) ? '' : dt.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' '+dt.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
-  document.getElementById('restoreDraftSub').textContent =
-    'พบการตรวจนับที่ค้างไว้ในเครื่องนี้ ('+n+' รายการ'+(d.name?' ของ "'+d.name+'"':'')+(whenTxt?' บันทึกเมื่อ '+whenTxt:'')+') ต้องการโหลดมาทำต่อหรือไม่?';
-  document.getElementById('modalRestoreDraft').classList.add('open');
-  document.getElementById('btnRestoreDraftYes').onclick = function(){
-    try{
-      applyDraftStateObject(d.state);
-      var nameEl = document.getElementById('employeeName');
-      if(d.name && !nameEl.value.trim()){ nameEl.value = d.name; draftPromptedForName = d.name; }
-      renderItems(); updateProgress();
-      document.getElementById('draftStatusText').textContent = 'โหลดความคืบหน้าที่ค้างไว้แล้ว ('+n+' รายการ)';
-    }catch(e){}
-    document.getElementById('modalRestoreDraft').classList.remove('open');
-    LOCAL_DRAFT_DECIDED = true; LOCAL_DRAFT_READY = true; saveLocalDraft_();
-  };
-  document.getElementById('btnRestoreDraftNo').onclick = function(){
-    clearLocalDraft_();
-    document.getElementById('modalRestoreDraft').classList.remove('open');
-    LOCAL_DRAFT_DECIDED = true; LOCAL_DRAFT_READY = true;
-  };
+  var d=readLocalDraft_();
+  if(!d||!d.state||!draftProgress_(d.state).touched){LOCAL_DRAFT_READY=LOCAL_DRAFT_DECIDED=true;return;}
+  draftShowPrompt_(d,'local');
 }
-function flushDraftOnLeave_(){
-  saveLocalDraft_();
-  var name = document.getElementById('employeeName').value.trim();
-  if(name && LOCAL_DRAFT_READY && STATE.items.length){ try{ saveDraftNow(true); }catch(e){} }
-}
-document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') flushDraftOnLeave_(); });
-window.addEventListener('pagehide', flushDraftOnLeave_);
-document.getElementById('employeeName').addEventListener('input', function(){ saveLocalDraft_(); });
-function scheduleAutoSaveDraft(){
-  saveLocalDraft_();
-  var name = document.getElementById('employeeName').value.trim();
-  if(!name) return;
-  if(draftAutoSaveTimer) clearTimeout(draftAutoSaveTimer);
-  draftAutoSaveTimer = setTimeout(function(){ saveDraftNow(true); }, 4000);
-}
+function scheduleAutoSaveDraft(){saveLocalDraft_();}
 function saveDraftNow(isAuto){
-  var name = document.getElementById('employeeName').value.trim();
-  if(!name){ if(!isAuto) alert('กรุณากรอกชื่อ-สกุลผู้ตรวจนับก่อนบันทึกความคืบหน้า'); return; }
-  var btn = document.getElementById('btnSaveDraft');
-  var statusEl = document.getElementById('draftStatusText');
-  if(!isAuto){ btn.disabled=true; btn.textContent='กำลังบันทึก...'; }
-  var json = JSON.stringify(buildDraftStateObject());
-  google.script.run.withSuccessHandler(function(res){
-    if(!isAuto){ btn.disabled=false; btn.textContent='💾 บันทึกความคืบหน้า'; }
-    statusEl.textContent = 'บันทึกความคืบหน้าล่าสุดเมื่อ '+res.savedAt;
-  }).withFailureHandler(function(err){ if(!isAuto){ btn.disabled=false; btn.textContent='💾 บันทึกความคืบหน้า'; onError(err); } }).saveDraft(name, json);
+  if(!LOCAL_DRAFT_READY||!LOCAL_DRAFT_DECIDED||!STATE.items.length||auditSubmitBusy)return;
+  if(auditSendUncertain){saveLocalDraft_();if(!isAuto)draftStatus_('เก็บร่างในเครื่องแล้ว · ตรวจสอบกับผู้ตรวจสอบก่อนส่งซ้ำ','warn');return;}
+  var name=document.getElementById('employeeName').value.trim(),btn=document.getElementById('btnSaveDraft'),localOk=saveLocalDraft_();
+  clearTimeout(draftAutoSaveTimer);
+  if(!name){if(!isAuto)draftStatus_(localOk?'บันทึกในเครื่องแล้ว · กรุณาระบุชื่อเพื่อบันทึกขึ้นระบบ':'กรุณาระบุชื่อผู้ตรวจนับ','warn');return;}
+  if(!auditRoundId&&!draftProgress_(buildDraftStateObject()).touched){if(!isAuto)draftStatus_('ยังไม่มีข้อมูลการตรวจนับให้บันทึก','none');return;}
+  if(draftLookupError){draftStatus_('ยังตรวจสอบร่างจากระบบไม่ได้ · ข้อมูลในเครื่องยังอยู่ กรุณาแตะชื่อผู้ตรวจแล้วออกจากช่องเพื่อลองเชื่อมต่อใหม่','warn');return;}if(draftLookupBusy){draftSyncQueued=true;return;}
+  if(draftSyncBusy){draftSyncQueued=true;return;}
+  if(navigator.onLine===false){draftStatus_(localOk?'เก็บในเครื่องแล้ว · รออินเทอร์เน็ต':'ออฟไลน์และยังบันทึกไม่ได้','warn');return;}
+  var json=JSON.stringify(buildDraftStateObject());
+  if(json===draftLastCloudJson){if(!isAuto)draftStatus_('บันทึกความคืบหน้าไว้แล้ว','ok');return;}
+  draftSyncBusy=true;draftSyncQueued=false;btn.disabled=true;btn.textContent='กำลังบันทึก…';draftStatus_('กำลังบันทึกขึ้นระบบ…','none');
+  function finish(){draftSyncBusy=false;btn.disabled=false;btn.textContent='บันทึกและพัก';if(auditSubmitBusy)return;if(draftSyncQueued){draftSyncQueued=false;clearTimeout(draftAutoSaveTimer);draftAutoSaveTimer=setTimeout(function(){saveDraftNow(true);},300);}}
+  function failed(err){draftStatus_((localOk?'บันทึกในเครื่องแล้ว แต่ซิงก์ไม่สำเร็จ':'บันทึกไม่สำเร็จ')+' · '+String(err&&err.message||err||'ลองใหม่'), 'warn');clearTimeout(draftRetryTimer);draftRetryTimer=setTimeout(function(){saveDraftNow(true);},12000);finish();}
+  google.script.run.withSuccessHandler(function(res){if(res&&res.success===false){failed(res.message||'ระบบไม่ยืนยันการบันทึก');return;}draftLastCloudJson=json;if(JSON.stringify(buildDraftStateObject())===json)draftStatus_('บันทึกขึ้นระบบแล้ว'+(res&&res.savedAt?' · '+res.savedAt:''),'ok');else draftSyncQueued=true;finish();}).withFailureHandler(failed).saveDraft(name,json);
 }
-document.getElementById('btnSaveDraft').onclick=function(){ saveDraftNow(false); };
-document.getElementById('employeeName').addEventListener('blur', function(){
-  var name = this.value.trim();
-  if(!name || name===draftPromptedForName) return;
-  if(!STATE.items.length || !LOCAL_DRAFT_DECIDED) return; 
-  draftPromptedForName = name;
+function flushDraftOnLeave_(){if(!auditSubmitBusy&&LOCAL_DRAFT_READY){saveLocalDraft_();if(!draftSyncBusy&&!draftLookupBusy)saveDraftNow(true);}}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flushDraftOnLeave_();});
+window.addEventListener('pagehide',flushDraftOnLeave_);
+window.addEventListener('online',function(){if(LOCAL_DRAFT_READY&&!auditSubmitBusy)saveDraftNow(true);});
+document.getElementById('btnSaveDraft').onclick=function(){if(draftLookupError){document.getElementById('employeeName').dispatchEvent(new Event('blur'));draftStatus_('กำลังตรวจสอบการเชื่อมต่อ…','none');return;}saveDraftNow(false);};
+document.getElementById('employeeName').addEventListener('blur',function(){
+  var name=this.value.trim();
+  if(auditRoundOwner&&name!==auditRoundOwner){this.value=auditRoundOwner;draftStatus_('รอบนี้เป็นของ '+auditRoundOwner+' เพื่อไม่ให้ข้อมูลสลับผู้ตรวจ','warn');return;}
+  if(!name||name===draftPromptedForName||!STATE.items.length||!LOCAL_DRAFT_DECIDED)return;
+  draftPromptedForName=name;draftLookupBusy=true;draftLookupError=false;
   google.script.run.withSuccessHandler(function(draft){
-    if(draft && draft.itemsStateJson){
-      document.getElementById('restoreDraftSub').textContent = 'ของ "'+name+'" บันทึกล่าสุดเมื่อ '+draft.updatedAt+' ต้องการโหลดข้อมูลเดิมมาทำต่อหรือไม่?';
-      document.getElementById('modalRestoreDraft').classList.add('open');
-      var yesBtn = document.getElementById('btnRestoreDraftYes');
-      var noBtn = document.getElementById('btnRestoreDraftNo');
-      yesBtn.onclick = function(){
-        try{
-          applyDraftStateObject(JSON.parse(draft.itemsStateJson));
-          renderItems(); updateProgress();
-          document.getElementById('draftStatusText').textContent='โหลดความคืบหน้าที่บันทึกไว้เมื่อ '+draft.updatedAt+' แล้ว';
-        }catch(e){}
-        document.getElementById('modalRestoreDraft').classList.remove('open');
-      };
-      noBtn.onclick = function(){ document.getElementById('modalRestoreDraft').classList.remove('open'); };
+    if(document.getElementById('employeeName').value.trim()!==name){draftLookupBusy=false;draftPromptedForName='';return;}
+    if(draft&&draft.itemsStateJson){
+      try{var obj=JSON.parse(draft.itemsStateJson);if(draftProgress_(obj).touched){draftShowPrompt_({name:name,savedAt:draft.updatedAt,state:obj},'cloud');return;}}catch(e){draftStatus_('อ่านร่างจากระบบไม่สำเร็จ · ข้อมูลในเครื่องยังอยู่','warn');}
     }
-  }).withFailureHandler(function(){}).getDraft(name);
+    draftLookupBusy=false;saveLocalDraft_();if(draftSyncQueued)saveDraftNow(true);
+  }).withFailureHandler(function(err){
+    draftLookupBusy=false;draftLookupError=true;draftPromptedForName='';saveLocalDraft_();draftStatus_('ตรวจร่างจากระบบไม่สำเร็จ · เก็บในเครื่องก่อน แตะชื่อผู้ตรวจแล้วออกจากช่องเพื่อลองใหม่','warn');
+  }).getDraft(name);
 });
 
 /* ============================================================
@@ -1571,19 +1606,20 @@ function makeSigPad(canvasId, hintId){
 }
 var employeeSigPad, reviewerSigPad;
 document.getElementById('btnOpenSign').onclick=function(){
+  document.getElementById('modalAuditReview').classList.remove('open');
   document.getElementById('modalSign').classList.add('open');
   if(!employeeSigPad){ employeeSigPad=makeSigPad('sigCanvasEmployee','sigHintEmployee'); } else employeeSigPad.resize();
 };
-document.getElementById('closeSign').onclick=function(){ document.getElementById('modalSign').classList.remove('open'); };
+document.getElementById('closeSign').onclick=function(){ document.getElementById('modalSign').classList.remove('open'); auditOpenReview_(); };
 document.getElementById('clearSigEmployee').onclick=function(){ employeeSigPad.clear(); };
 document.getElementById('saveSigEmployee').onclick=function(){
   if(employeeSigPad.isEmpty()){ alert('กรุณาวาดลายเซ็นก่อน'); return; }
-  STATE.employeeSignature = employeeSigPad.toDataURL();
+  STATE.employeeSignature = employeeSigPad.toDataURL(); auditSignatureFingerprint=auditFingerprint_();
   document.getElementById('employeeSeal').classList.add('signed');
   document.getElementById('employeeSeal').textContent='✓';
   document.getElementById('signStatusMain').textContent='เซ็นชื่อแล้ว';
   document.getElementById('modalSign').classList.remove('open');
-  checkSubmitEnabled();
+  checkSubmitEnabled(); auditOpenReview_();
 };
 
 /* ============================================================
@@ -1958,12 +1994,11 @@ function evFocusCard(idx){
   });
 }
 function evNextCard(idx){
-  var pending=STATE.items.map(function(it,i){return i;}).filter(function(i){
-    return !STATE.itemState[i].checked && document.getElementById('chem'+i);
-  });
-  var next=pending.find(function(i){return i>Number(idx);});
-  if(next===undefined)next=pending[0];
-  if(next!==undefined)evFocusCard(next);
+  var info=auditReadiness_(), current=info.entries[Number(idx)];
+  if(current&&current.issues.length){auditGoItem_(Number(idx));return;}
+  var pending=info.problems, next=pending.find(function(e){return e.idx>Number(idx);})||pending[0];
+  if(next){auditGoItem_(next.idx);return;}
+  auditOpenReview_();
 }
 function evReturnToCard(){
   var idx=qrScanTargetIdx;
@@ -2563,7 +2598,7 @@ document.getElementById('btnRscanSave').onclick = function(){
     renderRscanBatch();
     document.getElementById('rscanEmpName').value = '';
     
-    google.script.run.withSuccessHandler(function(items){ STATE.items = items; renderCatTabs(); renderItems(); }).withFailureHandler(function(){}).getMasterItems();
+    google.script.run.withSuccessHandler(function(items){ if(auditRoundId){draftStatus_('ทะเบียนมีการรับเข้าใหม่ · คงรอบตรวจนับที่เริ่มไว้ ตรวจสอบยอดก่อนอนุมัติ','warn');return;} STATE.items=items;STATE.itemState={};items.forEach(function(it,idx){STATE.itemState[idx]={actualQty:null,openBottles:[],goneCodes:[],remark:it.note||'',remainingApprox:'',reason:'',reasonOther:'',checked:false,checkedAt:'',qrVerified:false,qrCode:'',scannedCodes:[]};});renderCatTabs();renderItems();updateProgress(); }).withFailureHandler(function(){}).getMasterItems();
   }).withFailureHandler(function(err){
     btn.disabled = false; btn.textContent = '✓ บันทึกการรับเข้าทั้งหมด';
     onError(err);
@@ -2573,32 +2608,52 @@ document.getElementById('btnRscanSave').onclick = function(){
 /* ============================================================
    ส่งใบตรวจนับ
    ============================================================ */
-document.getElementById('btnSubmit').onclick=function(){
-  var uncheckedCount = Object.keys(STATE.itemState).filter(function(k){ return !STATE.itemState[k].checked; }).length;
-  if(uncheckedCount>0){ alert('กรุณายืนยันการตรวจนับให้ครบทุกรายการก่อนส่งใบตรวจนับ (ยังเหลืออีก '+uncheckedCount+' รายการ)'); return; }
-  var bad = null;
-  STATE.items.forEach(function(it, idx){
-    if(bad) return;
-    var st = STATE.itemState[idx];
-    if(!(it.productCodes && it.productCodes.length && it.productCodes[0]!=='-')) return;
-    var short = Number(it.qty) - Number(st.actualQty);
-    var needScan = it.requireQr!==false; /* รายการที่ไม่บังคับ QR ไม่มีรหัสให้สแกน/ติ๊ก จึงไม่เช็กจำนวน = รหัสที่สแกน */
-    if(needScan && st.scannedCodes.length !== Number(st.actualQty)){ bad = it.name+': จำนวนที่นับ ('+st.actualQty+') ไม่ตรงกับรหัสที่ยืนยันว่ามีอยู่ ('+st.scannedCodes.length+') กรุณาเลือก/สแกนรหัสให้ครบ'; }
-    else if(short>0 && st.goneCodes.length !== short){ bad = it.name+': ขาด '+short+' ขวด ต้องเลือกรหัสที่หมด/หายให้ครบ '+short+' รหัส (เลือกไว้ '+st.goneCodes.length+')'; }
-  });
-  if(bad){ alert(bad); return; }
-  var btn=this; btn.disabled=true; btn.textContent='กำลังส่ง...';
-  var items = STATE.items.map(function(it, idx){
-    var st = STATE.itemState[idx];
-    return { code: it.code, name: it.name, manufacturer: it.manufacturer, expectedQty: it.qty, actualQty: st.actualQty,
-      openBottles: st.openBottles, goneCodes: st.goneCodes || [], scannedCodes: st.scannedCodes || [], remark: composeRemark(st), remainingApprox: st.remainingApprox, unit: it.unit, checked: st.checked, checkedAt: st.checkedAt || '', qrCode: st.qrCode || '' };
-  });
-  google.script.run.withSuccessHandler(function(){
-    clearLocalDraft_(); LOCAL_DRAFT_READY = false;
+function auditFingerprint_(){return JSON.stringify({name:document.getElementById('employeeName').value.trim(),state:buildDraftStateObject()});}
+function auditReviewMessage_(msg){var el=document.getElementById('auditReviewMessage');el.hidden=!msg;el.textContent=msg||'';}
+function auditOpenReview_(){
+  if(!STATE.items.length)return;
+  var r=auditReadiness_(),total=STATE.items.length,name=document.getElementById('employeeName').value.trim(),sign=!!STATE.employeeSignature&&auditSignatureFingerprint===auditFingerprint_();
+  if(!sign&&STATE.employeeSignature){STATE.employeeSignature=null;document.getElementById('employeeSeal').textContent='✎';document.getElementById('signStatusMain').textContent='ลงลายเซ็นผู้ตรวจนับ';}
+  document.getElementById('auditReviewTitle').textContent=r.ready===total?'ตรวจนับครบแล้ว':'ตรวจสอบความพร้อม';
+  document.getElementById('auditReviewSubtitle').textContent=r.ready===total?'ตรวจทานข้อมูลและลงลายเซ็นก่อนส่งให้ผู้ตรวจสอบ':'รายการที่ยังไม่พร้อมสามารถแตะเพื่อไปแก้ไขได้ทันที';
+  document.getElementById('auditReviewStats').innerHTML='<div><b>'+r.done+'/'+total+'</b><small>นับแล้ว</small></div><div><b>'+r.ready+'</b><small>พร้อมส่ง</small></div><div><b>'+r.diff+'</b><small>ยอดไม่ตรง</small></div>';
+  var list=document.getElementById('auditReviewIssues');list.innerHTML='';
+  if(!name){var nameBtn=document.createElement('button');nameBtn.type='button';nameBtn.className='audit-issue-btn';nameBtn.innerHTML='<span><b>ระบุชื่อผู้ตรวจนับ</b><small>บันทึกและส่งผลในชื่อผู้รับผิดชอบ</small></span><i>›</i>';nameBtn.onclick=function(){document.getElementById('modalAuditReview').classList.remove('open');document.getElementById('employeeName').focus();};list.appendChild(nameBtn);}
+  r.problems.forEach(function(e){var btn=document.createElement('button');btn.type='button';btn.className='audit-issue-btn';btn.innerHTML='<span><b>'+esc(e.it.code)+' · '+esc(e.it.name)+'</b><small>'+e.issues.map(esc).join(' · ')+'</small></span><i>›</i>';btn.onclick=function(){auditGoItem_(e.idx);};list.appendChild(btn);});
+  if(!r.problems.length&&name){list.innerHTML='<div class="audit-clear-note">✓ ตรวจสอบความครบถ้วนเบื้องต้นผ่านแล้ว</div>';}
+  document.getElementById('auditReviewSign').hidden=!!r.problems.length||!name;
+  var submit=document.getElementById('auditReviewSend');
+  submit.disabled=auditSubmitBusy;
+  submit.textContent=!name?'ระบุชื่อผู้ตรวจนับ':r.problems.length?'ไปยังรายการที่ยังไม่พร้อม':sign?'ส่งใบตรวจนับ':'ลงลายเซ็นและส่ง';
+  if(auditSendUncertain)auditReviewMessage_('ครั้งก่อนระบบไม่ยืนยันผล โปรดตรวจรายการรออนุมัติกับผู้ตรวจสอบก่อนส่งซ้ำ ข้อมูลร่างยังอยู่ครบ');
+  else auditReviewMessage_('');
+  document.getElementById('modalAuditReview').classList.add('open');
+}
+function auditSubmitFinal_(){
+  if(auditSubmitBusy)return;
+  var r=auditReadiness_(),name=document.getElementById('employeeName').value.trim();
+  if(!STATE.items.length||r.problems.length||!name){auditOpenReview_();return;}
+  if(!STATE.employeeSignature||auditSignatureFingerprint!==auditFingerprint_()){document.getElementById('btnOpenSign').click();return;}
+  if(navigator.onLine===false){saveLocalDraft_();auditReviewMessage_('ยังออฟไลน์ ข้อมูลเก็บในเครื่องแล้ว เชื่อมต่ออินเทอร์เน็ตแล้วจึงส่งได้');return;}
+  if(draftLookupError){auditReviewMessage_('ยังตรวจสอบร่างจากระบบไม่ได้ กรุณากลับไปแตะชื่อผู้ตรวจแล้วออกจากช่องเพื่อตรวจการเชื่อมต่อ ก่อนส่งใบตรวจนับ');return;}if(draftLookupBusy||draftSyncBusy){auditReviewMessage_('กำลังตรวจสอบหรือบันทึกร่างกับระบบ กรุณารอสักครู่แล้วกดส่งอีกครั้ง');return;}
+  if(auditSendUncertain&&!confirm('ตรวจสอบกับผู้ตรวจสอบแล้วว่าไม่มีใบตรวจนับรอบนี้ใช่หรือไม่? ส่งซ้ำอาจเกิดใบซ้ำได้'))return;
+  saveLocalDraft_();clearTimeout(draftAutoSaveTimer);clearTimeout(draftRetryTimer);draftSyncQueued=false;auditSubmitBusy=true;
+  var btn=document.getElementById('auditReviewSend');btn.disabled=true;btn.textContent='กำลังส่ง…';document.getElementById('auditReviewClose').disabled=true;checkSubmitEnabled();auditReviewMessage_('กำลังบันทึกผลตรวจนับ กรุณาอย่าปิดหน้านี้');
+  var items=STATE.items.map(function(it,idx){var st=STATE.itemState[idx],remark=composeRemark(st),short=Math.max(0,Number(it.qty)-Number(st.actualQty)),known=auditCodes_(st.goneCodes).length;
+    if(it.requireQr!==false&&auditCodes_(it.productCodes).length&&short>known)remark+=(remark?' — ':'')+'ทะเบียนมีรหัสไม่ครบ '+(short-known)+' รหัส (แจ้งตรวจสอบ)';
+    if(st.manualVerified)remark+=(remark?' — ':'')+'ยืนยันด้วยมือ';
+    return {code:it.code,name:it.name,manufacturer:it.manufacturer,expectedQty:it.qty,actualQty:st.actualQty,openBottles:st.openBottles,goneCodes:st.goneCodes||[],scannedCodes:st.scannedCodes||[],remark:remark,remainingApprox:st.remainingApprox,unit:it.unit,checked:st.checked,checkedAt:st.checkedAt||'',qrCode:st.qrCode||''};});
+  function failed(err){auditSubmitBusy=false;auditSendUncertain=true;saveLocalDraft_();clearTimeout(draftAutoSaveTimer);document.getElementById('auditReviewClose').disabled=false;btn.disabled=false;btn.textContent='ลองส่งอีกครั้ง';checkSubmitEnabled();auditReviewMessage_('ยังไม่ได้รับการยืนยันจากระบบ: '+String(err&&err.message||err||'ไม่ทราบสาเหตุ')+' · ร่างการตรวจนับยังอยู่ กรุณาตรวจสอบว่าไม่ได้รับใบแล้วก่อนส่งซ้ำ');}
+  google.script.run.withSuccessHandler(function(res){
+    if(res&&res.success===false){failed(res.message||res.error||'บันทึกไม่สำเร็จ');return;}
+    clearLocalDraft_();LOCAL_DRAFT_READY=false;LOCAL_DRAFT_DECIDED=false;auditSendUncertain=false;
+    document.getElementById('modalAuditReview').classList.remove('open');document.getElementById('auditReceipt').textContent=res&&res.submissionId?'เลขที่ใบตรวจ '+res.submissionId+' · '+items.length+' รายการ':'ส่ง '+items.length+' รายการ';
     document.getElementById('modalSuccess').classList.add('open');
-  }).withFailureHandler(function(err){ onError(err); btn.disabled=false; btn.textContent='ส่งใบตรวจนับ'; })
-  .submitChecklist({ employeeName: document.getElementById('employeeName').value.trim(), signatureBase64: STATE.employeeSignature, items: items });
-};
+  }).withFailureHandler(failed).submitChecklist({employeeName:name,signatureBase64:STATE.employeeSignature,items:items,clientRoundId:auditRoundId,startedAt:auditStartedAt});
+}
+document.getElementById('btnSubmit').onclick=auditOpenReview_;
+document.getElementById('auditReviewClose').onclick=function(){if(!auditSubmitBusy)document.getElementById('modalAuditReview').classList.remove('open');};
+document.getElementById('auditReviewSend').onclick=function(){if(auditSubmitBusy)return;var info=auditReadiness_();if(!document.getElementById('employeeName').value.trim()){document.getElementById('modalAuditReview').classList.remove('open');document.getElementById('employeeName').focus();return;}if(info.problems.length){auditGoItem_(info.problems[0].idx);return;}if(draftLookupError){document.getElementById('modalAuditReview').classList.remove('open');document.getElementById('employeeName').dispatchEvent(new Event('blur'));return;}auditSubmitFinal_();};
 document.getElementById('btnSuccessClose').onclick=function(){ window.location.reload(); };
 
 /* ============================================================
@@ -3946,5 +4001,26 @@ body .at-nav button.active:after{
 #modalQrScan #evBackButton{position:static!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:48px!important;min-height:48px!important;margin:0!important;padding:0!important;border:1px solid #dce4d8!important;border-radius:999px!important;background:#e9eee5!important;color:#405a46!important;box-shadow:none!important;cursor:pointer;touch-action:manipulation}
 #modalQrScan #evBackButton svg{display:block!important;width:24px!important;height:24px!important;flex:none!important}
 #modalQrScan #evBackButton:active{background:#dce6d8!important;transform:scale(.96)}
+</style><style id="audit-round-production">
+.audit-round-date{font-size:11px;color:#65786a;margin-top:3px}.draft-status[data-tone="ok"]{color:#3c6c4c!important}.draft-status[data-tone="warn"]{color:#8b6735!important}.draft-status[data-tone="none"]{color:#65766a!important}
+#viewEmployee .audit-dock{padding:7px 12px calc(10px + env(safe-area-inset-bottom))!important;background:linear-gradient(0deg,#f3f5ef 68%,#f3f5ef00)!important;z-index:60}
+#viewEmployee .audit-dock-inner{display:flex!important;align-items:center!important;gap:10px!important;max-width:610px!important;padding:9px 10px!important;border:1px solid #d7dfd4!important;border-radius:20px!important;background:#fbfcf8!important;box-shadow:0 6px 22px #263b3020!important}
+.audit-dock-status{flex:1;min-width:0;padding:3px 2px 3px 5px;color:#395445}.audit-dock-count{white-space:nowrap;display:flex;align-items:baseline;gap:4px}.audit-dock-count>b{font-size:19px;line-height:1.1;font-weight:750;font-variant-numeric:tabular-nums}.audit-dock-count>small{font-size:10px;color:#5e7163}.audit-dock-status #auditDockStatus{font-size:11px;line-height:1.3;color:#68796a;margin-top:4px}
+#viewEmployee #btnSubmit.audit-dock-cta{flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;white-space:nowrap!important;min-height:48px!important;width:auto!important;padding:10px 13px!important;border-radius:14px!important;border:1px solid #4a6d54!important;background:#496d55!important;color:#fff!important;font-size:13px!important;font-weight:650!important;box-shadow:none!important}
+#viewEmployee #btnSubmit.audit-dock-cta svg{width:19px;height:19px;flex:none}#viewEmployee #btnSubmit.audit-dock-cta:disabled{opacity:.55!important}
+#viewEmployee .audit-item-issue{margin:8px 0 2px;padding:9px 10px;border:1px solid #e5d9bf;border-radius:10px;background:#faf4e6;color:#86663b;font-size:12px;line-height:1.4}#viewEmployee .audit-item-issue[hidden]{display:none!important}#viewEmployee .audit-needs-fix{border-color:#cdbb96!important}.audit-focus{animation:auditFocus 1s ease-out}@keyframes auditFocus{0%{box-shadow:0 0 0 4px #89ab8a77}100%{box-shadow:0 0 0 0 #89ab8a00}}
+#modalAuditReview{align-items:center!important;padding:10px;backdrop-filter:blur(5px);background:#26352cc0}
+#modalAuditReview .audit-review-shell{max-width:480px!important;width:100%!important;max-height:calc(100dvh - 20px)!important;padding:0!important;border:0!important;border-radius:24px!important;background:#fbfcf8!important;overflow:auto!important;margin:0!important;box-shadow:0 16px 50px #263b3030!important}
+.audit-review-head{padding:18px 18px 12px;position:relative}.audit-review-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#e6eee2;color:#56775d;margin-bottom:9px}.audit-review-symbol svg{width:26px;height:26px}.audit-review-head h2{font-size:23px;color:#294638;margin:0;font-weight:750}.audit-review-head p{color:#617467;font-size:12px;margin:6px 0 0;line-height:1.5}
+.audit-icon-back{position:absolute;top:15px;right:16px;width:48px;height:44px;display:grid;place-items:center;border-radius:24px;border:1px solid #dce4d8;background:#eaf0e7;color:#47644e;cursor:pointer}.audit-icon-back svg{width:23px;height:23px}
+.audit-review-body{padding:0 16px 12px}.audit-review-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:3px 0 13px}.audit-review-stats>div{padding:12px 7px;background:#eef2ea;border:1px solid #dfe5da;border-radius:13px;display:grid;gap:5px;text-align:center}.audit-review-stats b{font-size:24px;line-height:1;color:#365c42;font-variant-numeric:tabular-nums}.audit-review-stats small{font-size:11px;color:#66796b}.audit-review-stats>div:last-child{background:#f8f2e6;border-color:#eadfc9}.audit-review-stats>div:last-child b{color:#916e3a}
+.audit-review-issues{display:grid;gap:7px;max-height:min(42vh,360px);overflow:auto}.audit-issue-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:10px 12px;text-align:left;border:1px solid #e0e5dc;border-radius:12px;background:white;color:#375344;cursor:pointer;font:inherit}.audit-issue-btn span{display:grid;gap:4px;min-width:0}.audit-issue-btn b{font-size:13px;overflow-wrap:anywhere}.audit-issue-btn small{font-size:11px;line-height:1.5;color:#8b6735}.audit-issue-btn i{font-size:24px;font-style:normal;color:#738779}.audit-clear-note{color:#406b4c;background:#e8f0e5;border-radius:12px;padding:12px;font-size:13px;font-weight:600}
+#auditReviewSign[hidden],#auditReviewMessage[hidden]{display:none!important}.audit-sign-btn{width:100%;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px;border:1px solid #dce4d8;border-radius:13px;background:white;color:#3c5945;text-align:left;cursor:pointer;margin-top:11px;font:inherit}.audit-sign-btn>span:nth-child(2){display:grid;flex:1;gap:4px}.audit-sign-btn b{font-size:13px}.audit-sign-btn small{font-size:11px;color:#65776a}
+.audit-review-message{background:#f6efdf;color:#7e6035;padding:11px;border-radius:11px;margin-top:10px;line-height:1.5;font-size:12px;overflow-wrap:anywhere}
+.audit-review-footer{position:sticky;bottom:0;background:#fbfcf8;border-top:1px solid #e1e6de;padding:12px 16px}.audit-confirm{display:block;width:100%;min-height:49px;border:0;border-radius:14px;background:#456a50;color:white;font:inherit;font-weight:650;cursor:pointer}.audit-confirm:disabled{background:#e1e7dd;color:#728073;cursor:default}
+.audit-restore-progress{text-align:center;background:#eef2ea;border-radius:15px;padding:12px;margin:12px 0;color:#54745a}.audit-restore-progress b{font-size:26px;color:#365d43;font-weight:750}.audit-restore-progress small,.audit-restore-progress span{font-size:11px}.audit-restore-track{height:7px;background:#dbe5d9;border-radius:20px;overflow:hidden;margin:8px 0}.audit-restore-track i{display:block;height:100%;background:#76977a;border-radius:20px}.audit-receipt{background:#eaf1e7;border-radius:12px;color:#426649;padding:12px;font-size:13px;margin:10px 0}
+#modalSuccess.open .success-icon{animation:auditSuccess .5s cubic-bezier(.24,.9,.3,1.25) both} @keyframes auditSuccess{from{transform:scale(.65);opacity:0}to{transform:scale(1);opacity:1}}
+@media(max-width:360px){#viewEmployee .audit-dock{padding-left:7px!important;padding-right:7px!important}#viewEmployee .audit-dock-inner{gap:5px!important;padding:8px!important}#viewEmployee #btnSubmit.audit-dock-cta{font-size:12px!important;padding:9px 10px!important}.audit-dock-count>b{font-size:17px}.audit-dock-count>small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.audit-focus,#modalSuccess.open .success-icon{animation:none!important}}
 </style></body>
 </html>
